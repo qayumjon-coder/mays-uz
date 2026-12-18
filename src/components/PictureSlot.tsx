@@ -17,7 +17,7 @@ export function PictureSlot({
     <div
       data-picture-slot=""
       style={{ aspectRatio }}
-      className={`anim-card w-full rounded-[28px] border border-[var(--border)] bg-[var(--surface)] overflow-hidden flex items-center justify-center text-[14px] text-[var(--text-muted)] ${className}`}
+      className={`anim-card w-full rounded-[28px] border border-[--border] bg-[--surface] overflow-hidden flex items-center justify-center text-[14px] text-[--text-muted] ${className}`}
     >
       {src ? (
         <img

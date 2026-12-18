@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { SparkleSection } from '../components/SparkleSection'
-import { CONTACT_INFO } from '../data/siteContent'
+import { useLocale } from '../context/useLocale'
+import { CONTACT_INFO, type SiteCopy } from '../data/siteContent'
 
 type FieldKey = 'name' | 'email' | 'message'
 
@@ -14,27 +15,38 @@ type FormErrors = Partial<Record<FieldKey, string>>
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-function validateField(key: FieldKey, value: string): string | undefined {
+function validateField(
+  key: FieldKey,
+  value: string,
+  errorsCopy: SiteCopy['contactPage']['errors']
+): string | undefined {
   const trimmed = value.trim()
   if (key === 'name' && !trimmed) {
-    return 'Please enter your name.'
+    return errorsCopy.nameRequired
   }
   if (key === 'email') {
-    if (!trimmed) return 'Please enter your email address.'
-    if (!EMAIL_PATTERN.test(trimmed)) return 'Please enter a valid email address.'
+    if (!trimmed) return errorsCopy.emailRequired
+    if (!EMAIL_PATTERN.test(trimmed)) return errorsCopy.emailInvalid
   }
   if (key === 'message' && !trimmed) {
-    return 'Please enter your products, quantities, or timeline.'
+    return errorsCopy.messageRequired
   }
   return undefined
 }
 
-export function ContactPage() {
-  const [values, setValues] = useState<FormValues>({
+interface ContactPageProps {
+  prefillProduct?: string | null
+}
+
+export function ContactPage({ prefillProduct = null }: ContactPageProps) {
+  const { copy } = useLocale()
+  const [values, setValues] = useState<FormValues>(() => ({
     name: '',
     email: '',
-    message: '',
-  })
+    message: prefillProduct
+      ? copy.contactPage.quotePrefill.replace('{product}', prefillProduct)
+      : '',
+  }))
   const [errors, setErrors] = useState<FormErrors>({})
   const [submitted, setSubmitted] = useState(false)
 
@@ -56,7 +68,7 @@ export function ContactPage() {
 
   function handleBlur(key: FieldKey) {
     if (!values[key].trim() && !errors[key]) return
-    const message = validateField(key, values[key])
+    const message = validateField(key, values[key], copy.contactPage.errors)
     setErrors((prev) => {
       const next = { ...prev }
       if (message) {
@@ -72,9 +84,13 @@ export function ContactPage() {
     event.preventDefault()
 
     const nextErrors: FormErrors = {
-      name: validateField('name', values.name),
-      email: validateField('email', values.email),
-      message: validateField('message', values.message),
+      name: validateField('name', values.name, copy.contactPage.errors),
+      email: validateField('email', values.email, copy.contactPage.errors),
+      message: validateField(
+        'message',
+        values.message,
+        copy.contactPage.errors
+      ),
     }
 
     setErrors(nextErrors)
@@ -101,14 +117,13 @@ export function ContactPage() {
       <SparkleSection placement="top-left-filled">
         <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-16 pb-14 box-border">
           <p className="hero-enter m-0 mb-4 text-[14px] text-[var(--accent-text)] font-medium">
-            Contact us
+            {copy.contactPage.eyebrow}
           </p>
           <h1 className="hero-enter hero-delay-1 m-0 mb-5 font-heading font-extrabold text-[clamp(34px,4.5vw,56px)] leading-[1.1] tracking-[-0.02em]">
-            Tell us about your next collection
+            {copy.contactPage.title}
           </h1>
           <p className="hero-enter hero-delay-2 m-0 text-[18px] text-[var(--text-muted)] max-w-[640px]">
-            Send your specifications and quantities, and we will reply with a
-            quote.
+            {copy.contactPage.subtitle}
           </p>
         </section>
       </SparkleSection>
@@ -118,7 +133,7 @@ export function ContactPage() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            aria-label="Request a quote"
+            aria-label={copy.contactPage.formHeading}
             className="hero-enter hero-delay-2 anim-card bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-8"
           >
             <div className="mb-4">
@@ -126,7 +141,7 @@ export function ContactPage() {
                 htmlFor="name"
                 className="block m-0 mb-1.5 text-[14px] text-[var(--text-muted)]"
               >
-                Name
+                {copy.contactPage.nameLabel}
               </label>
               <input
                 ref={nameRef}
@@ -140,7 +155,7 @@ export function ContactPage() {
                 onBlur={() => handleBlur('name')}
                 aria-invalid={errors.name ? 'true' : undefined}
                 aria-describedby={errors.name ? 'name-error' : undefined}
-                placeholder="Your name"
+                placeholder={copy.contactPage.namePlaceholder}
                 className="field-input w-full box-border bg-[var(--bg)] border border-[var(--border-strong)] rounded-[12px] px-[14px] py-3 text-[var(--text)] placeholder:text-[var(--text-muted)]/60 font-[inherit] transition-colors focus:border-[var(--accent)]"
               />
               {errors.name && (
@@ -158,7 +173,7 @@ export function ContactPage() {
                 htmlFor="email"
                 className="block m-0 mb-1.5 text-[14px] text-[var(--text-muted)]"
               >
-                Email
+                {copy.contactPage.emailLabel}
               </label>
               <input
                 ref={emailRef}
@@ -174,7 +189,7 @@ export function ContactPage() {
                 onBlur={() => handleBlur('email')}
                 aria-invalid={errors.email ? 'true' : undefined}
                 aria-describedby={errors.email ? 'email-error' : undefined}
-                placeholder="name@company.com"
+                placeholder={copy.contactPage.emailPlaceholder}
                 className="field-input w-full box-border bg-[var(--bg)] border border-[var(--border-strong)] rounded-[12px] px-[14px] py-3 text-[var(--text)] placeholder:text-[var(--text-muted)]/60 font-[inherit] transition-colors focus:border-[var(--accent)]"
               />
               {errors.email && (
@@ -192,7 +207,7 @@ export function ContactPage() {
                 htmlFor="msg"
                 className="block m-0 mb-1.5 text-[14px] text-[var(--text-muted)]"
               >
-                Message
+                {copy.contactPage.messageLabel}
               </label>
               <textarea
                 ref={messageRef}
@@ -205,7 +220,7 @@ export function ContactPage() {
                 onBlur={() => handleBlur('message')}
                 aria-invalid={errors.message ? 'true' : undefined}
                 aria-describedby={errors.message ? 'msg-error' : undefined}
-                placeholder="Products, quantities, timeline"
+                placeholder={copy.contactPage.messagePlaceholder}
                 className="field-input w-full box-border bg-[var(--bg)] border border-[var(--border-strong)] rounded-[12px] px-[14px] py-3 text-[var(--text)] placeholder:text-[var(--text-muted)]/60 font-[inherit] resize-y transition-colors focus:border-[var(--accent)]"
               />
               {errors.message && (
@@ -222,7 +237,7 @@ export function ContactPage() {
               type="submit"
               className="anim-btn tap-target bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white border-0 font-[inherit] font-medium px-6 py-[14px] rounded-[12px] cursor-pointer"
             >
-              Send request
+              {copy.contactPage.submit}
             </button>
 
             <div
@@ -234,15 +249,13 @@ export function ContactPage() {
                   : 'visually-hidden'
               }
             >
-              {submitted
-                ? 'Request received. Our team will reply with a quote shortly.'
-                : ''}
+              {submitted ? copy.contactPage.sentText : ''}
             </div>
           </form>
 
           <div className="hero-enter hero-delay-3 anim-card bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-8">
             <h2 className="m-0 mb-5 font-heading font-semibold text-[20px]">
-              Mays Textile
+              MAYS TEXTILE
             </h2>
             <p className="m-0 mb-4 text-[var(--text-muted)]">
               Address

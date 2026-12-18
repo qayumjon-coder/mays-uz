@@ -126,6 +126,12 @@ body,
   overflow-x: clip;
 }
 
+section[id],
+[id='what-we-make'],
+[id='process'] {
+  scroll-margin-top: 84px;
+}
+
 body {
   margin: 0;
   background-color: var(--bg);

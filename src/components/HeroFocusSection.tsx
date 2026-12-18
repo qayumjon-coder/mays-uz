@@ -5,7 +5,8 @@ import {
   useState,
   type MouseEvent,
 } from 'react'
-import { PRODUCTS, type PageRoute } from '../data/siteContent'
+import { useLocale } from '../context/useLocale'
+import type { PageRoute } from '../data/siteContent'
 
 interface HeroFocusSectionProps {
   onNavigate: (route: PageRoute) => void
@@ -44,44 +45,11 @@ function lerp(a: number, b: number, t: number) {
   return a + (b - a) * t
 }
 
-const FOCUS_HIGHLIGHTS = [
-  {
-    step: '01',
-    title: 'Fabric & Inspection',
-    text: 'Long-staple cotton jersey, pique, French terry, and fleece verified on 4-point inspection frames.',
-  },
-  {
-    step: '02',
-    title: 'Precision Production',
-    text: 'Automated CAD pattern cutting, modular sewing lines, and ROQ/MHM multi-color screen printing.',
-  },
-  {
-    step: '03',
-    title: 'Export Readiness',
-    text: 'Inline quality audits, AQL final inspection, custom trims, and export logistics from Tashkent.',
-  },
-]
-
-const FOCUS_GARMENTS = [
-  { title: 'T-Shirts', spec: 'Combed jersey · Crew & V-neck' },
-  { title: 'Polo Shirts', spec: 'Lacoste pique · Ribbed collars' },
-  { title: 'Sweatshirts', spec: 'Loopback cotton & fleece' },
-  { title: 'Hoodies', spec: 'Heavyweight French terry' },
-  { title: 'Joggers', spec: 'Reinforced seams & drawstring' },
-  { title: 'Pyjamas', spec: 'Soft ring-spun knitwear sets' },
-]
-
-const FOCUS_METRICS = [
-  { value: '5,000+ m²', label: 'Integrated production floor' },
-  { value: '300+', label: 'Skilled sewing & QC operators' },
-  { value: '4-point', label: 'Raw fabric inspection standard' },
-  { value: 'AQL', label: 'Final export lot audit' },
-]
-
 export function HeroFocusSection({
   onNavigate,
   onScrollToTarget,
 }: HeroFocusSectionProps) {
+  const { copy } = useLocale()
   const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -383,7 +351,7 @@ export function HeroFocusSection({
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
-          className="pointer-events-none absolute top-0 left-0 -z-10 h-auto aspect-square w-[clamp(160px,22vw,300px)] [transform:translate(-50%,-15%)_rotate(-18deg)]"
+          className="pointer-events-none absolute top-0 left-0 -z-10 h-auto aspect-square w-[clamp(160px,22vw,300px)] transform-[translate(-50%,-15%)_rotate(-18deg)]"
         >
           <path
             fill="#2F6BFF"
@@ -391,39 +359,38 @@ export function HeroFocusSection({
             d="M12 0C12.6 7 17 11.4 24 12C17 12.6 12.6 17 12 24C11.4 17 7 12.6 0 12C7 11.4 11.4 7 12 0Z"
           />
         </svg>
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-[72px] pb-[88px] grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-14 items-center box-border">
+        <div className="max-w-300 mx-auto px-5 sm:px-8 pt-18 pb-22 grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-14 items-center box-border">
           <div>
-            <p className="m-0 mb-4 text-[14px] text-[var(--accent-text)] font-medium">
-              Apparel manufacturer in Tashkent, Uzbekistan
+            <p className="m-0 mb-4 text-[14px] text-(--accent-text) font-medium">
+              {copy.hero.eyebrow}
             </p>
             <h1 className="m-0 mb-6 font-heading font-extrabold text-[clamp(36px,5vw,64px)] leading-[1.08] tracking-[-0.02em]">
-              Your trusted apparel manufacturing partner
+              {copy.hero.headline}
             </h1>
-            <p className="m-0 mb-9 text-[18px] text-[var(--text-muted)] max-w-[520px]">
-              Knitwear for international brands and retailers. From fabric to
-              finished garment, with private label and OEM production.
+            <p className="m-0 mb-9 text-[18px] text-(--text-muted) max-w-130">
+              {copy.hero.subtitle}
             </p>
             <div className="flex flex-wrap gap-3">
               <a
                 href="/contact"
                 onClick={(e) => handleRouteClick(e, '/contact')}
-                className="tap-target bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium px-6 py-[14px] rounded-[12px]"
+                className="tap-target bg-(--accent) hover:bg-(--accent-hover) text-white font-medium px-6 py-3.5 rounded-xl"
               >
-                Request a quote
+                {copy.common.requestQuote}
               </a>
               <a
                 href="#process"
-                className="tap-target border border-[var(--border-strong)] text-[var(--text)] font-medium px-6 py-[14px] rounded-[12px]"
+                className="tap-target border border-(--border-strong) text-(--text) font-medium px-6 py-3.5 rounded-xl"
               >
-                See how we work
+                {copy.hero.seeHowWeWork}
               </a>
             </div>
           </div>
 
-          <div className="w-full aspect-[4/3] rounded-[28px] border border-[var(--border)] bg-[var(--surface)] overflow-hidden">
+          <div className="w-full aspect-4/3 rounded-[28px] border border-(--border) bg-(--surface) overflow-hidden">
             <img
               src="/images/hero-factory.jpg"
-              alt="Rows of industrial Brother sewing machines at Mays Textile workshop"
+              alt={copy.hero.imgAlt}
               className="w-full h-full object-cover object-center"
             />
           </div>
@@ -440,14 +407,14 @@ export function HeroFocusSection({
     >
       <div
         ref={stickyRef}
-        className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col"
+        className="sticky top-0 h-svh w-full overflow-hidden flex flex-col"
       >
         {/* Morphing Sparkle: top-left filled -> enlarged outline inside right side of frame */}
         <svg
           ref={sparkleRef}
           aria-hidden="true"
           viewBox="0 0 24 24"
-          className="pointer-events-none absolute top-0 left-0 z-[25] h-auto aspect-square w-[clamp(160px,22vw,300px)] origin-center [transform:translate(-50%,-15%)_rotate(-18deg)] will-change-[transform,opacity]"
+          className="pointer-events-none absolute top-0 left-0 z-25 h-auto aspect-square w-[clamp(160px,22vw,300px)] origin-center transform-[translate(-50%,-15%)_rotate(-18deg)] will-change-[transform,opacity]"
         >
           <g ref={sparkleFillRef} className="will-change-[opacity]">
             <path
@@ -473,68 +440,66 @@ export function HeroFocusSection({
         </svg>
 
         {/* Initial Hero Stage (vertically balanced + bottom category strip on md+) */}
-        <div className="pointer-events-none relative w-full md:h-[calc(100svh-96px)] flex flex-col">
-          <div className="flex-1 flex items-center w-full max-w-[1200px] mx-auto px-5 sm:px-8 pt-4 pb-6 md:py-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6 lg:gap-14 items-center box-border">
-            <div
-              ref={heroTextRef}
-              className="pointer-events-auto relative z-10 will-change-[transform,opacity]"
-            >
-              <p className="hero-enter m-0 mb-4 text-[14px] text-[var(--accent-text)] font-medium">
-                Apparel manufacturer in Tashkent, Uzbekistan
-              </p>
-              <h1 className="hero-enter hero-delay-1 m-0 mb-6 font-heading font-extrabold text-[clamp(34px,5vw,64px)] leading-[1.08] tracking-[-0.02em]">
-                Your trusted apparel manufacturing partner
-              </h1>
-              <p className="hero-enter hero-delay-2 m-0 mb-8 text-[17px] sm:text-[18px] text-[var(--text-muted)] max-w-[520px]">
-                Knitwear for international brands and retailers. From fabric to
-                finished garment, with private label and OEM production.
-              </p>
-              <div className="hero-enter hero-delay-3 flex flex-wrap gap-3">
-                <a
-                  href="/contact"
-                  onClick={(e) => handleRouteClick(e, '/contact')}
-                  className="anim-btn tap-target bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium px-6 py-[14px] rounded-[12px]"
-                >
-                  Request a quote
-                </a>
-                <a
-                  href="#process"
-                  className="anim-btn tap-target border border-[var(--border-strong)] text-[var(--text)] hover:border-[var(--accent)] font-medium px-6 py-[14px] rounded-[12px]"
-                >
-                  See how we work
-                </a>
+        <div className="pointer-events-none relative w-full md:h-[calc(100svh-80px)] flex flex-col">
+          <div className="flex-1 flex items-center">
+            <div className="w-full max-w-300 mx-auto px-5 sm:px-8 pt-4 pb-6 md:py-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6 lg:gap-14 items-center box-border">
+              <div
+                ref={heroTextRef}
+                className="pointer-events-auto relative z-10 will-change-[transform,opacity]"
+              >
+                <p className="hero-enter m-0 mb-4 text-[14px] text-(--accent-text) font-medium">
+                  {copy.hero.eyebrow}
+                </p>
+                <h1 className="hero-enter hero-delay-1 m-0 mb-6 font-heading font-extrabold text-[clamp(34px,5vw,64px)] leading-[1.08] tracking-[-0.02em]">
+                  {copy.hero.headline}
+                </h1>
+                <p className="hero-enter hero-delay-2 m-0 mb-8 text-[17px] sm:text-[18px] text-(--text-muted) max-w-130">
+                  {copy.hero.subtitle}
+                </p>
+                <div className="hero-enter hero-delay-3 flex flex-wrap gap-3">
+                  <a
+                    href="/contact"
+                    onClick={(e) => handleRouteClick(e, '/contact')}
+                    className="anim-btn tap-target bg-(--accent) hover:bg-(--accent-hover) text-white font-medium px-6 py-3.5 rounded-xl"
+                  >
+                    {copy.common.requestQuote}
+                  </a>
+                  <a
+                    href="#process"
+                    className="anim-btn tap-target border border-(--border-strong) text-(--text) hover:border-(--accent) font-medium px-6 py-3.5 rounded-xl"
+                  >
+                    {copy.hero.seeHowWeWork}
+                  </a>
+                </div>
               </div>
-            </div>
 
-            {/* Anchor slot measuring exact starting rect for the expanding frame */}
-            <div
-              ref={anchorRef}
-              aria-hidden="true"
-              className="relative z-10 w-full aspect-[4/3] rounded-[28px] border border-[var(--border)] bg-[var(--surface)]"
-            />
+              {/* Anchor slot measuring exact starting rect for the expanding frame */}
+              <div
+                ref={anchorRef}
+                aria-hidden="true"
+                className="relative z-10 w-full aspect-4/3 rounded-[28px] border border-(--border) bg-(--surface)"
+              />
+            </div>
           </div>
 
           {/* Grounded bottom category strip filling desktop first-fold gap cleanly */}
           <div
             ref={bottomBandRef}
-            className="hidden md:block relative z-10 border-y border-[var(--border)] bg-[var(--bg-band)] will-change-[transform,opacity]"
+            className="hidden md:block relative z-10 border-y border-(--border) bg-(--bg-band) will-change-[transform,opacity]"
           >
-            <div className="max-w-[1200px] mx-auto px-8 py-6 flex flex-wrap gap-x-7 gap-y-2 items-center justify-between box-border">
+            <div className="max-w-300 mx-auto px-8 py-6 flex flex-wrap gap-x-7 gap-y-2 items-center justify-between box-border">
               <div className="flex flex-wrap gap-x-7 gap-y-2 items-center">
-                <span className="text-[14px] text-[var(--text-muted)]">
-                  What we make
+                <span className="text-[14px] text-(--text-muted)">
+                  {copy.hero.whatWeMake}
                 </span>
-                {PRODUCTS.map((product) => (
-                  <span
-                    key={product}
-                    className="font-heading font-semibold"
-                  >
+                {copy.home.products.map((product) => (
+                  <span key={product} className="font-heading font-semibold">
                     {product}
                   </span>
                 ))}
               </div>
-              <span className="text-[13px] text-[var(--text-muted)]">
-                Scroll to explore ↓
+              <span className="text-[13px] text-(--text-muted)">
+                {copy.hero.scrollToExplore}
               </span>
             </div>
           </div>
@@ -547,7 +512,7 @@ export function HeroFocusSection({
         >
           <img
             src="/images/hero-factory.jpg"
-            alt="Rows of industrial Brother sewing machines at Mays Textile workshop"
+            alt={copy.hero.imgAlt}
             className="w-full h-full object-cover object-[50%_52%] sm:object-[60%_65%] select-none"
           />
 
@@ -570,28 +535,27 @@ export function HeroFocusSection({
           style={{
             opacity: 0,
             maskImage:
-              'linear-gradient(to bottom, transparent 0%, black 12%, black 85%, transparent 100%)',
+              'linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)',
             WebkitMaskImage:
-              'linear-gradient(to bottom, transparent 0%, black 12%, black 85%, transparent 100%)',
+              'linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)',
           }}
           className="absolute inset-0 z-30 overflow-hidden px-5 sm:px-10 lg:px-14 box-border will-change-[opacity]"
         >
           <div
             ref={innerTrackRef}
-            className="max-w-[1200px] w-full mx-auto pt-20 pb-32 flex flex-col gap-28 sm:gap-36 will-change-[transform]"
+            className="max-w-300 w-full mx-auto pt-28 sm:pt-32 pb-32 flex flex-col gap-28 sm:gap-36 will-change-transform"
           >
             {/* Chapter 1: Facility & Production Pillars */}
             <div>
               <p className="m-0 mb-3 text-[15px] sm:text-[17px] font-medium text-[#6B9BFF]">
-                01 · Inside Mays Textile · Tashkent
+                {copy.hero.ch1Eyebrow}
               </p>
-              <h2 className="m-0 mb-8 font-heading font-extrabold text-[clamp(30px,4.4vw,54px)] leading-[1.1] tracking-[-0.02em] text-white max-w-[820px]">
-                Every meter checked before cutting, every garment audited before
-                export
+              <h2 className="m-0 mb-8 font-heading font-extrabold text-[clamp(30px,4.4vw,54px)] leading-[1.1] tracking-[-0.02em] text-white max-w-205">
+                {copy.hero.ch1Title}
               </h2>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-                {FOCUS_HIGHLIGHTS.map((item) => (
+                {copy.hero.highlights.map((item) => (
                   <div
                     key={item.step}
                     className="rounded-[20px] border border-white/15 bg-[#0A0E17]/78 backdrop-blur-md p-6 sm:p-7"
@@ -613,14 +577,14 @@ export function HeroFocusSection({
             {/* Chapter 2: Knitwear Lines */}
             <div>
               <p className="m-0 mb-3 text-[15px] sm:text-[17px] font-medium text-[#6B9BFF]">
-                02 · Core Knitwear Lines
+                {copy.hero.ch2Eyebrow}
               </p>
-              <h3 className="m-0 mb-8 font-heading font-extrabold text-[clamp(28px,3.8vw,46px)] leading-[1.12] tracking-[-0.02em] text-white max-w-[780px]">
-                Six knitwear categories engineered for private label &amp; OEM
+              <h3 className="m-0 mb-8 font-heading font-extrabold text-[clamp(28px,3.8vw,46px)] leading-[1.12] tracking-[-0.02em] text-white max-w-195">
+                {copy.hero.ch2Title}
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                {FOCUS_GARMENTS.map((garment) => (
+                {copy.hero.garments.map((garment) => (
                   <div
                     key={garment.title}
                     className="rounded-[18px] border border-white/15 bg-[#0A0E17]/78 backdrop-blur-md p-5 sm:p-6"
@@ -637,19 +601,19 @@ export function HeroFocusSection({
             </div>
 
             {/* Chapter 3: Scale, Quality & Direct Action */}
-            <div className="rounded-[24px] border border-white/15 bg-[#0A0E17]/82 backdrop-blur-md p-7 sm:p-11">
+            <div className="rounded-3xl border border-white/15 bg-[#0A0E17]/82 backdrop-blur-md p-7 sm:p-11">
               <p className="m-0 mb-3 text-[15px] sm:text-[17px] font-medium text-[#6B9BFF]">
-                03 · Scale &amp; Export Readiness
+                {copy.hero.ch3Eyebrow}
               </p>
-              <h3 className="m-0 mb-8 font-heading font-extrabold text-[clamp(28px,3.8vw,44px)] leading-[1.12] tracking-[-0.02em] text-white max-w-[740px]">
-                Built for international brands and reliable seasonal reorders
+              <h3 className="m-0 mb-8 font-heading font-extrabold text-[clamp(28px,3.8vw,44px)] leading-[1.12] tracking-[-0.02em] text-white max-w-185">
+                {copy.hero.ch3Title}
               </h3>
 
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-8">
-                {FOCUS_METRICS.map((metric) => (
+                {copy.hero.metrics.map((metric) => (
                   <div
                     key={metric.label}
-                    className="rounded-[16px] border border-white/12 bg-white/[0.04] p-5"
+                    className="rounded-2xl border border-white/12 bg-white/4 p-5"
                   >
                     <p className="m-0 font-heading font-extrabold text-[clamp(28px,3.4vw,42px)] text-white leading-[1.1]">
                       {metric.value}
@@ -665,16 +629,16 @@ export function HeroFocusSection({
                 <a
                   href="/contact"
                   onClick={(e) => handleRouteClick(e, '/contact')}
-                  className="anim-btn tap-target bg-[#2F6BFF] hover:bg-[#1F4FD8] text-white font-medium text-[16px] px-7 py-4 rounded-[12px]"
+                  className="anim-btn tap-target bg-[#2F6BFF] hover:bg-[#1F4FD8] text-white font-medium text-[16px] px-7 py-4 rounded-xl"
                 >
-                  Request a quote
+                  {copy.common.requestQuote}
                 </a>
                 <a
                   href="/manufacturing"
                   onClick={(e) => handleRouteClick(e, '/manufacturing')}
-                  className="anim-btn tap-target border border-white/25 text-white hover:border-[#6B9BFF] font-medium text-[16px] px-7 py-4 rounded-[12px]"
+                  className="anim-btn tap-target border border-white/25 text-white hover:border-[#6B9BFF] font-medium text-[16px] px-7 py-4 rounded-xl"
                 >
-                  Explore manufacturing
+                  {copy.hero.exploreManufacturing}
                 </a>
               </div>
             </div>
@@ -688,16 +652,16 @@ export function HeroFocusSection({
           style={{ opacity: 0 }}
           className="pointer-events-none absolute inset-x-0 bottom-5 sm:bottom-7 z-30 px-5 sm:px-10 lg:px-14"
         >
-          <div className="max-w-[1200px] mx-auto flex items-center gap-3 text-[13px] text-[#D2D9E6] rounded-full border border-white/12 bg-[#0A0E17]/78 backdrop-blur-md px-5 py-2.5 w-fit">
-            <span>Focus view</span>
-            <div className="h-[2px] w-[140px] sm:w-[200px] bg-white/20 overflow-hidden rounded-full">
+          <div className="max-w-300 mx-auto flex items-center gap-3 text-[13px] text-[#D2D9E6] rounded-full border border-white/12 bg-[#0A0E17]/78 backdrop-blur-md px-5 py-2.5 w-fit">
+            <span>{copy.hero.focusView}</span>
+            <div className="h-0.5 w-35 sm:w-50 bg-white/20 overflow-hidden rounded-full">
               <div
                 ref={progressFillRef}
                 style={{ transform: 'scaleX(0)' }}
                 className="h-full w-full origin-left bg-[#2F6BFF]"
               />
             </div>
-            <span className="hidden sm:inline">Scroll to explore · Esc to exit</span>
+            <span className="hidden sm:inline">{copy.hero.focusHint}</span>
           </div>
         </div>
 
@@ -706,9 +670,9 @@ export function HeroFocusSection({
           <button
             type="button"
             onClick={handleExitFocus}
-            className="anim-btn tap-target absolute top-5 right-5 z-40 cursor-pointer rounded-[12px] border border-white/25 bg-[#0A0E17]/80 backdrop-blur-md px-5 py-2.5 text-[15px] font-medium text-white hover:border-[#2F6BFF]"
+            className="anim-btn tap-target absolute top-[96px] sm:top-[92px] right-4 sm:right-8 z-40 cursor-pointer rounded-xl border border-white/25 bg-[#0A0E17]/80 backdrop-blur-md px-5 py-2.5 text-[15px] font-medium text-white hover:border-[#2F6BFF]"
           >
-            Exit focus ↓
+            {copy.hero.exitFocus}
           </button>
         )}
       </div>

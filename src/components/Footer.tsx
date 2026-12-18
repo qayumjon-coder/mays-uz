@@ -1,7 +1,8 @@
 import type { MouseEvent } from 'react'
+import { useLocale } from '../context/useLocale'
 import {
   CONTACT_INFO,
-  NAV_ITEMS,
+  NAV_PATHS,
   SOCIAL_LINKS,
   type PageRoute,
 } from '../data/siteContent'
@@ -12,6 +13,8 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigate }: FooterProps) {
+  const { copy } = useLocale()
+
   function handleLinkClick(
     event: MouseEvent<HTMLAnchorElement>,
     route: PageRoute
@@ -38,36 +41,36 @@ export function Footer({ onNavigate }: FooterProps) {
               MAYS TEXTILE
             </p>
             <p className="m-0 mb-5 text-[15px] text-[var(--text-muted)] max-w-[300px]">
-              Apparel manufacturing partner in Tashkent, Uzbekistan.
+              {copy.common.footerTagline}
             </p>
             <a
               href="/contact"
               onClick={(e) => handleLinkClick(e, '/contact')}
               className="anim-btn tap-target inline-block bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-[15px] px-5 py-3 rounded-[12px]"
             >
-              Request a quote
+              {copy.common.requestQuote}
             </a>
           </div>
 
           <div className="flex-[1_1_160px]">
             <p className="m-0 mb-[14px] font-heading font-semibold text-[14px] text-[var(--text)]">
-              Company
+              {copy.common.companyHeading}
             </p>
-            {NAV_ITEMS.map((item) => (
+            {NAV_PATHS.map((path) => (
               <a
-                key={item.path}
-                href={item.path}
-                onClick={(e) => handleLinkClick(e, item.path)}
+                key={path}
+                href={path}
+                onClick={(e) => handleLinkClick(e, path)}
                 className="block mb-2 last:mb-0 text-[15px] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
               >
-                {item.label}
+                {copy.nav[path]}
               </a>
             ))}
           </div>
 
           <div className="flex-[1_1_200px]">
             <p className="m-0 mb-[14px] font-heading font-semibold text-[14px] text-[var(--text)]">
-              Contact
+              {copy.common.contactHeading}
             </p>
             <p className="m-0 mb-2 text-[15px] text-[var(--text-muted)]">
               {CONTACT_INFO.address}
@@ -82,13 +85,13 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         <div className="flex flex-wrap gap-4 items-center justify-between pt-6 text-[14px] text-[var(--text-muted)]">
-          <span>© 2026 Mays Textile. All rights reserved.</span>
+          <span>{copy.common.copyright}</span>
           <span className="flex flex-wrap gap-2 items-center">
             {SOCIAL_LINKS.map((social) => (
               <a
                 key={social.label}
                 href={social.href}
-                className="anim-btn tap-target border border-[var(--border-strong)] rounded-[12px] px-[14px] py-2 text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--accent)]"
+                className="anim-btn tap-target border border-[var(--border-strong)] hover:border-[var(--accent)] rounded-[12px] px-[14px] py-2 text-[14px] text-[var(--text-muted)] hover:text-[var(--text)]"
               >
                 {social.label}
               </a>

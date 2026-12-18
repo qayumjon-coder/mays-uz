@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useLocale } from '../context/useLocale'
 
 type Scheme = 'light' | 'dark'
 
@@ -34,6 +35,7 @@ interface ThemeToggleProps {
 const THEME_CHANGE_EVENT = 'mays-theme-change'
 
 export function ThemeToggle({ compact = false }: ThemeToggleProps) {
+  const { copy } = useLocale()
   const [override, setOverride] = useState<Scheme | null>(() =>
     getStoredOverride()
   )
@@ -70,7 +72,11 @@ export function ThemeToggle({ compact = false }: ThemeToggleProps) {
 
   const currentScheme: Scheme = override ?? systemScheme
   const targetScheme: Scheme = currentScheme === 'dark' ? 'light' : 'dark'
-  const label = targetScheme === 'light' ? 'Switch to Light theme' : 'Switch to Dark theme'
+  const themeName =
+    targetScheme === 'light'
+      ? copy.common.switchToLight
+      : copy.common.switchToDark
+  const label = themeName
 
   function handleToggle() {
     const sys = getSystemScheme()
@@ -97,7 +103,7 @@ export function ThemeToggle({ compact = false }: ThemeToggleProps) {
         aria-pressed={override !== null}
         aria-label={label}
         title={label}
-        className="anim-btn tap-target inline-flex items-center justify-center w-[46px] h-[46px] cursor-pointer rounded-[12px] border border-[var(--border-strong)] bg-transparent text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--accent)]"
+        className="anim-btn tap-target inline-flex items-center justify-center w-[42px] h-[42px] sm:w-[46px] sm:h-[46px] cursor-pointer rounded-[12px] border border-[var(--border-strong)] bg-transparent text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--accent)]"
       >
         {targetScheme === 'light' ? (
           <svg
@@ -140,8 +146,7 @@ export function ThemeToggle({ compact = false }: ThemeToggleProps) {
       aria-pressed={override !== null}
       className="anim-btn tap-target cursor-pointer rounded-[12px] border border-[var(--border-strong)] bg-transparent px-[14px] py-2 text-[14px] leading-[1.6] text-[var(--text-muted)] hover:text-[var(--text)]"
     >
-      <span className="visually-hidden">Switch to </span>
-      {targetScheme === 'light' ? 'Light theme' : 'Dark theme'}
+      {themeName}
     </button>
   )
 }
