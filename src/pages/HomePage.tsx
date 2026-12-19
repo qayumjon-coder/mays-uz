@@ -1,39 +1,24 @@
-import type { MouseEvent } from 'react'
+import { CtaBanner } from '../components/CtaBanner'
 import { HeroFocusSection } from '../components/HeroFocusSection'
 import { Reveal } from '../components/Reveal'
 import { SparkleSection } from '../components/SparkleSection'
 import { useLocale } from '../context/useLocale'
-import { METRICS, type PageRoute } from '../data/siteContent'
+import { METRICS, PRODUCT_CATALOG, type PageRoute } from '../data/siteContent'
 
 interface HomePageProps {
   onNavigate: (route: PageRoute) => void
+  onOpenProduct?: (productId: string) => void
   onScrollToTarget?: (selector: string) => void
   onSelectProcessStep?: (stepIndex: number) => void
 }
 
 export function HomePage({
   onNavigate,
+  onOpenProduct,
   onScrollToTarget,
   onSelectProcessStep,
 }: HomePageProps) {
   const { copy } = useLocale()
-
-  function handleRouteClick(
-    event: MouseEvent<HTMLAnchorElement>,
-    route: PageRoute
-  ) {
-    if (
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      event.button !== 0
-    ) {
-      return
-    }
-    event.preventDefault()
-    onNavigate(route)
-  }
 
   return (
     <>
@@ -50,16 +35,35 @@ export function HomePage({
           <span className="text-[14px] text-[var(--text-muted)]">
             {copy.hero.whatWeMake}
           </span>
-          {copy.home.products.map((product) => (
-            <a
-              key={product}
-              href="/products"
-              onClick={(e) => handleRouteClick(e, '/products')}
-              className="font-heading font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent-text)]"
-            >
-              {product}
-            </a>
-          ))}
+          {copy.home.products.map((product, idx) => {
+            const productId = PRODUCT_CATALOG[idx]?.id ?? 'hoodies'
+            return (
+              <a
+                key={product}
+                href={`/products/${productId}`}
+                onClick={(e) => {
+                  if (
+                    e.metaKey ||
+                    e.ctrlKey ||
+                    e.shiftKey ||
+                    e.altKey ||
+                    e.button !== 0
+                  ) {
+                    return
+                  }
+                  e.preventDefault()
+                  if (onOpenProduct) {
+                    onOpenProduct(productId)
+                  } else {
+                    onNavigate('/products')
+                  }
+                }}
+                className="font-heading font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent-text)]"
+              >
+                {product}
+              </a>
+            )
+          })}
         </div>
       </section>
 
@@ -162,27 +166,13 @@ export function HomePage({
         </section>
       </SparkleSection>
 
-      <SparkleSection placement="top-left-filled">
-        <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-[72px] pb-24 box-border">
-          <Reveal>
-            <div className="bg-[var(--accent)] rounded-[28px] px-6 sm:px-10 py-16 text-center">
-              <h2 className="m-0 mb-4 font-heading font-extrabold text-[32px] sm:text-[40px] tracking-[-0.02em] text-white">
-                {copy.home.ctaTitle}
-              </h2>
-              <p className="m-0 mx-auto mb-8 max-w-[520px] text-white">
-                {copy.home.ctaSubtitle}
-              </p>
-              <a
-                href="/contact"
-                onClick={(e) => handleRouteClick(e, '/contact')}
-                className="anim-btn tap-target inline-block bg-white text-[var(--cta-btn-text)] font-medium px-7 py-[14px] rounded-[12px] hover:opacity-95"
-              >
-                {copy.common.requestQuote}
-              </a>
-            </div>
-          </Reveal>
-        </section>
-      </SparkleSection>
+      <CtaBanner
+        title={copy.home.ctaTitle}
+        buttonLabel={copy.common.requestQuote}
+        href="/request-quote"
+        onAction={() => onNavigate('/request-quote')}
+        sectionClassName="pt-[72px] pb-24"
+      />
     </>
   )
 }

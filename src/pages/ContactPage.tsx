@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
+import { Reveal } from '../components/Reveal'
 import { SparkleSection } from '../components/SparkleSection'
 import { useLocale } from '../context/useLocale'
 import { CONTACT_INFO, type SiteCopy } from '../data/siteContent'
@@ -115,7 +116,7 @@ export function ContactPage({ prefillProduct = null }: ContactPageProps) {
   return (
     <>
       <SparkleSection placement="top-left-filled">
-        <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-16 pb-14 box-border">
+        <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-14 sm:pt-16 pb-12 sm:pb-14 box-border">
           <p className="hero-enter m-0 mb-4 text-[14px] text-[var(--accent-text)] font-medium">
             {copy.contactPage.eyebrow}
           </p>
@@ -129,12 +130,12 @@ export function ContactPage({ prefillProduct = null }: ContactPageProps) {
       </SparkleSection>
 
       <SparkleSection placement="bottom-right-outline">
-        <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pb-[88px] grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6 box-border">
+        <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pb-16 sm:pb-[88px] grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6 box-border">
           <form
             onSubmit={handleSubmit}
             noValidate
             aria-label={copy.contactPage.formHeading}
-            className="hero-enter hero-delay-2 anim-card bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-8"
+            className="hero-enter hero-delay-2 anim-card bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-6 sm:p-8"
           >
             <div className="mb-4">
               <label
@@ -153,7 +154,7 @@ export function ContactPage({ prefillProduct = null }: ContactPageProps) {
                 value={values.name}
                 onChange={(e) => handleChange('name', e.target.value)}
                 onBlur={() => handleBlur('name')}
-                aria-invalid={errors.name ? 'true' : undefined}
+                aria-invalid={errors.name ? 'true' : 'false'}
                 aria-describedby={errors.name ? 'name-error' : undefined}
                 placeholder={copy.contactPage.namePlaceholder}
                 className="field-input w-full box-border bg-[var(--bg)] border border-[var(--border-strong)] rounded-[12px] px-[14px] py-3 text-[var(--text)] placeholder:text-[var(--text-muted)]/60 font-[inherit] transition-colors focus:border-[var(--accent)]"
@@ -187,7 +188,7 @@ export function ContactPage({ prefillProduct = null }: ContactPageProps) {
                 value={values.email}
                 onChange={(e) => handleChange('email', e.target.value)}
                 onBlur={() => handleBlur('email')}
-                aria-invalid={errors.email ? 'true' : undefined}
+                aria-invalid={errors.email ? 'true' : 'false'}
                 aria-describedby={errors.email ? 'email-error' : undefined}
                 placeholder={copy.contactPage.emailPlaceholder}
                 className="field-input w-full box-border bg-[var(--bg)] border border-[var(--border-strong)] rounded-[12px] px-[14px] py-3 text-[var(--text)] placeholder:text-[var(--text-muted)]/60 font-[inherit] transition-colors focus:border-[var(--accent)]"
@@ -218,7 +219,7 @@ export function ContactPage({ prefillProduct = null }: ContactPageProps) {
                 value={values.message}
                 onChange={(e) => handleChange('message', e.target.value)}
                 onBlur={() => handleBlur('message')}
-                aria-invalid={errors.message ? 'true' : undefined}
+                aria-invalid={errors.message ? 'true' : 'false'}
                 aria-describedby={errors.message ? 'msg-error' : undefined}
                 placeholder={copy.contactPage.messagePlaceholder}
                 className="field-input w-full box-border bg-[var(--bg)] border border-[var(--border-strong)] rounded-[12px] px-[14px] py-3 text-[var(--text)] placeholder:text-[var(--text-muted)]/60 font-[inherit] resize-y transition-colors focus:border-[var(--accent)]"
@@ -249,30 +250,109 @@ export function ContactPage({ prefillProduct = null }: ContactPageProps) {
                   : 'visually-hidden'
               }
             >
-              {submitted ? copy.contactPage.sentText : ''}
+              {submitted ? (
+                <>
+                  <p className="m-0 mb-1 font-heading font-semibold text-[15px]">
+                    {copy.contactPage.sentTitle}
+                  </p>
+                  <p className="m-0 text-[var(--text-muted)]">
+                    {copy.contactPage.sentText} {CONTACT_INFO.email}
+                  </p>
+                </>
+              ) : (
+                ''
+              )}
             </div>
           </form>
 
-          <div className="hero-enter hero-delay-3 anim-card bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-8">
+          <div className="hero-enter hero-delay-3 anim-card bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-6 sm:p-8">
             <h2 className="m-0 mb-5 font-heading font-semibold text-[20px]">
               MAYS TEXTILE
             </h2>
             <p className="m-0 mb-4 text-[var(--text-muted)]">
-              Address
+              {copy.contactPage.addressLabel}
               <br />
               <span className="text-[var(--text)]">{CONTACT_INFO.address}</span>
             </p>
             <p className="m-0 mb-4 text-[var(--text-muted)]">
-              Email
+              {copy.contactPage.emailFieldLabel}
               <br />
               <span className="text-[var(--text)]">{CONTACT_INFO.email}</span>
             </p>
             <p className="m-0 text-[var(--text-muted)]">
-              Phone
+              {copy.contactPage.phoneLabel}
               <br />
               <span className="text-[var(--text)]">{CONTACT_INFO.phone}</span>
             </p>
           </div>
+        </section>
+      </SparkleSection>
+
+      <SparkleSection placement="top-right-filled">
+        <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pb-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-4 box-border">
+          <Reveal>
+            <div className="anim-card h-full bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-7">
+              <h2 className="m-0 mb-3 font-heading font-semibold text-[20px]">
+                {copy.contactPage.workingHoursTitle}
+              </h2>
+              <p className="m-0 text-[var(--text-muted)]">
+                {copy.contactPage.workingHoursLine1}
+                <br />
+                {copy.contactPage.workingHoursLine2}
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delayMs={65}>
+            <div className="anim-card h-full bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-7">
+              <h2 className="m-0 mb-3 font-heading font-semibold text-[20px]">
+                {copy.contactPage.messageUsTitle}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href="#telegram"
+                  className="anim-btn tap-target inline-block border border-[var(--border-strong)] hover:border-[var(--accent)] text-[var(--text)] font-medium px-4 py-2.5 rounded-[12px] transition-colors"
+                >
+                  Telegram
+                </a>
+                <a
+                  href="#whatsapp"
+                  className="anim-btn tap-target inline-block border border-[var(--border-strong)] hover:border-[var(--accent)] text-[var(--text)] font-medium px-4 py-2.5 rounded-[12px] transition-colors"
+                >
+                  {copy.contactPage.whatsappLabel}
+                </a>
+              </div>
+              <p className="m-0 mt-3 text-[14px] text-[var(--text-muted)]">
+                {copy.contactPage.replyTime}
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delayMs={130}>
+            <div className="anim-card h-full bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-7">
+              <h2 className="m-0 mb-3 font-heading font-semibold text-[20px]">
+                {copy.contactPage.visitUsTitle}
+              </h2>
+              <p className="m-0 text-[var(--text-muted)]">
+                {copy.contactPage.visitAddress}
+                <br />
+                {copy.contactPage.visitCity}
+              </p>
+            </div>
+          </Reveal>
+        </section>
+      </SparkleSection>
+
+      <SparkleSection placement="bottom-left-outline">
+        <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pb-[72px] box-border">
+          <Reveal>
+            <div
+              data-picture-slot=""
+              className="w-full aspect-[16/8] sm:aspect-[16/6] bg-[var(--bg-band)] border border-[var(--border)] rounded-[24px] sm:rounded-[28px] flex items-center justify-center text-[var(--text-muted)] text-[14px]"
+            >
+              {copy.contactPage.mapLabel}
+            </div>
+          </Reveal>
         </section>
       </SparkleSection>
     </>

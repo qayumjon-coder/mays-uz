@@ -44,8 +44,8 @@ export function Footer({ onNavigate }: FooterProps) {
               {copy.common.footerTagline}
             </p>
             <a
-              href="/contact"
-              onClick={(e) => handleLinkClick(e, '/contact')}
+              href="/request-quote"
+              onClick={(e) => handleLinkClick(e, '/request-quote')}
               className="anim-btn tap-target inline-block bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-[15px] px-5 py-3 rounded-[12px]"
             >
               {copy.common.requestQuote}

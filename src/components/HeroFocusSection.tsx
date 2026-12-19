@@ -372,8 +372,8 @@ export function HeroFocusSection({
             </p>
             <div className="flex flex-wrap gap-3">
               <a
-                href="/contact"
-                onClick={(e) => handleRouteClick(e, '/contact')}
+                href="/request-quote"
+                onClick={(e) => handleRouteClick(e, '/request-quote')}
                 className="tap-target bg-(--accent) hover:bg-(--accent-hover) text-white font-medium px-6 py-3.5 rounded-xl"
               >
                 {copy.common.requestQuote}
@@ -458,8 +458,8 @@ export function HeroFocusSection({
                 </p>
                 <div className="hero-enter hero-delay-3 flex flex-wrap gap-3">
                   <a
-                    href="/contact"
-                    onClick={(e) => handleRouteClick(e, '/contact')}
+                    href="/request-quote"
+                    onClick={(e) => handleRouteClick(e, '/request-quote')}
                     className="anim-btn tap-target bg-(--accent) hover:bg-(--accent-hover) text-white font-medium px-6 py-3.5 rounded-xl"
                   >
                     {copy.common.requestQuote}
@@ -627,8 +627,8 @@ export function HeroFocusSection({
 
               <div className="flex flex-wrap gap-3">
                 <a
-                  href="/contact"
-                  onClick={(e) => handleRouteClick(e, '/contact')}
+                  href="/request-quote"
+                  onClick={(e) => handleRouteClick(e, '/request-quote')}
                   className="anim-btn tap-target bg-[#2F6BFF] hover:bg-[#1F4FD8] text-white font-medium text-[16px] px-7 py-4 rounded-xl"
                 >
                   {copy.common.requestQuote}

@@ -3,19 +3,40 @@ import { useEffect, useRef, useState } from 'react'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { LocaleProvider } from './context/LocaleContext'
+import { PageTransitionProvider } from './context/PageTransitionContext'
 import { useLocale } from './context/useLocale'
-import type { PageRoute } from './data/siteContent'
+import {
+  PRODUCT_CATALOG,
+  type PageRoute,
+  type ProductCategoryKey,
+} from './data/siteContent'
 import { AboutPage } from './pages/AboutPage'
 import { ContactPage } from './pages/ContactPage'
 import { HomePage } from './pages/HomePage'
 import { ManufacturingPage } from './pages/ManufacturingPage'
+import { NotFoundPage } from './pages/NotFoundPage'
+import { ProductDetailPage } from './pages/ProductDetailPage'
 import { ProductsPage } from './pages/ProductsPage'
 import { QualityPage } from './pages/QualityPage'
+import { QuoteRequestPage } from './pages/QuoteRequestPage'
+
+function resolveProductId(pathname: string): string | null {
+  const normalized = pathname.replace(/\/+$/, '') || '/'
+  if (!normalized.startsWith('/products/')) return null
+  const slug = normalized.slice('/products/'.length)
+  return PRODUCT_CATALOG.some((item) => item.id === slug) ? slug : null
+}
 
 function resolveRoute(pathname: string): PageRoute {
   const normalized = pathname.replace(/\/+$/, '') || '/'
   if (normalized === '/process') {
     return '/manufacturing'
+  }
+  if (normalized === '/quote' || normalized === '/request-quote') {
+    return '/request-quote'
+  }
+  if (normalized.startsWith('/products/')) {
+    return resolveProductId(normalized) ? '/products' : '/404'
   }
   if (
     normalized === '/' ||
@@ -23,11 +44,12 @@ function resolveRoute(pathname: string): PageRoute {
     normalized === '/products' ||
     normalized === '/manufacturing' ||
     normalized === '/quality' ||
-    normalized === '/contact'
+    normalized === '/contact' ||
+    normalized === '/404'
   ) {
     return normalized
   }
-  return '/'
+  return '/404'
 }
 
 function AppShell() {
@@ -35,6 +57,11 @@ function AppShell() {
   const [route, setRoute] = useState<PageRoute>(() =>
     resolveRoute(window.location.pathname)
   )
+  const [activeProductId, setActiveProductId] = useState<string | null>(() =>
+    resolveProductId(window.location.pathname)
+  )
+  const [productCategory, setProductCategory] =
+    useState<ProductCategoryKey>('all')
   const [processStep, setProcessStep] = useState(0)
   const [quoteProduct, setQuoteProduct] = useState<string | null>(null)
   const lenisRef = useRef<Lenis | null>(null)
@@ -56,57 +83,89 @@ function AppShell() {
   }, [])
 
   useEffect(() => {
-    document.title = copy.titles[route]
+    if (route === '/products' && activeProductId) {
+      const name = copy.productsPage.productNames[activeProductId]
+      document.title = name ? `${name} — Mays Textile` : copy.titles[route]
+    } else {
+      document.title = copy.titles[route]
+    }
     lenisRef.current?.resize()
-  }, [copy.titles, route])
+  }, [copy.titles, copy.productsPage.productNames, route, activeProductId])
 
   useEffect(() => {
     function handlePopState() {
       setRoute(resolveRoute(window.location.pathname))
+      setActiveProductId(resolveProductId(window.location.pathname))
     }
     window.addEventListener('popstate', handlePopState)
     return () => window.removeEventListener('popstate', handlePopState)
   }, [])
 
+  function scrollToTopImmediate() {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
+  }
+
   function handleNavigate(nextRoute: PageRoute) {
-    if (nextRoute !== '/contact') {
+    if (nextRoute !== '/contact' && nextRoute !== '/request-quote') {
       setQuoteProduct(null)
     }
     if (nextRoute === '/manufacturing') {
       setProcessStep(0)
     }
-    if (nextRoute !== route) {
+    if (nextRoute === '/products') {
+      setActiveProductId(null)
+      setProductCategory('all')
+    } else {
+      setActiveProductId(null)
+    }
+    if (nextRoute !== route || window.location.pathname !== nextRoute) {
       window.history.pushState(null, '', nextRoute)
       setRoute(nextRoute)
     }
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true })
-    } else {
-      window.scrollTo({ top: 0, behavior: 'auto' })
+    scrollToTopImmediate()
+  }
+
+  function handleOpenProducts(category: ProductCategoryKey = 'all') {
+    setQuoteProduct(null)
+    setActiveProductId(null)
+    setProductCategory(category)
+    if (window.location.pathname !== '/products') {
+      window.history.pushState(null, '', '/products')
     }
+    setRoute('/products')
+    scrollToTopImmediate()
+  }
+
+  function handleOpenProduct(productId: string) {
+    setQuoteProduct(null)
+    setActiveProductId(productId)
+    const nextPath = `/products/${productId}`
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState(null, '', nextPath)
+    }
+    setRoute('/products')
+    scrollToTopImmediate()
   }
 
   function handleOpenProcessStep(stepIndex: number) {
     setProcessStep(stepIndex)
     setQuoteProduct(null)
+    setActiveProductId(null)
     window.history.pushState(null, '', '/manufacturing')
     setRoute('/manufacturing')
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true })
-    } else {
-      window.scrollTo({ top: 0, behavior: 'auto' })
-    }
+    scrollToTopImmediate()
   }
 
   function handleRequestProductQuote(productName: string) {
     setQuoteProduct(productName)
-    window.history.pushState(null, '', '/contact')
-    setRoute('/contact')
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true })
-    } else {
-      window.scrollTo({ top: 0, behavior: 'auto' })
-    }
+    setActiveProductId(null)
+    window.history.pushState(null, '', '/request-quote')
+    setRoute('/request-quote')
+    scrollToTopImmediate()
   }
 
   function handleScrollToTarget(selector: string) {
@@ -115,6 +174,17 @@ function AppShell() {
       return
     }
     document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  function handleScrollToY(y: number, immediate = false) {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(
+        y,
+        immediate ? { immediate: true } : { duration: 0.9 }
+      )
+      return
+    }
+    window.scrollTo({ top: y, behavior: immediate ? 'auto' : 'smooth' })
   }
 
   return (
@@ -126,7 +196,7 @@ function AppShell() {
       <Header currentRoute={route} onNavigate={handleNavigate} />
 
       <main
-        key={route}
+        key={`${route}-${activeProductId ?? productCategory}`}
         id="main-content"
         tabIndex={-1}
         className="flex-1 flex flex-col page-transition"
@@ -134,19 +204,34 @@ function AppShell() {
         {route === '/' && (
           <HomePage
             onNavigate={handleNavigate}
+            onOpenProduct={handleOpenProduct}
             onScrollToTarget={handleScrollToTarget}
             onSelectProcessStep={handleOpenProcessStep}
           />
         )}
         {route === '/about' && <AboutPage />}
-        {route === '/products' && (
-          <ProductsPage onRequestProductQuote={handleRequestProductQuote} />
-        )}
+        {route === '/products' &&
+          (activeProductId ? (
+            <ProductDetailPage
+              key={activeProductId}
+              productId={activeProductId}
+              onOpenProducts={handleOpenProducts}
+              onOpenProduct={handleOpenProduct}
+              onRequestProductQuote={handleRequestProductQuote}
+            />
+          ) : (
+            <ProductsPage
+              initialCategory={productCategory}
+              onOpenProduct={handleOpenProduct}
+              onRequestProductQuote={handleRequestProductQuote}
+            />
+          ))}
         {route === '/manufacturing' && (
           <ManufacturingPage
             key={`manufacturing-${processStep}`}
             initialStep={processStep}
             onNavigate={handleNavigate}
+            onScrollToY={handleScrollToY}
           />
         )}
         {route === '/quality' && <QualityPage />}
@@ -156,6 +241,13 @@ function AppShell() {
             prefillProduct={quoteProduct}
           />
         )}
+        {route === '/request-quote' && (
+          <QuoteRequestPage
+            key={`quote-${quoteProduct ?? 'default'}`}
+            prefillProduct={quoteProduct}
+          />
+        )}
+        {route === '/404' && <NotFoundPage onNavigate={handleNavigate} />}
       </main>
 
       <Footer onNavigate={handleNavigate} />
@@ -166,7 +258,9 @@ function AppShell() {
 function App() {
   return (
     <LocaleProvider>
-      <AppShell />
+      <PageTransitionProvider>
+        <AppShell />
+      </PageTransitionProvider>
     </LocaleProvider>
   )
 }

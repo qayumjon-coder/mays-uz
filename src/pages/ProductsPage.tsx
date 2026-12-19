@@ -8,15 +8,21 @@ import {
 } from '../data/siteContent'
 
 interface ProductsPageProps {
+  initialCategory?: ProductCategoryKey
+  onOpenProduct: (productId: string) => void
   onRequestProductQuote: (productName: string) => void
 }
 
 const FILTER_KEYS: ProductCategoryKey[] = ['all', 'tops', 'bottoms', 'sleepwear']
 
-export function ProductsPage({ onRequestProductQuote }: ProductsPageProps) {
+export function ProductsPage({
+  initialCategory = 'all',
+  onOpenProduct,
+  onRequestProductQuote,
+}: ProductsPageProps) {
   const { copy } = useLocale()
   const [activeCategory, setActiveCategory] =
-    useState<ProductCategoryKey>('all')
+    useState<ProductCategoryKey>(initialCategory)
 
   const filteredProducts =
     activeCategory === 'all'
@@ -83,7 +89,7 @@ export function ProductsPage({ onRequestProductQuote }: ProductsPageProps) {
 
       <SparkleSection placement="bottom-right-outline">
         <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pb-[72px] box-border">
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-4">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-4">
             {filteredProducts.map((product, idx) => {
               const productName = copy.productsPage.productNames[product.id]
               const categoryLabel =
@@ -111,19 +117,55 @@ export function ProductsPage({ onRequestProductQuote }: ProductsPageProps) {
               return (
                 <Reveal key={product.id} delayMs={(idx % 3) * 55}>
                   <article className="anim-card h-full bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-2 flex flex-col box-border">
-                    <div
-                      data-picture-slot=""
-                      className="w-full aspect-[4/3] bg-[var(--bg-band)] rounded-[12px] flex items-center justify-center text-[var(--text-muted)] text-[14px]"
+                    <a
+                      href={`/products/${product.id}`}
+                      onClick={(e) => {
+                        if (
+                          e.metaKey ||
+                          e.ctrlKey ||
+                          e.shiftKey ||
+                          e.altKey ||
+                          e.button !== 0
+                        ) {
+                          return
+                        }
+                        e.preventDefault()
+                        onOpenProduct(product.id)
+                      }}
+                      className="block rounded-[12px] focus-visible:outline-2"
                     >
-                      {product.photoLabel}
-                    </div>
+                      <div
+                        data-picture-slot=""
+                        className="w-full aspect-[4/3] bg-[var(--bg-band)] rounded-[12px] flex items-center justify-center text-[var(--text-muted)] text-[14px]"
+                      >
+                        {product.photoLabel}
+                      </div>
+                    </a>
 
                     <div className="px-3 pt-5 pb-3 flex-1 flex flex-col">
                       <p className="m-0 mb-1 text-[13px] text-[var(--accent-text)] font-medium">
                         {categoryLabel}
                       </p>
                       <h2 className="m-0 mb-4 font-heading font-semibold text-[22px]">
-                        {productName}
+                        <a
+                          href={`/products/${product.id}`}
+                          onClick={(e) => {
+                            if (
+                              e.metaKey ||
+                              e.ctrlKey ||
+                              e.shiftKey ||
+                              e.altKey ||
+                              e.button !== 0
+                            ) {
+                              return
+                            }
+                            e.preventDefault()
+                            onOpenProduct(product.id)
+                          }}
+                          className="text-[var(--text)] hover:text-[var(--accent-text)] transition-colors"
+                        >
+                          {productName}
+                        </a>
                       </h2>
 
                       <div>
@@ -143,7 +185,7 @@ export function ProductsPage({ onRequestProductQuote }: ProductsPageProps) {
                       </div>
 
                       <a
-                        href="/contact"
+                        href="/request-quote"
                         onClick={(e) => handleQuoteClick(e, productName)}
                         className="anim-btn tap-target block text-center mt-auto pt-4"
                       >

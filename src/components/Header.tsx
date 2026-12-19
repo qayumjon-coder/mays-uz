@@ -99,8 +99,8 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
           <ThemeToggle compact />
 
           <a
-            href="/contact"
-            onClick={(e) => handleLinkClick(e, '/contact')}
+            href="/request-quote"
+            onClick={(e) => handleLinkClick(e, '/request-quote')}
             className="anim-btn tap-target bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-[14px] sm:text-[15px] px-4 sm:px-5 py-2.5 sm:py-3 rounded-[12px]"
           >
             {copy.common.requestQuote}

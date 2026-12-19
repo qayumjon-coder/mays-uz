@@ -50,6 +50,15 @@
   --star-fill-opacity: 0.16;
   --star-stroke-color: #2F6BFF;
   --star-stroke-opacity: 0.5;
+  --menu-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+  --cta-banner-bg: linear-gradient(115deg, #2F6BFF 0%, #1F4FD8 45%, #0B1220 100%);
+  --cta-banner-text: #FFFFFF;
+  --cta-circle-bg: #FFFFFF;
+  --cta-circle-icon: #1F4FD8;
+  --cta-star-fill: #FFFFFF;
+  --cta-star-fill-opacity: 0.1;
+  --cta-star-stroke: #FFFFFF;
+  --cta-star-stroke-opacity: 0.5;
   --danger: #D9383A;
 
   @media (prefers-color-scheme: dark) {
@@ -65,6 +74,18 @@
     --star-fill-opacity: 0.22;
     --star-stroke-color: #6B9BFF;
     --star-stroke-opacity: 0.55;
+    --menu-shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.65);
+    --cta-banner-bg:
+      radial-gradient(circle at 88% 15%, rgba(47, 107, 255, 0.55) 0%, rgba(47, 107, 255, 0) 55%),
+      radial-gradient(circle at 5% 100%, rgba(107, 155, 255, 0.22) 0%, rgba(107, 155, 255, 0) 45%),
+      #0D1220;
+    --cta-banner-text: #F5F7FA;
+    --cta-circle-bg: #2F6BFF;
+    --cta-circle-icon: #FFFFFF;
+    --cta-star-fill: #2F6BFF;
+    --cta-star-fill-opacity: 0.3;
+    --cta-star-stroke: #6B9BFF;
+    --cta-star-stroke-opacity: 0.55;
     --danger: #FF6B6B;
   }
 
@@ -94,6 +115,18 @@
     --star-fill-opacity: 0.22;
     --star-stroke-color: #6B9BFF;
     --star-stroke-opacity: 0.55;
+    --menu-shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.65);
+    --cta-banner-bg:
+      radial-gradient(circle at 88% 15%, rgba(47, 107, 255, 0.55) 0%, rgba(47, 107, 255, 0) 55%),
+      radial-gradient(circle at 5% 100%, rgba(107, 155, 255, 0.22) 0%, rgba(107, 155, 255, 0) 45%),
+      #0D1220;
+    --cta-banner-text: #F5F7FA;
+    --cta-circle-bg: #2F6BFF;
+    --cta-circle-icon: #FFFFFF;
+    --cta-star-fill: #2F6BFF;
+    --cta-star-fill-opacity: 0.3;
+    --cta-star-stroke: #6B9BFF;
+    --cta-star-stroke-opacity: 0.55;
     --danger: #FF6B6B;
   }
 
@@ -111,6 +144,15 @@
     --star-fill-opacity: 0.16;
     --star-stroke-color: #2F6BFF;
     --star-stroke-opacity: 0.5;
+    --menu-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+    --cta-banner-bg: linear-gradient(115deg, #2F6BFF 0%, #1F4FD8 45%, #0B1220 100%);
+    --cta-banner-text: #FFFFFF;
+    --cta-circle-bg: #FFFFFF;
+    --cta-circle-icon: #1F4FD8;
+    --cta-star-fill: #FFFFFF;
+    --cta-star-fill-opacity: 0.1;
+    --cta-star-stroke: #FFFFFF;
+    --cta-star-stroke-opacity: 0.5;
     --danger: #D9383A;
   }
 
@@ -147,7 +189,7 @@ a {
   text-decoration: none;
 }
 
-:where(a:any-link, button, input, textarea, [tabindex]):focus-visible {
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -164,6 +206,19 @@ a {
   white-space: nowrap !important;
 }
 
+.sr-control {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+  opacity: 0 !important;
+}
+
 .skip-link:focus-visible {
   position: fixed;
   top: 12px;
@@ -176,8 +231,56 @@ a {
   font-weight: 500;
 }
 
-.field-input:user-invalid {
+.field-input:focus-visible {
+  outline: none !important;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.field-input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.field-input[type='number']::-webkit-inner-spin-button,
+.field-input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.field-input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.7;
+  padding: 4px;
+  border-radius: 6px;
+  transition: opacity 160ms ease;
+}
+
+.field-input[type='date']::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+.field-input:user-invalid,
+.field-input[aria-invalid='true'] {
   border-color: var(--danger);
+}
+
+@keyframes custom-select-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .custom-select-menu {
+    transform-origin: top center;
+    animation: custom-select-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
 }
 
 @media (pointer: coarse) {
@@ -337,5 +440,221 @@ a {
       animation-timeline: view();
       animation-range: entry 0% exit 100%;
     }
+  }
+}
+
+/* CTA 10s Cycle (~0.66s Sheen + Optical White Star Bloom & Refined Light Trace) */
+@keyframes cta-sheen-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-115%, 0, 0) skewX(-20deg);
+  }
+  1.05% {
+    opacity: 1;
+  }
+  5.25% {
+    opacity: 1;
+  }
+  6.65%,
+  100% {
+    opacity: 0;
+    transform: translate3d(280%, 0, 0) skewX(-20deg);
+  }
+}
+
+@keyframes cta-star-ignite-left {
+  0% {
+    opacity: 0;
+  }
+  0.84% {
+    opacity: 0.8;
+  }
+  1.68% {
+    opacity: 1;
+  }
+  2.94% {
+    opacity: 0.45;
+  }
+  4.55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes cta-star-ignite-right {
+  0%,
+  3.15% {
+    opacity: 0;
+  }
+  3.85% {
+    opacity: 0.7;
+  }
+  4.27%,
+  5.74% {
+    opacity: 1;
+  }
+  7.7% {
+    opacity: 0.68;
+  }
+  9.8% {
+    opacity: 0.32;
+  }
+  12.25%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes cta-star-light-trace {
+  0%,
+  3.92% {
+    opacity: 0;
+    transform: scale(1);
+    stroke-width: 0.35px;
+  }
+  4.27% {
+    opacity: 1;
+    transform: scale(1.24);
+    stroke-width: 0.5px;
+  }
+  4.76% {
+    opacity: 0.94;
+    transform: scale(1.54);
+    stroke-width: 1.4px;
+  }
+  5.46% {
+    opacity: 0.8;
+    transform: scale(1.84);
+    stroke-width: 2.8px;
+  }
+  6.3% {
+    opacity: 0.52;
+    transform: scale(2.06);
+    stroke-width: 4.2px;
+  }
+  7.35% {
+    opacity: 0.2;
+    transform: scale(2.18);
+    stroke-width: 5px;
+  }
+  8.54%,
+  100% {
+    opacity: 0;
+    transform: scale(2.22);
+    stroke-width: 5.2px;
+  }
+}
+
+.cta-sheen-layer,
+.cta-star-ignite-left,
+.cta-star-ignite-right,
+.cta-star-light-trace {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta-sheen-layer {
+    will-change: transform, opacity;
+    animation: cta-sheen-sweep 10s linear infinite;
+  }
+
+  .cta-star-ignite-left {
+    will-change: opacity;
+    animation: cta-star-ignite-left 10s linear infinite;
+  }
+
+  .cta-star-ignite-right {
+    will-change: opacity;
+    animation: cta-star-ignite-right 10s linear infinite;
+  }
+
+  .cta-star-light-trace {
+    will-change: transform, opacity;
+    transform-origin: center;
+    animation: cta-star-light-trace 10s linear infinite;
+  }
+}
+
+/* CTA Click Launch: Straight Wind Lines + Intact Text Left & Arrow Right FIRST -> Card Expands Fullscreen */
+@keyframes cta-text-exit-left {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  55% {
+    opacity: 0.9;
+    transform: translate3d(-46px, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-96px, 0, 0);
+  }
+}
+
+@keyframes cta-circle-exit-right {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  55% {
+    opacity: 0.95;
+    transform: translate3d(48px, 0, 0) scale(0.98);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(96px, 0, 0) scale(0.95);
+  }
+}
+
+@keyframes cta-wind-straight-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--wind-from, 90%), 0, 0);
+  }
+  12% {
+    opacity: var(--wind-opacity, 0.85);
+  }
+  82% {
+    opacity: var(--wind-opacity, 0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--wind-to, -70%), 0, 0);
+  }
+}
+
+@keyframes cta-flood-dissolve {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.cta-wind-line {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta-launch-text-left {
+    will-change: transform, opacity;
+    animation: cta-text-exit-left 740ms cubic-bezier(0.32, 0.12, 0.3, 1) forwards;
+  }
+
+  .cta-launch-circle-right {
+    will-change: transform, opacity;
+    animation: cta-circle-exit-right 720ms cubic-bezier(0.32, 0.12, 0.3, 1) forwards;
+  }
+
+  .cta-wind-line-active {
+    will-change: transform, opacity;
+    animation: cta-wind-straight-sweep var(--wind-dur, 700ms)
+      cubic-bezier(0.32, 0.12, 0.3, 1) var(--wind-delay, 0ms) forwards;
+  }
+
+  .cta-flood-fadeout {
+    will-change: opacity;
+    animation: cta-flood-dissolve 380ms ease-out forwards;
   }
 }
