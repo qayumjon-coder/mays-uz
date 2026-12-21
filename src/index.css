@@ -233,8 +233,20 @@ section[id],
   border-top: 1px solid var(--border);
 }
 
+.site-header:not(.is-wide) .desktop-theme-toggle {
+  display: none;
+}
+
 .site-header:not(.is-wide) .site-nav {
   margin-inline-start: auto;
+}
+
+.site-header.is-wide .mobile-theme-toggle {
+  display: none;
+}
+
+.site-header.is-wide .header-inner {
+  gap: 1rem;
 }
 
 .site-header.is-wide .header-inner > * {
@@ -258,8 +270,7 @@ section[id],
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1rem;
   flex: 1 0 auto;
   inline-size: auto;
   max-inline-size: none;
@@ -281,7 +292,8 @@ section[id],
 .site-header.is-wide .site-menu-list {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.75rem;
+  margin-inline: auto;
 }
 
 .site-header.is-wide .site-menu-actions {

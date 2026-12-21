@@ -315,6 +315,10 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                   })}
                 </div>
 
+                <div className="desktop-theme-toggle">
+                  <ThemeToggle compact />
+                </div>
+
                 <a
                   href="/request-quote"
                   onClick={(e) => handleLinkClick(e, '/request-quote')}
@@ -328,7 +332,9 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
             </div>
           </nav>
 
-          <ThemeToggle compact />
+          <div className="mobile-theme-toggle">
+            <ThemeToggle compact />
+          </div>
         </div>
       </header>
     </div>
