@@ -6,6 +6,7 @@ import {
   SOCIAL_LINKS,
   type PageRoute,
 } from '../data/siteContent'
+import { MaysLogo } from './MaysLogo'
 import { ThemeToggle } from './ThemeToggle'
 
 interface FooterProps {
@@ -37,9 +38,16 @@ export function Footer({ onNavigate }: FooterProps) {
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-12 pb-7 box-border">
         <div className="flex flex-wrap gap-10 pb-8 border-b border-[var(--border)]">
           <div className="flex-[2_1_280px]">
-            <p className="m-0 mb-3 font-heading font-extrabold text-[18px] tracking-[0.14em] text-[var(--text)]">
-              MAYS TEXTILE
-            </p>
+            <a
+              href="/"
+              onClick={(e) => handleLinkClick(e, '/')}
+              className="inline-block mb-3 text-[var(--text)] hover:text-[var(--text)] transition-opacity hover:opacity-90"
+            >
+              <MaysLogo
+                className="h-11 sm:h-12 w-auto block"
+                title="Mays Textile"
+              />
+            </a>
             <p className="m-0 mb-5 text-[15px] text-[var(--text-muted)] max-w-[300px]">
               {copy.common.footerTagline}
             </p>

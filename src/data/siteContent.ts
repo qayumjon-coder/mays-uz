@@ -202,6 +202,8 @@ export interface SiteCopy {
     copyright: string
     switchToLight: string
     switchToDark: string
+    menu: string
+    closeMenu: string
   }
   hero: {
     eyebrow: string
@@ -227,12 +229,16 @@ export interface SiteCopy {
   }
   home: {
     products: string[]
+    viewAllProducts: string
+    productCardCta: string
     servicesEyebrow: string
     servicesTitle: string
     services: Array<{ number: string; title: string; description: string }>
     processEyebrow: string
     processTitle: string
-    processSteps: Array<{ step: string; title: string }>
+    processSubtitle: string
+    processStageCta: string
+    processSteps: Array<{ step: string; title: string; description: string }>
     metricsLabels: string[]
     ctaTitle: string
     ctaSubtitle: string
@@ -417,6 +423,8 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       copyright: '© 2026 Mays Textile. All rights reserved.',
       switchToLight: 'Light theme',
       switchToDark: 'Dark theme',
+      menu: 'Menu',
+      closeMenu: 'Close menu',
     },
     hero: {
       eyebrow: 'Apparel manufacturer in Tashkent, Uzbekistan',
@@ -472,6 +480,8 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
     },
     home: {
       products: PRODUCTS,
+      viewAllProducts: 'All products',
+      productCardCta: 'View details',
       servicesEyebrow: 'Services',
       servicesTitle: 'Three ways to work with us',
       services: [
@@ -496,13 +506,46 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       ],
       processEyebrow: 'Process',
       processTitle: 'From fabric to shipment',
+      processSubtitle:
+        'Every order follows six controlled stages inside our Tashkent facility, with inspection checkpoints before moving forward.',
+      processStageCta: 'Open stage',
       processSteps: [
-        { step: 'Step 1', title: 'Fabric' },
-        { step: 'Step 2', title: 'Cutting' },
-        { step: 'Step 3', title: 'Sewing' },
-        { step: 'Step 4', title: 'Printing and finishing' },
-        { step: 'Step 5', title: 'Quality control' },
-        { step: 'Step 6', title: 'Export' },
+        {
+          step: 'Step 1',
+          title: 'Fabric',
+          description:
+            'Sourcing knitted jersey, pique, French terry, and fleece, verified on 4-point inspection frames before cutting.',
+        },
+        {
+          step: 'Step 2',
+          title: 'Cutting',
+          description:
+            'Automated CAD nesting and precision cutting matched to your graded patterns and shrinkage allowance.',
+        },
+        {
+          step: 'Step 3',
+          title: 'Sewing',
+          description:
+            'Modular industrial sewing lines configured for knitwear seams, ribbing, and consistent stitch tension.',
+        },
+        {
+          step: 'Step 4',
+          title: 'Printing and finishing',
+          description:
+            'Multi-color screen printing, embroidery, custom woven labels, steam pressing, and retail-ready folding.',
+        },
+        {
+          step: 'Step 5',
+          title: 'Quality control',
+          description:
+            'Inline sewing checks paired with final AQL lot audits for measurements, colorfastness, and workmanship.',
+        },
+        {
+          step: 'Step 6',
+          title: 'Export',
+          description:
+            'Barcode tagging, carton packing, export documentation, and coordinated freight from Tashkent.',
+        },
       ],
       metricsLabels: [
         'Pieces per month',
@@ -845,6 +888,8 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       copyright: '© 2026 Mays Textile. Все права защищены.',
       switchToLight: 'Светлая тема',
       switchToDark: 'Тёмная тема',
+      menu: 'Меню',
+      closeMenu: 'Закрыть меню',
     },
     hero: {
       eyebrow: 'Производитель одежды в Ташкенте, Узбекистан',
@@ -908,6 +953,8 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
         'Джоггеры',
         'Пижамы',
       ],
+      viewAllProducts: 'Вся продукция',
+      productCardCta: 'Подробнее',
       servicesEyebrow: 'Услуги',
       servicesTitle: 'Три формата сотрудничества',
       services: [
@@ -932,13 +979,46 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       ],
       processEyebrow: 'Процесс',
       processTitle: 'От полотна до отгрузки',
+      processSubtitle:
+        'Каждый заказ проходит шесть контролируемых этапов на нашей фабрике в Ташкенте с проверкой перед переходом на следующий шаг.',
+      processStageCta: 'Открыть этап',
       processSteps: [
-        { step: 'Шаг 1', title: 'Полотно' },
-        { step: 'Шаг 2', title: 'Раскрой' },
-        { step: 'Шаг 3', title: 'Пошив' },
-        { step: 'Шаг 4', title: 'Печать и отделка' },
-        { step: 'Шаг 5', title: 'Контроль качества' },
-        { step: 'Шаг 6', title: 'Экспорт' },
+        {
+          step: 'Шаг 1',
+          title: 'Полотно',
+          description:
+            'Закупка кулирки, пике и футера с обязательной проверкой на 4-балльных браковочных столах до раскроя.',
+        },
+        {
+          step: 'Шаг 2',
+          title: 'Раскрой',
+          description:
+            'Автоматизированная CAD-раскладка и точный раскрой по вашей размерной сетке и нормам усадки.',
+        },
+        {
+          step: 'Шаг 3',
+          title: 'Пошив',
+          description:
+            'Модульные швейные линии, настроенные под трикотажные швы, обработку горловины и стабильную строчку.',
+        },
+        {
+          step: 'Шаг 4',
+          title: 'Печать и отделка',
+          description:
+            'Многоцветная шелкография, вышивка, вшивные бирки, влажно-тепловая обработка и упаковка.',
+        },
+        {
+          step: 'Шаг 5',
+          title: 'Контроль качества',
+          description:
+            'Межоперационная проверка и финальный AQL-аудит партии по замерам, цвету и качеству швов.',
+        },
+        {
+          step: 'Шаг 6',
+          title: 'Экспорт',
+          description:
+            'Маркировка штрих-кодами, упаковка в короба, экспортные документы и отправка из Ташкента.',
+        },
       ],
       metricsLabels: [
         'Изделий в месяц',
@@ -1284,6 +1364,8 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       copyright: '© 2026 Mays Textile. Barcha huquqlar himoyalangan.',
       switchToLight: 'Yorug‘ rejim',
       switchToDark: 'Tungi rejim',
+      menu: 'Menyu',
+      closeMenu: 'Menyuni yopish',
     },
     hero: {
       eyebrow: 'Toshkent, O‘zbekistondagi tikuvchilik fabrikasi',
@@ -1347,6 +1429,8 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
         'Joggerlar',
         'Pijamalar',
       ],
+      viewAllProducts: 'Barcha mahsulotlar',
+      productCardCta: 'Batafsil',
       servicesEyebrow: 'Xizmatlar',
       servicesTitle: 'Hamkorlikning uchta usuli',
       services: [
@@ -1371,13 +1455,46 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       ],
       processEyebrow: 'Jarayon',
       processTitle: 'Matodan jo‘natishgacha',
+      processSubtitle:
+        'Har bir buyurtma Toshkentdagi fabrikamizda keyingi bosqichga o‘tishdan oldin sifat nazorati bilan oltita bosqichdan o‘tadi.',
+      processStageCta: 'Bosqichni ochish',
       processSteps: [
-        { step: '1-bosqich', title: 'Mato' },
-        { step: '2-bosqich', title: 'Bichish' },
-        { step: '3-bosqich', title: 'Tikish' },
-        { step: '4-bosqich', title: 'Bosma va pardozlash' },
-        { step: '5-bosqich', title: 'Sifat nazorati' },
-        { step: '6-bosqich', title: 'Eksport' },
+        {
+          step: '1-bosqich',
+          title: 'Mato',
+          description:
+            'Kulir, pike, futer va flis matolarini tanlash hamda bichishdan oldin 4-balli dastgohlarda tekshirish.',
+        },
+        {
+          step: '2-bosqich',
+          title: 'Bichish',
+          description:
+            'O‘lcham jadvalingiz va kirishish me’yorlariga mos ravishda avtomatlashtirilgan CAD-bichish.',
+        },
+        {
+          step: '3-bosqich',
+          title: 'Tikish',
+          description:
+            'Trikotaj choklari, yoqa ishlovi va barqaror tikuv sifati uchun moslangan modulli liniyalar.',
+        },
+        {
+          step: '4-bosqich',
+          title: 'Bosma va pardozlash',
+          description:
+            'Ko‘p rangli trafaret bosma, kashta, brend yorliqlari, bug‘li dazmollash va qadoqlash.',
+        },
+        {
+          step: '5-bosqich',
+          title: 'Sifat nazorati',
+          description:
+            'Oraliq tekshiruvlar hamda o‘lcham, rang va choklar bo‘yicha yakuniy AQL partiya auditi.',
+        },
+        {
+          step: '6-bosqich',
+          title: 'Eksport',
+          description:
+            'Shtrix-kodlash, qutilarga joylash, eksport hujjatlari va Toshkentdan yuklab jo‘natish.',
+        },
       ],
       metricsLabels: [
         'Oylik dona mahsulot',

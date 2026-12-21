@@ -1,5 +1,7 @@
 import { CtaBanner } from '../components/CtaBanner'
 import { HeroFocusSection } from '../components/HeroFocusSection'
+import { HomeProcessTimeline } from '../components/HomeProcessTimeline'
+import { HomeProductsShowcase } from '../components/HomeProductsShowcase'
 import { Reveal } from '../components/Reveal'
 import { SparkleSection } from '../components/SparkleSection'
 import { useLocale } from '../context/useLocale'
@@ -68,7 +70,7 @@ export function HomePage({
       </section>
 
       <SparkleSection placement="bottom-right-outline">
-        <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-24 pb-10 box-border">
+        <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-24 pb-24 box-border">
           <Reveal>
             <p className="m-0 mb-3 text-[14px] text-[var(--accent-text)] font-medium">
               {copy.home.servicesEyebrow}
@@ -97,58 +99,18 @@ export function HomePage({
         </section>
       </SparkleSection>
 
-      <SparkleSection placement="top-right-filled">
-        <section
-          id="process"
-          className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-[72px] pb-10 box-border"
-        >
-          <Reveal>
-            <p className="m-0 mb-3 text-[14px] text-[var(--accent-text)] font-medium">
-              {copy.home.processEyebrow}
-            </p>
-            <h2 className="m-0 mb-10 font-heading font-extrabold text-[32px] sm:text-[40px] tracking-[-0.02em]">
-              {copy.home.processTitle}
-            </h2>
-          </Reveal>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-4">
-            {copy.home.processSteps.map((item, idx) => (
-              <Reveal key={item.step} delayMs={idx * 55}>
-                <a
-                  href="/manufacturing"
-                  onClick={(e) => {
-                    if (
-                      e.metaKey ||
-                      e.ctrlKey ||
-                      e.shiftKey ||
-                      e.altKey ||
-                      e.button !== 0
-                    ) {
-                      return
-                    }
-                    e.preventDefault()
-                    if (onSelectProcessStep) {
-                      onSelectProcessStep(idx)
-                    } else {
-                      onNavigate('/manufacturing')
-                    }
-                  }}
-                  className="anim-step block border-t-2 border-[var(--accent)] pt-4 text-[var(--text)] hover:text-[var(--accent-text)] transition-colors"
-                >
-                  <p className="m-0 mb-1 text-[14px] text-[var(--text-muted)]">
-                    {item.step}
-                  </p>
-                  <p className="m-0 font-heading font-semibold text-[18px]">
-                    {item.title}
-                  </p>
-                </a>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      </SparkleSection>
+      <HomeProductsShowcase
+        onNavigate={onNavigate}
+        onOpenProduct={onOpenProduct}
+      />
+
+      <HomeProcessTimeline
+        onNavigate={onNavigate}
+        onSelectProcessStep={onSelectProcessStep}
+      />
 
       <SparkleSection placement="bottom-left-outline">
-        <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-[72px] pb-10 box-border">
+        <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-12 pb-12 box-border">
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4">
             {METRICS.map((metric, idx) => (
               <Reveal key={metric.label} delayMs={idx * 65}>

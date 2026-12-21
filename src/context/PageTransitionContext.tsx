@@ -5,6 +5,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { MaysLogo } from '../components/MaysLogo'
 import {
   PageTransitionContext,
   type CardExpandRect,
@@ -14,11 +15,12 @@ interface PortalState {
   rect: CardExpandRect
   vw: number
   vh: number
-  phase: 'expanding' | 'fading'
+  phase: 'expanding' | 'loading' | 'fading'
 }
 
 const WIND_DURATION_MS = 680
 const EXPAND_DURATION_MS = 760
+const LOADER_DURATION_MS = 1350
 const FADE_DURATION_MS = 380
 const CORNER_RADIUS = 28
 
@@ -171,7 +173,14 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
   }, [])
 
   useEffect(() => {
-    if (!portal || portal.phase !== 'expanding') return
+    if (!portal || portal.phase !== 'expanding') {
+      if (overlayRef.current) {
+        overlayRef.current.style.backgroundRepeat = ''
+        overlayRef.current.style.backgroundPosition = ''
+        overlayRef.current.style.backgroundSize = ''
+      }
+      return
+    }
 
     const { rect, vw, vh } = portal
     const startTime = performance.now()
@@ -240,17 +249,26 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       setPortal({ rect, vw, vh, phase: 'expanding' })
     }, WIND_DURATION_MS)
 
-    const navigateTimer = window.setTimeout(() => {
+    const startLoaderTimer = window.setTimeout(() => {
       onReady()
-      setPortal((prev) => (prev ? { ...prev, phase: 'fading' } : null))
+      setPortal((prev) => (prev ? { ...prev, phase: 'loading' } : null))
     }, WIND_DURATION_MS + EXPAND_DURATION_MS)
+
+    const fadeTimer = window.setTimeout(() => {
+      setPortal((prev) => (prev ? { ...prev, phase: 'fading' } : null))
+    }, WIND_DURATION_MS + EXPAND_DURATION_MS + LOADER_DURATION_MS)
 
     const doneTimer = window.setTimeout(() => {
       setPortal(null)
       activeRef.current = false
-    }, WIND_DURATION_MS + EXPAND_DURATION_MS + FADE_DURATION_MS + 20)
+    }, WIND_DURATION_MS + EXPAND_DURATION_MS + LOADER_DURATION_MS + FADE_DURATION_MS + 20)
 
-    timersRef.current = [startExpandTimer, navigateTimer, doneTimer]
+    timersRef.current = [
+      startExpandTimer,
+      startLoaderTimer,
+      fadeTimer,
+      doneTimer,
+    ]
     return true
   }
 
@@ -259,7 +277,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
         portal.rect,
         portal.vw,
         portal.vh,
-        portal.phase === 'fading' ? 1 : 0
+        portal.phase === 'expanding' ? 0 : 1
       )
     : null
 
@@ -288,13 +306,18 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
             data-cta-flood={portal.phase}
             style={{
               background: 'var(--cta-banner-bg)',
+              color: 'var(--cta-banner-text)',
               clipPath:
                 portal.phase === 'expanding' ? `url(#${clipId})` : undefined,
             }}
-            className={`pointer-events-none fixed inset-0 z-[120] ${
+            className={`pointer-events-none fixed inset-0 z-[120] flex items-center justify-center ${
               portal.phase === 'fading' ? 'cta-flood-fadeout' : ''
             }`}
-          />
+          >
+            {(portal.phase === 'loading' || portal.phase === 'fading') && (
+              <MaysLogo animated className="mays-loader__logo" />
+            )}
+          </div>
         </>
       )}
     </PageTransitionContext.Provider>

@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
+import { MaysLogo } from '../components/MaysLogo'
 import { Reveal } from '../components/Reveal'
 import { SparkleSection } from '../components/SparkleSection'
 import { useLocale } from '../context/useLocale'
@@ -266,8 +267,8 @@ export function ContactPage({ prefillProduct = null }: ContactPageProps) {
           </form>
 
           <div className="hero-enter hero-delay-3 anim-card bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-6 sm:p-8">
-            <h2 className="m-0 mb-5 font-heading font-semibold text-[20px]">
-              MAYS TEXTILE
+            <h2 className="m-0 mb-5 text-[var(--text)]">
+              <MaysLogo className="h-10 w-auto block" title="Mays Textile" />
             </h2>
             <p className="m-0 mb-4 text-[var(--text-muted)]">
               {copy.contactPage.addressLabel}

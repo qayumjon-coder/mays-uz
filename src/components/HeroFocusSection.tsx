@@ -439,34 +439,34 @@ export function HeroFocusSection({
           </g>
         </svg>
 
-        {/* Initial Hero Stage (vertically balanced + bottom category strip on md+) */}
-        <div className="pointer-events-none relative w-full md:h-[calc(100svh-80px)] flex flex-col">
+        {/* Initial Hero Stage (vertically balanced + bottom category strip) */}
+        <div className="pointer-events-none relative w-full h-[calc(100svh-66px)] md:h-[calc(100svh-80px)] flex flex-col">
           <div className="flex-1 flex items-center">
-            <div className="w-full max-w-300 mx-auto px-5 sm:px-8 pt-4 pb-6 md:py-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6 lg:gap-14 items-center box-border">
+            <div className="w-full max-w-300 mx-auto px-5 sm:px-8 pt-6 pb-5 md:py-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6 lg:gap-14 items-center box-border">
               <div
                 ref={heroTextRef}
                 className="pointer-events-auto relative z-10 will-change-[transform,opacity]"
               >
-                <p className="hero-enter m-0 mb-4 text-[14px] text-(--accent-text) font-medium">
+                <p className="hero-enter m-0 mb-3 sm:mb-4 text-[13px] sm:text-[14px] text-(--accent-text) font-medium">
                   {copy.hero.eyebrow}
                 </p>
-                <h1 className="hero-enter hero-delay-1 m-0 mb-6 font-heading font-extrabold text-[clamp(34px,5vw,64px)] leading-[1.08] tracking-[-0.02em]">
+                <h1 className="hero-enter hero-delay-1 m-0 mb-4 sm:mb-6 font-heading font-extrabold text-[clamp(32px,5vw,64px)] leading-[1.08] tracking-[-0.02em]">
                   {copy.hero.headline}
                 </h1>
-                <p className="hero-enter hero-delay-2 m-0 mb-8 text-[17px] sm:text-[18px] text-(--text-muted) max-w-130">
+                <p className="hero-enter hero-delay-2 m-0 mb-6 sm:mb-8 text-[16px] sm:text-[18px] text-(--text-muted) max-w-130 leading-[1.55]">
                   {copy.hero.subtitle}
                 </p>
-                <div className="hero-enter hero-delay-3 flex flex-wrap gap-3">
+                <div className="hero-enter hero-delay-3 flex flex-wrap gap-2.5 sm:gap-3">
                   <a
                     href="/request-quote"
                     onClick={(e) => handleRouteClick(e, '/request-quote')}
-                    className="anim-btn tap-target bg-(--accent) hover:bg-(--accent-hover) text-white font-medium px-6 py-3.5 rounded-xl"
+                    className="anim-btn tap-target bg-(--accent) hover:bg-(--accent-hover) text-white font-medium text-[14px] sm:text-[16px] px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-xl"
                   >
                     {copy.common.requestQuote}
                   </a>
                   <a
                     href="#process"
-                    className="anim-btn tap-target border border-(--border-strong) text-(--text) hover:border-(--accent) font-medium px-6 py-3.5 rounded-xl"
+                    className="anim-btn tap-target border border-(--border-strong) text-(--text) hover:border-(--accent) font-medium text-[14px] sm:text-[16px] px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-xl"
                   >
                     {copy.hero.seeHowWeWork}
                   </a>
@@ -477,23 +477,26 @@ export function HeroFocusSection({
               <div
                 ref={anchorRef}
                 aria-hidden="true"
-                className="relative z-10 w-full aspect-4/3 rounded-[28px] border border-(--border) bg-(--surface)"
+                className="relative z-10 w-full aspect-4/3 max-h-[33svh] sm:max-h-none rounded-[24px] sm:rounded-[28px] border border-(--border) bg-(--surface)"
               />
             </div>
           </div>
 
-          {/* Grounded bottom category strip filling desktop first-fold gap cleanly */}
+          {/* Grounded bottom category strip filling first-fold gap cleanly */}
           <div
             ref={bottomBandRef}
-            className="hidden md:block relative z-10 border-y border-(--border) bg-(--bg-band) will-change-[transform,opacity]"
+            className="relative z-10 border-y border-(--border) bg-(--bg-band) will-change-[transform,opacity]"
           >
-            <div className="max-w-300 mx-auto px-8 py-6 flex flex-wrap gap-x-7 gap-y-2 items-center justify-between box-border">
+            <div className="max-w-300 mx-auto px-5 sm:px-8 py-3.5 md:py-6 flex flex-wrap gap-x-7 gap-y-2 items-center justify-between box-border">
               <div className="flex flex-wrap gap-x-7 gap-y-2 items-center">
-                <span className="text-[14px] text-(--text-muted)">
+                <span className="text-[13px] md:text-[14px] text-(--text-muted)">
                   {copy.hero.whatWeMake}
                 </span>
                 {copy.home.products.map((product) => (
-                  <span key={product} className="font-heading font-semibold">
+                  <span
+                    key={product}
+                    className="hidden md:inline font-heading font-semibold"
+                  >
                     {product}
                   </span>
                 ))}
@@ -513,7 +516,7 @@ export function HeroFocusSection({
           <img
             src="/images/hero-factory.jpg"
             alt={copy.hero.imgAlt}
-            className="w-full h-full object-cover object-[50%_52%] sm:object-[60%_65%] select-none"
+            className="w-full h-full object-cover object-[18%_45%] sm:object-[60%_65%] select-none"
           />
 
           {/* Scrim for legible full-screen inner content */}

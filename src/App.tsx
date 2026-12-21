@@ -2,6 +2,7 @@ import Lenis from 'lenis'
 import { useEffect, useRef, useState } from 'react'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
+import { MaysLoader } from './components/MaysLoader'
 import { LocaleProvider } from './context/LocaleContext'
 import { PageTransitionProvider } from './context/PageTransitionContext'
 import { useLocale } from './context/useLocale'
@@ -189,6 +190,7 @@ function AppShell() {
 
   return (
     <div className="flex flex-col min-h-full relative isolate overflow-x-clip bg-[var(--bg)] text-[var(--text)] font-sans text-[16px] leading-[1.6]">
+      <MaysLoader />
       <a href="#main-content" className="skip-link visually-hidden">
         {copy.common.skipToContent}
       </a>
