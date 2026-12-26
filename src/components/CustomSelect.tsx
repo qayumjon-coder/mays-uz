@@ -118,22 +118,21 @@ export function CustomSelect({
         aria-controls={listboxId}
         onClick={() => (open ? setOpen(false) : openMenu(activeIndex))}
         onKeyDown={handleTriggerKeyDown}
-        className={`field-input tap-target w-full box-border flex items-center justify-between gap-3 bg-[var(--bg)] border rounded-[12px] px-[14px] py-3 text-left text-[var(--text)] font-[inherit] text-[16px] cursor-pointer transition-colors ${
+        className={`field-input tap-target w-full box-border flex items-center justify-between gap-3 bg-[var(--bg)] border rounded-[6px] px-3.5 py-3 text-left text-[var(--text)] font-[inherit] text-[1rem] cursor-pointer transition-colors ${
           open
-            ? 'border-[var(--accent)]'
-            : 'border-[var(--border-strong)] hover:border-[var(--accent)]'
+            ? 'border-[var(--warm)]'
+            : 'border-[var(--border)] hover:border-[var(--border-strong)]'
         }`}
       >
         <span className="truncate">{value}</span>
         <svg
-          width="18"
-          height="18"
+          width="16"
+          height="16"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          strokeWidth="1.75"
+          strokeLinecap="square"
           aria-hidden="true"
           className={`flex-none text-[var(--text-muted)] transition-transform duration-200 ${
             open ? 'rotate-180 text-[var(--accent-text)]' : ''
@@ -150,7 +149,7 @@ export function CustomSelect({
           tabIndex={-1}
           aria-labelledby={id}
           style={{ boxShadow: 'var(--menu-shadow)' }}
-          className="custom-select-menu absolute left-0 right-0 top-[calc(100%+6px)] z-40 m-0 p-1.5 list-none rounded-[16px] border border-[var(--border-strong)] bg-[var(--surface)] max-h-[340px] overflow-y-auto box-border"
+          className="custom-select-menu absolute left-0 right-0 top-[calc(100%+4px)] z-40 m-0 p-1.5 list-none rounded-[6px] border border-[var(--border)] bg-[var(--surface)] max-h-[340px] overflow-y-auto box-border"
         >
           {options.map((option, idx) => {
             const isSelected = option === value
@@ -165,9 +164,9 @@ export function CustomSelect({
                   e.preventDefault()
                   selectOption(option)
                 }}
-                className={`cursor-pointer flex items-center justify-between gap-2 rounded-[10px] px-3 py-2.5 text-[15px] transition-colors ${
+                className={`cursor-pointer flex items-center justify-between gap-2 px-3 py-2.5 text-[0.9375rem] transition-colors ${
                   isSelected
-                    ? 'bg-[color-mix(in_srgb,var(--accent)_15%,transparent)] text-[var(--accent-text)] font-medium'
+                    ? 'bg-[color-mix(in_oklab,var(--warm)_14%,transparent)] text-[var(--accent-text)] font-medium'
                     : isHighlighted
                       ? 'bg-[var(--bg-band)] text-[var(--text)]'
                       : 'text-[var(--text)]'
@@ -176,14 +175,13 @@ export function CustomSelect({
                 <span className="truncate">{option}</span>
                 {isSelected && (
                   <svg
-                    width="16"
-                    height="16"
+                    width="15"
+                    height="15"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.25"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    strokeLinecap="square"
                     aria-hidden="true"
                     className="flex-none text-[var(--accent-text)]"
                   >

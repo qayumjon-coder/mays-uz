@@ -3,24 +3,17 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  type CSSProperties,
   type MouseEvent,
 } from 'react'
 import { useLocale } from '../context/useLocale'
-import type { PageRoute } from '../data/siteContent'
+import { PROCESS_DETAILS, type PageRoute } from '../data/siteContent'
 import { Reveal } from './Reveal'
 import { SparkleSection } from './SparkleSection'
-import { useParallaxFallback } from './useParallaxFallback'
 
 interface HomeProcessTimelineProps {
   onNavigate: (route: PageRoute) => void
   onSelectProcessStep?: (stepIndex: number) => void
 }
-
-const COLUMN_PARALLAX = [
-  { from: 22, to: -14 },
-  { from: 60, to: -32 },
-] as const
 
 export function HomeProcessTimeline({
   onNavigate,
@@ -31,13 +24,13 @@ export function HomeProcessTimeline({
     if (typeof window === 'undefined' || !window.matchMedia) return false
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches
   })
-  const [activeIndex, setActiveIndex] = useState(0)
+  const [scrollIndex, setScrollIndex] = useState(0)
+  const [hoverIndex, setHoverIndex] = useState<number | null>(null)
 
-  const sectionRef = useRef<HTMLElement>(null)
-  const cardRefs = useRef<Array<HTMLAnchorElement | null>>([])
-  const activeIdxRef = useRef(0)
+  const rowRefs = useRef<Array<HTMLAnchorElement | null>>([])
+  const scrollIdxRef = useRef(0)
 
-  useParallaxFallback(sectionRef)
+  const activeIndex = hoverIndex ?? scrollIndex
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -49,17 +42,17 @@ export function HomeProcessTimeline({
   useLayoutEffect(() => {
     if (reducedMotion) return
 
-    function syncActiveCard() {
-      const cards = cardRefs.current.filter(
+    function syncActiveRow() {
+      const rows = rowRefs.current.filter(
         (el): el is HTMLAnchorElement => el !== null
       )
-      if (cards.length === 0) return
+      if (rows.length === 0) return
 
-      const focusY = window.innerHeight * 0.46
+      const focusY = window.innerHeight * 0.45
       let bestIdx = 0
       let bestDist = Infinity
-      for (let i = 0; i < cards.length; i++) {
-        const rect = cards[i].getBoundingClientRect()
+      for (let i = 0; i < rows.length; i++) {
+        const rect = rows[i].getBoundingClientRect()
         const center = rect.top + rect.height * 0.5
         const dist = Math.abs(center - focusY)
         if (dist < bestDist) {
@@ -68,20 +61,20 @@ export function HomeProcessTimeline({
         }
       }
 
-      if (bestIdx !== activeIdxRef.current) {
-        activeIdxRef.current = bestIdx
-        setActiveIndex(bestIdx)
+      if (bestIdx !== scrollIdxRef.current) {
+        scrollIdxRef.current = bestIdx
+        setScrollIndex(bestIdx)
       }
     }
 
-    syncActiveCard()
+    syncActiveRow()
 
     let rafId = 0
     const onScroll = () => {
       if (rafId) return
       rafId = requestAnimationFrame(() => {
         rafId = 0
-        syncActiveCard()
+        syncActiveRow()
       })
     }
 
@@ -131,32 +124,30 @@ export function HomeProcessTimeline({
   }
 
   const steps = copy.home.processSteps
+  const activeStage = PROCESS_DETAILS[activeIndex] ?? PROCESS_DETAILS[0]
+  const activeStepCopy = steps[activeIndex] ?? steps[0]
 
   return (
     <SparkleSection placement="top-right-filled">
       <section
-        ref={sectionRef}
         id="process"
-        className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-24 pb-20 box-border"
+        className="max-w-[1320px] mx-auto px-5 sm:px-10 py-24 sm:py-32 box-border"
       >
         <Reveal>
-          <div className="flex flex-wrap items-end justify-between gap-6 mb-12 sm:mb-16">
+          <div className="flex flex-wrap items-end justify-between gap-6 mb-14">
             <div>
-              <p className="m-0 mb-3 text-[14px] text-[var(--accent-text)] font-medium">
+              <p className="eyebrow-label m-0 mb-4">
                 {copy.home.processEyebrow}
               </p>
-              <h2 className="m-0 mb-4 font-heading font-extrabold text-[32px] sm:text-[40px] leading-[1.12] tracking-[-0.02em]">
+              <h2 className="m-0 font-heading font-bold text-[clamp(2rem,1.4rem+2.2vw,3.15rem)] leading-[1.08] tracking-[-0.025em]">
                 {copy.home.processTitle}
               </h2>
-              <p className="m-0 text-[16px] text-[var(--text-muted)] max-w-[540px]">
-                {copy.home.processSubtitle}
-              </p>
             </div>
 
             <a
               href="/manufacturing"
               onClick={handleExploreClick}
-              className="anim-btn tap-target inline-flex items-center gap-2 border border-[var(--border-strong)] hover:border-[var(--accent)] rounded-[12px] px-5 py-3 text-[15px] font-medium text-[var(--text)]"
+              className="editorial-link tap-target text-[var(--text)]"
             >
               <span>{copy.hero.exploreManufacturing}</span>
               <span aria-hidden="true">→</span>
@@ -164,75 +155,105 @@ export function HomeProcessTimeline({
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-start">
-          {steps.map((item, idx) => {
-            const num = String(idx + 1).padStart(2, '0')
-            const isRightCol = idx % 2 === 1
-            const isActive = !reducedMotion && idx === activeIndex
-            const colParallax = COLUMN_PARALLAX[idx % 2]
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          {/* Sticky Cross-Fading Stage Photograph */}
+          <div className="lg:col-span-5 lg:sticky lg:top-[104px]">
+            <div className="relative aspect-[4/3] w-full bg-[var(--bg-band)] overflow-hidden">
+              {PROCESS_DETAILS.map((stage, idx) => {
+                const isCurrent = idx === activeIndex
+                const stageTitle = steps[idx]?.title ?? stage.photoLabel
+                return (
+                  <img
+                    key={stage.id}
+                    src={stage.image}
+                    alt={stageTitle}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    aria-hidden={!isCurrent}
+                    className={`absolute inset-0 w-full h-full object-cover object-center transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      isCurrent
+                        ? 'opacity-100 scale-100 z-10'
+                        : 'opacity-0 scale-[1.03] z-0 pointer-events-none'
+                    }`}
+                  />
+                )
+              })}
+            </div>
 
-            return (
-              <div
-                key={item.step}
-                data-parallax-from={colParallax.from}
-                data-parallax-to={colParallax.to}
-                style={
-                  {
-                    '--parallax-from': `${colParallax.from}px`,
-                    '--parallax-to': `${colParallax.to}px`,
-                  } as CSSProperties
-                }
-                className={`parallax-layer ${isRightCol ? 'md:mt-10' : ''}`}
-              >
+            <div className="flex items-baseline justify-between gap-4 pt-4 text-[0.875rem]">
+              <span className="font-medium text-[var(--text)]">
+                <span className="text-[var(--accent-text)] tabular-nums mr-2">
+                  {activeStage.number}
+                </span>
+                {activeStepCopy.title}
+              </span>
+              <span className="text-[var(--text-muted)] tabular-nums shrink-0">
+                {activeStage.typicalTime}
+              </span>
+            </div>
+          </div>
+
+          {/* Crisp 6-Stage Vertical Ledger */}
+          <div
+            onMouseLeave={() => setHoverIndex(null)}
+            className="lg:col-span-7 border-t border-[var(--border)]"
+          >
+            {steps.map((item, idx) => {
+              const num = String(idx + 1).padStart(2, '0')
+              const isActive = idx === activeIndex
+
+              return (
                 <a
+                  key={item.step}
                   ref={(el) => {
-                    cardRefs.current[idx] = el
+                    rowRefs.current[idx] = el
                   }}
                   href="/manufacturing"
+                  onMouseEnter={() => setHoverIndex(idx)}
+                  onFocus={() => setHoverIndex(idx)}
+                  onBlur={() => setHoverIndex(null)}
                   onClick={(e) => handleStepClick(e, idx)}
-                  className={`group anim-card block rounded-[24px] border bg-[var(--surface)] p-6 sm:p-8 transition-all duration-300 ${
+                  className={`group block py-6 sm:py-7 px-4 sm:px-6 border-b border-[var(--border)] border-l-2 transition-colors duration-200 ${
                     isActive
-                      ? 'border-[var(--accent)] shadow-[0_14px_34px_-18px_color-mix(in_srgb,var(--accent)_45%,transparent)]'
-                      : 'border-[var(--border)] hover:border-[var(--accent)]'
+                      ? 'border-l-[var(--warm)] bg-[var(--surface)]'
+                      : 'border-l-transparent hover:bg-[var(--surface)]/60'
                   }`}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <div className="flex items-center gap-3">
-                      <span
-                        className={`inline-flex items-center justify-center w-9 h-9 rounded-[10px] font-heading font-bold text-[14px] transition-colors duration-300 ${
-                          isActive
-                            ? 'bg-[var(--accent)] text-white'
-                            : 'bg-[var(--bg-band)] text-[var(--accent-text)]'
-                        }`}
-                      >
-                        {num}
-                      </span>
-                      <span className="text-[14px] font-medium text-[var(--text-muted)]">
-                        {item.step}
-                      </span>
+                  <div className="flex items-start gap-5 sm:gap-8">
+                    <span
+                      className={`font-heading font-semibold text-[0.9375rem] pt-1 tabular-nums transition-colors duration-200 shrink-0 ${
+                        isActive
+                          ? 'text-[var(--warm)]'
+                          : 'text-[var(--text-muted)] group-hover:text-[var(--text)]'
+                      }`}
+                    >
+                      {num}
+                    </span>
+
+                    <div className="flex-1 min-w-0">
+                      <h3 className="m-0 mb-1.5 font-heading font-semibold text-[1.25rem] sm:text-[1.375rem] leading-[1.2] tracking-[-0.015em] text-[var(--text)]">
+                        {item.title}
+                      </h3>
+                      <p className="m-0 text-[0.9375rem] text-[var(--text-muted)] leading-[1.6] max-w-[52ch]">
+                        {item.description}
+                      </p>
                     </div>
 
-                    <span className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent-text)] opacity-85 group-hover:opacity-100">
-                      <span>{copy.home.processStageCta}</span>
-                      <span
-                        aria-hidden="true"
-                        className="transition-transform duration-200 group-hover:translate-x-1"
-                      >
-                        →
-                      </span>
+                    <span
+                      aria-hidden="true"
+                      className={`pt-1 text-[1.0625rem] shrink-0 transition-[transform,color] duration-200 ${
+                        isActive
+                          ? 'text-[var(--warm)] translate-x-1'
+                          : 'text-[var(--text-muted)] group-hover:text-[var(--text)] group-hover:translate-x-1'
+                      }`}
+                    >
+                      →
                     </span>
                   </div>
-
-                  <h3 className="m-0 mb-2 font-heading font-semibold text-[22px] sm:text-[24px] text-[var(--text)]">
-                    {item.title}
-                  </h3>
-                  <p className="m-0 text-[16px] text-[var(--text-muted)] leading-[1.6]">
-                    {item.description}
-                  </p>
                 </a>
-              </div>
-            )
-          })}
+              )
+            })}
+          </div>
         </div>
       </section>
     </SparkleSection>

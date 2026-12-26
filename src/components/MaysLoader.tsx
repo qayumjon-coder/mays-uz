@@ -9,8 +9,6 @@ const MIN_MS = 2800 // logo ochilishi va pauza uchun eng kam ko'rinish vaqti
 const MAX_MS = 4500 // sekin tarmoqda ham shundan ortiq ushlab turmaydi
 const EXIT_MS = 700
 const REDUCED_EXIT_MS = 200
-const STAR =
-  'M12 0C12.6 7 17 11.4 24 12C17 12.6 12.6 17 12 24C11.4 17 7 12.6 0 12C7 11.4 11.4 7 12 0Z'
 
 const LOADING_LABEL: Record<Locale, string> = {
   en: 'Loading',
@@ -99,20 +97,6 @@ export function MaysLoader() {
       aria-live="polite"
     >
       <span className="mays-loader__sr">{LOADING_LABEL[locale]}</span>
-      <svg
-        className="mays-loader__star is-solid"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path d={STAR} />
-      </svg>
-      <svg
-        className="mays-loader__star is-outline"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path d={STAR} />
-      </svg>
       <MaysLogo animated className="mays-loader__logo" />
     </div>
   )

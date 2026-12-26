@@ -1,50 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { SparkleSection, type SparklePlacement } from '../components/SparkleSection'
+import { SparkleSection } from '../components/SparkleSection'
 import { useLocale } from '../context/useLocale'
 import { PROCESS_DETAILS, type PageRoute } from '../data/siteContent'
+import { TEXTILE_CONTENT } from '../data/textileContent'
 
 interface ManufacturingPageProps {
   initialStep?: number
   onNavigate?: (route: PageRoute) => void
   onScrollToY?: (y: number, immediate?: boolean) => void
-}
-
-const STAR_PATH =
-  'M12 0C12.6 7 17 11.4 24 12C17 12.6 12.6 17 12 24C11.4 17 7 12.6 0 12C7 11.4 11.4 7 12 0Z'
-
-const STAGE_PLACEMENTS: SparklePlacement[] = [
-  'bottom-right-outline',
-  'top-right-filled',
-  'bottom-left-outline',
-  'top-left-filled',
-  'bottom-right-outline',
-  'top-right-filled',
-]
-
-const SPARKLE_POSITIONS: Record<
-  SparklePlacement,
-  { className: string; baseRotate: number; filled: boolean }
-> = {
-  'top-left-filled': {
-    className: 'top-0 left-0 -translate-x-1/2 -translate-y-[15%]',
-    baseRotate: -18,
-    filled: true,
-  },
-  'bottom-right-outline': {
-    className: 'bottom-0 right-0 translate-x-1/2 translate-y-[15%]',
-    baseRotate: 14,
-    filled: false,
-  },
-  'top-right-filled': {
-    className: 'top-0 right-0 translate-x-1/2 -translate-y-[15%]',
-    baseRotate: 20,
-    filled: true,
-  },
-  'bottom-left-outline': {
-    className: 'bottom-0 left-0 -translate-x-1/2 translate-y-[15%]',
-    baseRotate: -12,
-    filled: false,
-  },
 }
 
 function clamp(val: number, min: number, max: number) {
@@ -58,7 +21,8 @@ export function ManufacturingPage({
   initialStep = 0,
   onScrollToY,
 }: ManufacturingPageProps) {
-  const { copy } = useLocale()
+  const { locale, copy } = useLocale()
+  const processJumpLabel = TEXTILE_CONTENT[locale].processJumpLabel
   const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -169,14 +133,14 @@ export function ManufacturingPage({
     return (
       <>
         <SparkleSection placement="top-left-filled">
-          <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-16 pb-12 box-border">
-            <p className="m-0 mb-4 text-[14px] text-[var(--accent-text)] font-medium">
+          <section className="max-w-[1360px] mx-auto px-5 sm:px-10 pt-16 pb-12 box-border">
+            <p className="eyebrow-label m-0 mb-4">
               {copy.processPage.eyebrow}
             </p>
-            <h1 className="m-0 mb-5 font-heading font-extrabold text-[clamp(34px,4.5vw,56px)] leading-[1.1] tracking-[-0.02em] max-w-[820px]">
+            <h1 className="m-0 mb-5 font-heading font-bold text-[clamp(2.25rem,1.5rem+3vw,4rem)] leading-[1.04] tracking-[-0.03em] max-w-[840px]">
               {copy.processPage.title}
             </h1>
-            <p className="m-0 text-[18px] text-[var(--text-muted)] max-w-[640px]">
+            <p className="m-0 text-[1.125rem] text-[var(--text-muted)] max-w-[60ch]">
               {copy.processPage.subtitle}
             </p>
           </section>
@@ -187,35 +151,45 @@ export function ManufacturingPage({
           const isReversed = idx % 2 === 1
 
           return (
-            <SparkleSection key={stage.id} placement={STAGE_PLACEMENTS[idx]}>
+            <SparkleSection key={stage.id}>
               <section
                 id={`process-stage-${stage.id}`}
-                className={`max-w-[1200px] mx-auto px-5 sm:px-8 py-14 sm:py-[88px] box-border flex flex-wrap gap-8 sm:gap-14 items-center ${
+                className={`max-w-[1360px] mx-auto px-5 sm:px-10 py-14 sm:py-24 box-border flex flex-wrap gap-8 sm:gap-16 items-center border-t border-[var(--border)] ${
                   isReversed ? 'flex-row-reverse' : 'flex-row'
                 }`}
               >
                 <div
                   data-picture-slot=""
-                  className="flex-[1_1_420px] min-w-0 w-full aspect-[4/3] bg-[var(--surface)] border border-[var(--border)] rounded-[28px] flex items-center justify-center text-[var(--text-muted)] text-[14px]"
+                  className="textile-weave-surface flex-[1_1_460px] min-w-0 w-full aspect-[4/3] bg-[var(--surface)] border border-[var(--border)] overflow-hidden"
                 >
-                  {stage.photoLabel}
+                  <img
+                    src={stage.image}
+                    alt={stageCopy.title}
+                    fetchPriority={idx === 0 ? 'high' : undefined}
+                    loading={idx === 0 ? undefined : 'lazy'}
+                    decoding="async"
+                    className="w-full h-full object-cover object-center"
+                  />
                 </div>
 
                 <div className="flex-[1_1_360px] min-w-0 w-full">
                   <p
                     aria-hidden="true"
-                    className="m-0 mb-2 font-heading font-extrabold text-[clamp(56px,8vw,104px)] leading-none tracking-[-0.04em] text-[var(--accent-text)]"
+                    className="m-0 mb-2 font-heading font-bold text-[clamp(3.25rem,2rem+4.5vw,6rem)] leading-none tracking-[-0.04em] text-[var(--warm)] tabular-nums"
                   >
                     {stage.number}
                   </p>
-                  <h2 className="m-0 mb-4 font-heading font-extrabold text-[clamp(30px,3.6vw,44px)] leading-[1.1] tracking-[-0.02em]">
+                  <h2 className="m-0 mb-4 font-heading font-bold text-[clamp(1.85rem,1.3rem+2vw,2.75rem)] leading-[1.08] tracking-[-0.02em]">
                     {stageCopy.title}
                   </h2>
-                  <p className="m-0 mb-5 text-[18px] text-[var(--text-muted)] max-w-[460px]">
+                  <p className="m-0 mb-6 text-[1.0625rem] text-[var(--text-muted)] max-w-[46ch] leading-[1.65]">
                     {stageCopy.description}
                   </p>
-                  <p className="m-0 text-[15px] text-[var(--text-muted)]">
-                    {copy.processPage.typicalTimeLabel} {stage.typicalTime}
+                  <p className="m-0 pt-4 border-t border-[var(--border)] text-[0.9375rem] text-[var(--text-muted)]">
+                    {copy.processPage.typicalTimeLabel}{' '}
+                    <strong className="font-semibold text-[var(--text)]">
+                      {stage.typicalTime}
+                    </strong>
                   </p>
                 </div>
               </section>
@@ -229,20 +203,20 @@ export function ManufacturingPage({
   return (
     <>
       <SparkleSection placement="top-left-filled">
-        <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-14 sm:pt-16 pb-10 sm:pb-12 box-border">
-          <p className="hero-enter m-0 mb-4 text-[14px] text-[var(--accent-text)] font-medium">
+        <section className="max-w-[1360px] mx-auto px-5 sm:px-10 pt-16 sm:pt-20 pb-10 sm:pb-12 box-border border-b border-[var(--border)]">
+          <p className="hero-enter eyebrow-label m-0 mb-4">
             {copy.processPage.eyebrow}
           </p>
-          <h1 className="hero-enter hero-delay-1 m-0 mb-5 font-heading font-extrabold text-[clamp(34px,4.5vw,56px)] leading-[1.1] tracking-[-0.02em] max-w-[820px]">
+          <h1 className="hero-enter hero-delay-1 m-0 mb-5 font-heading font-bold text-[clamp(2.25rem,1.5rem+3vw,4rem)] leading-[1.04] tracking-[-0.03em] max-w-[860px]">
             {copy.processPage.title}
           </h1>
-          <p className="hero-enter hero-delay-2 m-0 text-[18px] text-[var(--text-muted)] max-w-[640px]">
+          <p className="hero-enter hero-delay-2 m-0 text-[1.0625rem] sm:text-[1.125rem] text-[var(--text-muted)] max-w-[60ch]">
             {copy.processPage.subtitle}
           </p>
         </section>
       </SparkleSection>
 
-      {/* Pinned Focus Mode Runway with Smooth Cross-Fade */}
+      {/* Pinned Focus Mode Runway with Smooth Cross-Fade (Preserved 100%) */}
       <div
         ref={runwayRef}
         aria-label={copy.processPage.eyebrow}
@@ -250,15 +224,13 @@ export function ManufacturingPage({
       >
         <div
           ref={stickyRef}
-          className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col justify-center pt-[186px] md:pt-[88px] pb-8 md:pb-10 box-border"
+          className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col justify-between pt-[100px] md:pt-[88px] pb-6 md:pb-8 box-border"
         >
           {/* Stacked Cross-Fading Stages */}
           <div className="relative flex-1 w-full">
             {PROCESS_DETAILS.map((stage, idx) => {
               const stageCopy = copy.processPage.steps[idx]
               const isReversed = idx % 2 === 1
-              const placement = STAGE_PLACEMENTS[idx]
-              const sparkleCfg = SPARKLE_POSITIONS[placement]
               const isCurrent = idx === activeIndex
               const offsetY = isCurrent ? 0 : idx < activeIndex ? -18 : 18
               const scaleVal = isCurrent ? 1 : 0.98
@@ -278,62 +250,42 @@ export function ManufacturingPage({
                   }`}
                 >
                   <div
-                    className={`pointer-events-none absolute -z-10 h-auto aspect-square w-[clamp(160px,22vw,300px)] transition-transform duration-700 ${sparkleCfg.className}`}
-                    style={{
-                      transform: `rotate(${sparkleCfg.baseRotate + (isCurrent ? 0 : 12)}deg)`,
-                    }}
-                  >
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      className="w-full h-full"
-                    >
-                      {sparkleCfg.filled ? (
-                        <path
-                          fill="#2F6BFF"
-                          style={{ fillOpacity: 'var(--star-fill-opacity)' }}
-                          d={STAR_PATH}
-                        />
-                      ) : (
-                        <path
-                          fill="none"
-                          stroke="var(--star-stroke-color)"
-                          style={{ strokeOpacity: 'var(--star-stroke-opacity)' }}
-                          strokeWidth={2}
-                          vectorEffect="non-scaling-stroke"
-                          d={STAR_PATH}
-                        />
-                      )}
-                    </svg>
-                  </div>
-
-                  <div
-                    className={`w-full max-w-[1200px] mx-auto px-5 sm:px-8 box-border flex flex-wrap gap-4 sm:gap-14 items-center ${
+                    className={`w-full max-w-[1360px] mx-auto px-5 sm:px-10 box-border flex flex-wrap gap-6 sm:gap-16 items-center ${
                       isReversed ? 'flex-row-reverse' : 'flex-row'
                     }`}
                   >
                     <div
                       data-picture-slot=""
-                      className="flex-[1_1_420px] min-w-0 w-full aspect-[16/9] sm:aspect-[4/3] bg-[var(--surface)] border border-[var(--border)] rounded-[24px] sm:rounded-[28px] flex items-center justify-center text-[var(--text-muted)] text-[14px]"
+                      className="textile-weave-surface flex-[1_1_460px] min-w-0 w-full aspect-[16/9] sm:aspect-[4/3] bg-[var(--surface)] border border-[var(--border)] overflow-hidden"
                     >
-                      {stage.photoLabel}
+                      <img
+                        src={stage.image}
+                        alt={stageCopy.title}
+                        fetchPriority={idx === 0 ? 'high' : 'low'}
+                        loading={idx === 0 ? undefined : 'lazy'}
+                        decoding="async"
+                        className="w-full h-full object-cover object-center"
+                      />
                     </div>
 
                     <div className="flex-[1_1_360px] min-w-0 w-full">
                       <p
                         aria-hidden="true"
-                        className="m-0 mb-1.5 sm:mb-2 font-heading font-extrabold text-[clamp(44px,8vw,104px)] leading-none tracking-[-0.04em] text-[var(--accent-text)]"
+                        className="m-0 mb-2 font-heading font-bold text-[clamp(2.75rem,2rem+4vw,5.75rem)] leading-none tracking-[-0.04em] text-[var(--warm)] tabular-nums"
                       >
                         {stage.number}
                       </p>
-                      <h2 className="m-0 mb-2.5 sm:mb-4 font-heading font-extrabold text-[clamp(26px,3.6vw,44px)] leading-[1.1] tracking-[-0.02em]">
+                      <h2 className="m-0 mb-3 sm:mb-4 font-heading font-bold text-[clamp(1.65rem,1.25rem+1.8vw,2.75rem)] leading-[1.08] tracking-[-0.02em]">
                         {stageCopy.title}
                       </h2>
-                      <p className="m-0 mb-3 sm:mb-5 text-[15px] sm:text-[18px] text-[var(--text-muted)] max-w-[460px]">
+                      <p className="m-0 mb-4 sm:mb-6 text-[0.975rem] sm:text-[1.0625rem] text-[var(--text-muted)] max-w-[46ch] leading-[1.65]">
                         {stageCopy.description}
                       </p>
-                      <p className="m-0 text-[14px] sm:text-[15px] text-[var(--text-muted)]">
-                        {copy.processPage.typicalTimeLabel} {stage.typicalTime}
+                      <p className="m-0 pt-4 border-t border-[var(--border)] text-[0.9375rem] text-[var(--text-muted)]">
+                        {copy.processPage.typicalTimeLabel}{' '}
+                        <strong className="font-semibold text-[var(--text)]">
+                          {stage.typicalTime}
+                        </strong>
                       </p>
                     </div>
                   </div>
@@ -341,6 +293,37 @@ export function ManufacturingPage({
               )
             })}
           </div>
+
+          {/* Clickable 01-06 Architectural Stage Jump Bar */}
+          <nav
+            aria-label={processJumpLabel}
+            className="relative z-20 w-full max-w-[1360px] mx-auto px-5 sm:px-10 pt-3 box-border"
+          >
+            <div className="flex flex-wrap items-center border border-[var(--border)] bg-[var(--surface)]/92 backdrop-blur-md divide-x divide-[var(--border)] w-fit">
+              {PROCESS_DETAILS.map((stage, idx) => {
+                const isActive = idx === activeIndex
+                const stageCopy = copy.processPage.steps[idx]
+                return (
+                  <button
+                    key={stage.id}
+                    type="button"
+                    onClick={() => scrollToStage(idx)}
+                    aria-current={isActive ? 'step' : undefined}
+                    className={`cursor-pointer inline-flex items-center gap-2 px-3.5 py-2.5 text-[0.8125rem] transition-colors ${
+                      isActive
+                        ? 'bg-[var(--accent)] text-[var(--accent-fg)] font-medium'
+                        : 'bg-transparent text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-band)]'
+                    }`}
+                  >
+                    <span className="font-heading font-semibold tabular-nums">
+                      {stage.number}
+                    </span>
+                    <span className="hidden md:inline">{stageCopy.title}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </nav>
         </div>
       </div>
     </>

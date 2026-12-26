@@ -13,24 +13,26 @@ interface HeroFocusSectionProps {
   onScrollToTarget?: (selector: string) => void
 }
 
-const STAR_PATH =
-  'M12 0C12.6 7 17 11.4 24 12C17 12.6 12.6 17 12 24C11.4 17 7 12.6 0 12C7 11.4 11.4 7 12 0Z'
-
-interface SparkleMetrics {
-  baseSize: number
-  viewportW: number
-  viewportH: number
-  targetScale: number
-  targetX: number
-  targetY: number
-}
-
 interface FrameInsets {
   top: number
   right: number
   bottom: number
   left: number
 }
+
+interface ChapterWindow {
+  enterStart: number
+  enterEnd: number
+  exitStart: number
+  exitEnd: number
+  holdCenter: number
+}
+
+const CHAPTER_WINDOWS: readonly ChapterWindow[] = [
+  { enterStart: 0.0, enterEnd: 0.09, exitStart: 0.27, exitEnd: 0.36, holdCenter: 0.18 },
+  { enterStart: 0.33, enterEnd: 0.43, exitStart: 0.62, exitEnd: 0.71, holdCenter: 0.52 },
+  { enterStart: 0.68, enterEnd: 0.78, exitStart: 0.93, exitEnd: 1.0, holdCenter: 0.85 },
+] as const
 
 function clamp(val: number, min: number, max: number) {
   return Math.min(max, Math.max(min, val))
@@ -45,6 +47,18 @@ function lerp(a: number, b: number, t: number) {
   return a + (b - a) * t
 }
 
+function renderEditorialHeadline(headline: string) {
+  const words = headline.split(' ')
+  if (words.length < 3) return headline
+  return (
+    <>
+      {words[0]}{' '}
+      <span className="text-[var(--warm)]">{words[1]}</span>{' '}
+      {words.slice(2).join(' ')}
+    </>
+  )
+}
+
 export function HeroFocusSection({
   onNavigate,
   onScrollToTarget,
@@ -55,21 +69,23 @@ export function HeroFocusSection({
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches
   })
   const [inFocus, setInFocus] = useState(false)
+  const [activeChapter, setActiveChapter] = useState(0)
 
   const runwayRef = useRef<HTMLDivElement>(null)
   const stickyRef = useRef<HTMLDivElement>(null)
   const anchorRef = useRef<HTMLDivElement>(null)
-  const sparkleRef = useRef<SVGSVGElement>(null)
-  const sparkleFillRef = useRef<SVGGElement>(null)
-  const sparkleOutlineRef = useRef<SVGGElement>(null)
   const heroTextRef = useRef<HTMLDivElement>(null)
   const bottomBandRef = useRef<HTMLDivElement>(null)
   const frameRef = useRef<HTMLDivElement>(null)
+  const bgImgRef = useRef<HTMLImageElement>(null)
   const scrimRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
-  const innerTrackRef = useRef<HTMLDivElement>(null)
   const progressBarWrapRef = useRef<HTMLDivElement>(null)
   const progressFillRef = useRef<HTMLDivElement>(null)
+
+  const chapterSlideRefs = useRef<Array<HTMLDivElement | null>>([null, null, null])
+  const chapterHeadRefs = useRef<Array<HTMLDivElement | null>>([null, null, null])
+  const chapterBodyRefs = useRef<Array<HTMLDivElement | null>>([null, null, null])
 
   const baseInsetsRef = useRef<FrameInsets>({
     top: 80,
@@ -77,19 +93,8 @@ export function HeroFocusSection({
     bottom: 80,
     left: 640,
   })
-  const sparkleMetricsRef = useRef<SparkleMetrics>({
-    baseSize: 300,
-    viewportW: 1440,
-    viewportH: 900,
-    targetScale: 2.1,
-    targetX: 1110,
-    targetY: 360,
-  })
-  const trackTravelRef = useRef<{ startY: number; endY: number }>({
-    startY: 420,
-    endY: -620,
-  })
   const inFocusRef = useRef(false)
+  const activeChapterRef = useRef(0)
   const scrollTargetFnRef = useRef(onScrollToTarget)
 
   useEffect(() => {
@@ -123,6 +128,20 @@ export function HeroFocusSection({
       ?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  function jumpToChapter(chapterIdx: number) {
+    const runway = runwayRef.current
+    const sticky = stickyRef.current
+    const win = CHAPTER_WINDOWS[chapterIdx]
+    if (!runway || !sticky || !win) return
+    const maxTravel = Math.max(1, runway.offsetHeight - sticky.offsetHeight)
+    const runwayTop = runway.getBoundingClientRect().top + window.scrollY
+    const chapterProgress = 0.16 + win.holdCenter * (0.86 - 0.16)
+    window.scrollTo({
+      top: Math.round(runwayTop + maxTravel * chapterProgress),
+      behavior: 'smooth',
+    })
+  }
+
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
     const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches)
@@ -136,7 +155,6 @@ export function HeroFocusSection({
     function measureAnchor() {
       const stickyEl = stickyRef.current
       const anchorEl = anchorRef.current
-      const trackEl = innerTrackRef.current
       if (!stickyEl || !anchorEl) return
       const s = stickyEl.getBoundingClientRect()
       const a = anchorEl.getBoundingClientRect()
@@ -146,50 +164,33 @@ export function HeroFocusSection({
         bottom: Math.max(0, s.bottom - a.bottom),
         left: Math.max(0, a.left - s.left),
       }
-      if (trackEl) {
-        const vh = stickyEl.offsetHeight || window.innerHeight
-        const trackH = trackEl.offsetHeight
-        trackTravelRef.current = {
-          startY: Math.round(vh * 0.62),
-          endY: Math.round(Math.min(-220, vh * 0.72 - trackH)),
-        }
-      }
-      if (sparkleRef.current) {
-        const vw = stickyEl.offsetWidth || window.innerWidth
-        const vh = stickyEl.offsetHeight || window.innerHeight
-        const baseSize = sparkleRef.current.clientWidth || 300
-        const isDesktop = vw >= 640
-        sparkleMetricsRef.current = {
-          baseSize,
-          viewportW: vw,
-          viewportH: vh,
-          targetScale: isDesktop ? 2.1 : 1.65,
-          targetX: isDesktop ? vw * 0.78 : vw * 0.68,
-          targetY: isDesktop ? vh * 0.38 : vh * 0.44,
-        }
-      }
     }
 
     function applyProgress(progress: number) {
       const base = baseInsetsRef.current
 
-      // Phase 1: Frame expands fast from Hero 4/3 slot -> 100vw x 100svh (0 -> 0.16)
+      // Phase 1: Frame expands fast from Hero slot -> 100vw x 100svh (0 -> 0.16)
       const expandT = smoothstep(0, 0.16, progress)
       // Phase 3: Graceful exit frame pull-in at end of runway (0.86 -> 1.0)
       const exitT = smoothstep(0.86, 1, progress)
 
       const topInset =
-        lerp(base.top, 0, expandT) + lerp(0, 20, exitT)
+        lerp(base.top, 0, expandT) + lerp(0, 18, exitT)
       const rightInset =
-        lerp(base.right, 0, expandT) + lerp(0, 28, exitT)
+        lerp(base.right, 0, expandT) + lerp(0, 24, exitT)
       const bottomInset =
-        lerp(base.bottom, 0, expandT) + lerp(0, 20, exitT)
+        lerp(base.bottom, 0, expandT) + lerp(0, 18, exitT)
       const leftInset =
-        lerp(base.left, 0, expandT) + lerp(0, 28, exitT)
-      const radius = lerp(28, 0, expandT) + lerp(0, 28, exitT)
+        lerp(base.left, 0, expandT) + lerp(0, 24, exitT)
 
       if (frameRef.current) {
-        frameRef.current.style.clipPath = `inset(${topInset.toFixed(1)}px ${rightInset.toFixed(1)}px ${bottomInset.toFixed(1)}px ${leftInset.toFixed(1)}px round ${radius.toFixed(1)}px)`
+        frameRef.current.style.clipPath = `inset(${topInset.toFixed(1)}px ${rightInset.toFixed(1)}px ${bottomInset.toFixed(1)}px ${leftInset.toFixed(1)}px round 0px)`
+      }
+
+      // Subtle cinematic background slow zoom across Focus Mode
+      if (bgImgRef.current) {
+        const bgScale = lerp(1, 1.08, smoothstep(0.1, 0.9, progress))
+        bgImgRef.current.style.transform = `scale(${bgScale.toFixed(4)})`
       }
 
       // Hero text fades and lifts out as frame claims full screen
@@ -208,51 +209,20 @@ export function HeroFocusSection({
         bottomBandRef.current.style.transform = `translate3d(0, ${bandDrop.toFixed(1)}px, 0)`
       }
 
-      if (sparkleRef.current) {
-        const m = sparkleMetricsRef.current
-        const moveT = smoothstep(0.01, 0.26, progress)
-        const driftT = clamp((progress - 0.26) / (0.86 - 0.26), 0, 1)
-
-        const startCx = 0
-        const startCy = m.baseSize * 0.35
-        const cx = lerp(startCx, m.targetX, moveT)
-        const cy = lerp(startCy, m.targetY, moveT) + driftT * (m.viewportH * 0.14)
-
-        const tx = cx - m.baseSize * 0.5
-        const ty = cy - m.baseSize * 0.5
-        const deg = lerp(-18, 16, moveT) + driftT * 20
-        const scale =
-          lerp(1, m.targetScale, moveT) * lerp(1, 0.85, exitT)
-
-        sparkleRef.current.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${deg.toFixed(1)}deg) scale(${scale.toFixed(3)})`
-        sparkleRef.current.style.opacity = String(1 - exitT)
-
-        const fillFade = 1 - smoothstep(0.02, 0.16, progress)
-        const outlineIn = smoothstep(0.04, 0.22, progress)
-        if (sparkleFillRef.current) {
-          sparkleFillRef.current.style.opacity = String(fillFade)
-        }
-        if (sparkleOutlineRef.current) {
-          const outlineOpacity =
-            outlineIn * lerp(1, 0.25, smoothstep(0.2, 0.3, progress))
-          sparkleOutlineRef.current.style.opacity = String(outlineOpacity)
-        }
-      }
-
       if (anchorRef.current) {
         const borderFade = 1 - smoothstep(0, 0.05, progress)
         anchorRef.current.style.opacity = String(borderFade)
       }
 
-      // Phase 2: Prolonged full-screen scrim & scrolling inner chapters (0.16 -> 0.86)
-      const scrimIn = smoothstep(0.06, 0.18, progress)
+      // Phase 2: Atmospheric dark blurred backdrop & scroll-choreographed chapters (0.16 -> 0.86)
+      const scrimIn = smoothstep(0.08, 0.18, progress)
       const scrimOut = 1 - smoothstep(0.86, 0.98, progress)
       if (scrimRef.current) {
         scrimRef.current.style.opacity = String(scrimIn * scrimOut)
       }
 
-      const contentIn = smoothstep(0.20, 0.30, progress)
-      const contentOut = smoothstep(0.81, 0.9, progress)
+      const contentIn = smoothstep(0.15, 0.21, progress)
+      const contentOut = smoothstep(0.83, 0.89, progress)
       const contentAlpha = contentIn * (1 - contentOut)
 
       if (contentRef.current) {
@@ -261,11 +231,68 @@ export function HeroFocusSection({
           contentAlpha > 0.2 ? 'auto' : 'none'
       }
 
-      const trackT = clamp((progress - 0.20) / (0.86 - 0.20), 0, 1)
-      const { startY, endY } = trackTravelRef.current
-      const trackY = lerp(startY, endY, trackT)
-      if (innerTrackRef.current) {
-        innerTrackRef.current.style.transform = `translate3d(0, ${trackY.toFixed(1)}px, 0)`
+      const trackT = clamp((progress - 0.16) / (0.86 - 0.16), 0, 1)
+
+      let strongestChapter = 0
+      let strongestAlpha = -1
+
+      for (let i = 0; i < CHAPTER_WINDOWS.length; i++) {
+        const win = CHAPTER_WINDOWS[i]
+        const slideEl = chapterSlideRefs.current[i]
+        const headEl = chapterHeadRefs.current[i]
+        const bodyEl = chapterBodyRefs.current[i]
+
+        const inT = smoothstep(win.enterStart, win.enterEnd, trackT)
+        const outT = smoothstep(win.exitStart, win.exitEnd, trackT)
+        const alpha = inT * (1 - outT)
+
+        if (alpha > strongestAlpha) {
+          strongestAlpha = alpha
+          strongestChapter = i
+        }
+
+        if (slideEl) {
+          slideEl.style.opacity = alpha.toFixed(3)
+          slideEl.style.visibility = alpha > 0.005 ? 'visible' : 'hidden'
+          slideEl.style.pointerEvents = alpha > 0.45 ? 'auto' : 'none'
+
+          // Soft depth-of-field blur only while entering/exiting; razor-sharp when centered
+          const blurPx =
+            alpha > 0.01 && alpha < 0.97 ? (1 - alpha) * 6 : 0
+          slideEl.style.filter =
+            blurPx > 0.15 ? `blur(${blurPx.toFixed(1)}px)` : 'none'
+        }
+
+        // Staggered heading motion: rises smoothly from +44px -> 0 -> -44px
+        if (headEl) {
+          const headY = lerp(44, 0, inT) + lerp(0, -44, outT)
+          const headScale = lerp(0.975, 1, inT) * lerp(1, 0.97, outT)
+          headEl.style.transform = `translate3d(0, ${headY.toFixed(1)}px, 0) scale(${headScale.toFixed(4)})`
+        }
+
+        // Staggered cards/grid motion: lags slightly behind heading on entrance (+74px) and leads slightly on exit (-66px)
+        if (bodyEl) {
+          const bodyInT = smoothstep(
+            win.enterStart + 0.025,
+            Math.min(win.exitStart, win.enterEnd + 0.03),
+            trackT
+          )
+          const bodyOutT = smoothstep(
+            Math.max(win.enterEnd, win.exitStart - 0.015),
+            win.exitEnd,
+            trackT
+          )
+          const bodyY = lerp(76, 0, bodyInT) + lerp(0, -68, bodyOutT)
+          const bodyScale = lerp(0.96, 1, bodyInT) * lerp(1, 0.96, bodyOutT)
+          const bodyAlpha = bodyInT * (1 - bodyOutT)
+          bodyEl.style.opacity = bodyAlpha.toFixed(3)
+          bodyEl.style.transform = `translate3d(0, ${bodyY.toFixed(1)}px, 0) scale(${bodyScale.toFixed(4)})`
+        }
+      }
+
+      if (strongestChapter !== activeChapterRef.current) {
+        activeChapterRef.current = strongestChapter
+        setActiveChapter(strongestChapter)
       }
 
       if (progressBarWrapRef.current) {
@@ -318,9 +345,6 @@ export function HeroFocusSection({
 
     if (resizeObserver && stickyRef.current) {
       resizeObserver.observe(stickyRef.current)
-      if (innerTrackRef.current) {
-        resizeObserver.observe(innerTrackRef.current)
-      }
     }
 
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -348,49 +372,41 @@ export function HeroFocusSection({
   if (reducedMotion) {
     return (
       <section className="relative z-0 overflow-x-clip">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          className="pointer-events-none absolute top-0 left-0 -z-10 h-auto aspect-square w-[clamp(160px,22vw,300px)] transform-[translate(-50%,-15%)_rotate(-18deg)]"
-        >
-          <path
-            fill="#2F6BFF"
-            style={{ fillOpacity: 'var(--star-fill-opacity)' }}
-            d="M12 0C12.6 7 17 11.4 24 12C17 12.6 12.6 17 12 24C11.4 17 7 12.6 0 12C7 11.4 11.4 7 12 0Z"
-          />
-        </svg>
-        <div className="max-w-300 mx-auto px-5 sm:px-8 pt-18 pb-22 grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-14 items-center box-border">
-          <div>
-            <p className="m-0 mb-4 text-[14px] text-(--accent-text) font-medium">
+        <div className="max-w-[1320px] mx-auto px-5 sm:px-10 pt-14 pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center box-border">
+          <div className="lg:col-span-6">
+            <p className="eyebrow-label m-0 mb-5">
               {copy.hero.eyebrow}
             </p>
-            <h1 className="m-0 mb-6 font-heading font-extrabold text-[clamp(36px,5vw,64px)] leading-[1.08] tracking-[-0.02em]">
-              {copy.hero.headline}
+            <h1 className="m-0 mb-6 font-heading font-bold text-[clamp(2.25rem,1.5rem+3.2vw,4.25rem)] leading-[1.04] tracking-[-0.03em]">
+              {renderEditorialHeadline(copy.hero.headline)}
             </h1>
-            <p className="m-0 mb-9 text-[18px] text-(--text-muted) max-w-130">
+            <p className="m-0 mb-9 text-[1.0625rem] text-[var(--text-muted)] max-w-[48ch] leading-[1.65]">
               {copy.hero.subtitle}
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap items-center gap-6">
               <a
                 href="/request-quote"
                 onClick={(e) => handleRouteClick(e, '/request-quote')}
-                className="tap-target bg-(--accent) hover:bg-(--accent-hover) text-white font-medium px-6 py-3.5 rounded-xl"
+                className="btn-primary tap-target"
               >
-                {copy.common.requestQuote}
+                <span>{copy.common.requestQuote}</span>
+                <span aria-hidden="true">→</span>
               </a>
               <a
                 href="#process"
-                className="tap-target border border-(--border-strong) text-(--text) font-medium px-6 py-3.5 rounded-xl"
+                className="editorial-link tap-target text-[var(--text)]"
               >
-                {copy.hero.seeHowWeWork}
+                <span>{copy.hero.seeHowWeWork}</span>
               </a>
             </div>
           </div>
 
-          <div className="w-full aspect-4/3 rounded-[28px] border border-(--border) bg-(--surface) overflow-hidden">
+          <div className="lg:col-span-6 w-full aspect-[4/3] bg-[var(--surface)] overflow-hidden">
             <img
               src="/images/hero-factory.jpg"
               alt={copy.hero.imgAlt}
+              fetchPriority="high"
+              decoding="async"
               className="w-full h-full object-cover object-center"
             />
           </div>
@@ -403,268 +419,319 @@ export function HeroFocusSection({
     <section
       ref={runwayRef}
       aria-label="Hero showcase"
-      className="relative min-h-[560svh]"
+      className="relative min-h-[640svh]"
     >
       <div
         ref={stickyRef}
         className="sticky top-0 h-svh w-full overflow-hidden flex flex-col"
       >
-        {/* Morphing Sparkle: top-left filled -> enlarged outline inside right side of frame */}
-        <svg
-          ref={sparkleRef}
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          className="pointer-events-none absolute top-0 left-0 z-25 h-auto aspect-square w-[clamp(160px,22vw,300px)] origin-center transform-[translate(-50%,-15%)_rotate(-18deg)] will-change-[transform,opacity]"
-        >
-          <g ref={sparkleFillRef} className="will-change-[opacity]">
-            <path
-              fill="#2F6BFF"
-              style={{ fillOpacity: 'var(--star-fill-opacity)' }}
-              d={STAR_PATH}
-            />
-          </g>
-          <g
-            ref={sparkleOutlineRef}
-            style={{ opacity: 0 }}
-            className="will-change-[opacity]"
-          >
-            <path
-              fill="none"
-              stroke="#6B9BFF"
-              strokeOpacity={0.55}
-              strokeWidth={1.75}
-              vectorEffect="non-scaling-stroke"
-              d={STAR_PATH}
-            />
-          </g>
-        </svg>
-
-        {/* Initial Hero Stage (vertically balanced + bottom category strip) */}
-        <div className="pointer-events-none relative w-full h-[calc(100svh-66px)] md:h-[calc(100svh-80px)] flex flex-col">
+        {/* Initial Hero Stage — Calm & Clean Split */}
+        <div className="pointer-events-none relative w-full h-[calc(100svh-64px)] md:h-[calc(100svh-68px)] flex flex-col">
           <div className="flex-1 flex items-center">
-            <div className="w-full max-w-300 mx-auto px-5 sm:px-8 pt-6 pb-5 md:py-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6 lg:gap-14 items-center box-border">
+            <div className="w-full max-w-[1320px] mx-auto px-5 sm:px-10 pt-5 pb-4 md:py-6 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center box-border">
               <div
                 ref={heroTextRef}
-                className="pointer-events-auto relative z-10 will-change-[transform,opacity]"
+                className="lg:col-span-6 pointer-events-auto relative z-10 will-change-[transform,opacity]"
               >
-                <p className="hero-enter m-0 mb-3 sm:mb-4 text-[13px] sm:text-[14px] text-(--accent-text) font-medium">
+                <p className="hero-enter eyebrow-label m-0 mb-4 sm:mb-5">
                   {copy.hero.eyebrow}
                 </p>
-                <h1 className="hero-enter hero-delay-1 m-0 mb-4 sm:mb-6 font-heading font-extrabold text-[clamp(32px,5vw,64px)] leading-[1.08] tracking-[-0.02em]">
-                  {copy.hero.headline}
+                <h1 className="hero-enter hero-delay-1 m-0 mb-5 sm:mb-6 font-heading font-bold text-[clamp(2.15rem,1.45rem+3.1vw,4.35rem)] leading-[1.03] tracking-[-0.03em]">
+                  {renderEditorialHeadline(copy.hero.headline)}
                 </h1>
-                <p className="hero-enter hero-delay-2 m-0 mb-6 sm:mb-8 text-[16px] sm:text-[18px] text-(--text-muted) max-w-130 leading-[1.55]">
+                <p className="hero-enter hero-delay-2 m-0 mb-7 sm:mb-9 text-[0.975rem] sm:text-[1.0625rem] text-[var(--text-muted)] max-w-[48ch] leading-[1.6]">
                   {copy.hero.subtitle}
                 </p>
-                <div className="hero-enter hero-delay-3 flex flex-wrap gap-2.5 sm:gap-3">
+                <div className="hero-enter hero-delay-3 flex flex-wrap items-center gap-6">
                   <a
                     href="/request-quote"
                     onClick={(e) => handleRouteClick(e, '/request-quote')}
-                    className="anim-btn tap-target bg-(--accent) hover:bg-(--accent-hover) text-white font-medium text-[14px] sm:text-[16px] px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-xl"
+                    className="anim-btn btn-primary tap-target"
                   >
-                    {copy.common.requestQuote}
+                    <span>{copy.common.requestQuote}</span>
+                    <span aria-hidden="true">→</span>
                   </a>
                   <a
                     href="#process"
-                    className="anim-btn tap-target border border-(--border-strong) text-(--text) hover:border-(--accent) font-medium text-[14px] sm:text-[16px] px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-xl"
+                    className="editorial-link tap-target text-[var(--text)]"
                   >
-                    {copy.hero.seeHowWeWork}
+                    <span>{copy.hero.seeHowWeWork}</span>
                   </a>
                 </div>
               </div>
 
-              {/* Anchor slot measuring exact starting rect for the expanding frame */}
+              {/* Sharp-edged full-bleed anchor slot for expanding scroll frame */}
               <div
                 ref={anchorRef}
                 aria-hidden="true"
-                className="relative z-10 w-full aspect-4/3 max-h-[33svh] sm:max-h-none rounded-[24px] sm:rounded-[28px] border border-(--border) bg-(--surface)"
+                className="lg:col-span-6 relative z-10 w-full aspect-[4/3] max-h-[33svh] sm:max-h-[56svh] bg-[var(--surface)]"
               />
             </div>
           </div>
 
-          {/* Grounded bottom category strip filling first-fold gap cleanly */}
+          {/* Minimal Bottom Strip */}
           <div
             ref={bottomBandRef}
-            className="relative z-10 border-y border-(--border) bg-(--bg-band) will-change-[transform,opacity]"
+            className="relative z-10 border-t border-[var(--border)] will-change-[transform,opacity]"
           >
-            <div className="max-w-300 mx-auto px-5 sm:px-8 py-3.5 md:py-6 flex flex-wrap gap-x-7 gap-y-2 items-center justify-between box-border">
-              <div className="flex flex-wrap gap-x-7 gap-y-2 items-center">
-                <span className="text-[13px] md:text-[14px] text-(--text-muted)">
+            <div className="max-w-[1320px] mx-auto px-5 sm:px-10 py-4 flex flex-wrap gap-x-7 gap-y-2 items-center justify-between box-border">
+              <div className="flex flex-wrap gap-x-6 gap-y-2 items-center">
+                <span className="text-[0.75rem] uppercase tracking-[0.14em] text-[var(--text-muted)]">
                   {copy.hero.whatWeMake}
                 </span>
                 {copy.home.products.map((product) => (
                   <span
                     key={product}
-                    className="hidden md:inline font-heading font-semibold"
+                    className="hidden md:inline text-[0.875rem] font-medium text-[var(--text)]"
                   >
                     {product}
                   </span>
                 ))}
               </div>
-              <span className="text-[13px] text-(--text-muted)">
+              <span className="text-[0.75rem] uppercase tracking-[0.12em] text-[var(--text-muted)]">
                 {copy.hero.scrollToExplore}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Expanding Clipped Photo & Scrim Frame Layer (grows to 100vw x 100svh) */}
+        {/* Expanding Clipped Photo & Atmospheric Blurred Backdrop (grows to 100vw x 100svh) */}
         <div
           ref={frameRef}
           className="absolute inset-0 z-20 pointer-events-none will-change-[clip-path]"
         >
           <img
+            ref={bgImgRef}
             src="/images/hero-factory.jpg"
             alt={copy.hero.imgAlt}
-            className="w-full h-full object-cover object-[18%_45%] sm:object-[60%_65%] select-none"
+            fetchPriority="high"
+            decoding="async"
+            className="w-full h-full object-cover object-[50%_75%] select-none will-change-transform"
           />
 
-          {/* Scrim for legible full-screen inner content */}
           <div
             ref={scrimRef}
             style={{
               opacity: 0,
               background:
-                'linear-gradient(to top, rgba(10, 14, 23, 0.92) 0%, rgba(10, 14, 23, 0.68) 55%, rgba(10, 14, 23, 0.42) 100%)',
+                'radial-gradient(circle at 50% 42%, rgba(15, 14, 13, 0.78) 0%, rgba(15, 14, 13, 0.90) 100%)',
             }}
-            className="absolute inset-0"
+            className="absolute inset-0 backdrop-blur-[7px]"
           />
         </div>
 
-        {/* Full-screen Vertical Scrolling Chapters (above frame & morphing outline star) */}
+        {/* Full-screen Scroll-Choreographed Chapters — Continuous Staggered Depth Motion */}
         <div
           ref={contentRef}
           inert={!inFocus}
-          style={{
-            opacity: 0,
-            maskImage:
-              'linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)',
-            WebkitMaskImage:
-              'linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)',
-          }}
-          className="absolute inset-0 z-30 overflow-hidden px-5 sm:px-10 lg:px-14 box-border will-change-[opacity]"
+          style={{ opacity: 0 }}
+          className="absolute inset-0 z-30 overflow-hidden px-5 sm:px-10 lg:px-14 pt-20 pb-20 box-border will-change-[opacity]"
         >
-          <div
-            ref={innerTrackRef}
-            className="max-w-300 w-full mx-auto pt-28 sm:pt-32 pb-32 flex flex-col gap-28 sm:gap-36 will-change-transform"
-          >
+          <div className="relative w-full h-full max-w-[1200px] mx-auto">
             {/* Chapter 1: Facility & Production Pillars */}
-            <div>
-              <p className="m-0 mb-3 text-[15px] sm:text-[17px] font-medium text-[#6B9BFF]">
-                {copy.hero.ch1Eyebrow}
-              </p>
-              <h2 className="m-0 mb-8 font-heading font-extrabold text-[clamp(30px,4.4vw,54px)] leading-[1.1] tracking-[-0.02em] text-white max-w-205">
-                {copy.hero.ch1Title}
-              </h2>
+            <div
+              ref={(el) => {
+                chapterSlideRefs.current[0] = el
+              }}
+              aria-hidden={activeChapter !== 0}
+              style={{ opacity: 0, visibility: 'hidden' }}
+              className="absolute inset-0 flex items-center will-change-[opacity,filter]"
+            >
+              <div className="w-full">
+                <div
+                  ref={(el) => {
+                    chapterHeadRefs.current[0] = el
+                  }}
+                  className="will-change-transform"
+                >
+                  <p className="eyebrow-label m-0 mb-4 text-[#E0986E]">
+                    {copy.hero.ch1Eyebrow}
+                  </p>
+                  <h2 className="m-0 mb-10 sm:mb-12 font-heading font-bold text-[clamp(1.85rem,1.2rem+2.5vw,3.35rem)] leading-[1.08] tracking-[-0.025em] text-[#FAF7F3] max-w-[780px]">
+                    {copy.hero.ch1Title}
+                  </h2>
+                </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-                {copy.hero.highlights.map((item) => (
-                  <div
-                    key={item.step}
-                    className="rounded-[20px] border border-white/15 bg-[#0A0E17]/78 backdrop-blur-md p-6 sm:p-7"
-                  >
-                    <p className="m-0 mb-2.5 font-heading font-semibold text-[15px] text-[#6B9BFF]">
-                      {item.step}
-                    </p>
-                    <h3 className="m-0 mb-2 font-heading font-semibold text-[20px] sm:text-[22px] text-white">
-                      {item.title}
-                    </h3>
-                    <p className="m-0 text-[15px] sm:text-[16px] text-[#D2D9E6] leading-[1.55]">
-                      {item.text}
-                    </p>
-                  </div>
-                ))}
+                <div
+                  ref={(el) => {
+                    chapterBodyRefs.current[0] = el
+                  }}
+                  className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 will-change-[transform,opacity]"
+                >
+                  {copy.hero.highlights.map((item) => (
+                    <div
+                      key={item.step}
+                      className="rounded-[4px] border border-white/12 bg-white/[0.04] p-6 sm:p-7"
+                    >
+                      <p className="m-0 mb-3 text-[0.75rem] uppercase tracking-[0.14em] font-semibold text-[#E0986E]">
+                        {item.step}
+                      </p>
+                      <h3 className="m-0 mb-2 font-heading font-semibold text-[1.25rem] text-[#FAF7F3]">
+                        {item.title}
+                      </h3>
+                      <p className="m-0 text-[0.9375rem] text-[#D8D2C8] leading-[1.6]">
+                        {item.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
             {/* Chapter 2: Knitwear Lines */}
-            <div>
-              <p className="m-0 mb-3 text-[15px] sm:text-[17px] font-medium text-[#6B9BFF]">
-                {copy.hero.ch2Eyebrow}
-              </p>
-              <h3 className="m-0 mb-8 font-heading font-extrabold text-[clamp(28px,3.8vw,46px)] leading-[1.12] tracking-[-0.02em] text-white max-w-195">
-                {copy.hero.ch2Title}
-              </h3>
+            <div
+              ref={(el) => {
+                chapterSlideRefs.current[1] = el
+              }}
+              aria-hidden={activeChapter !== 1}
+              style={{ opacity: 0, visibility: 'hidden' }}
+              className="absolute inset-0 flex items-center will-change-[opacity,filter]"
+            >
+              <div className="w-full">
+                <div
+                  ref={(el) => {
+                    chapterHeadRefs.current[1] = el
+                  }}
+                  className="will-change-transform"
+                >
+                  <p className="eyebrow-label m-0 mb-4 text-[#E0986E]">
+                    {copy.hero.ch2Eyebrow}
+                  </p>
+                  <h3 className="m-0 mb-10 sm:mb-12 font-heading font-bold text-[clamp(1.85rem,1.2rem+2.4vw,3.15rem)] leading-[1.08] tracking-[-0.025em] text-[#FAF7F3] max-w-[760px]">
+                    {copy.hero.ch2Title}
+                  </h3>
+                </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                {copy.hero.garments.map((garment) => (
-                  <div
-                    key={garment.title}
-                    className="rounded-[18px] border border-white/15 bg-[#0A0E17]/78 backdrop-blur-md p-5 sm:p-6"
-                  >
-                    <h4 className="m-0 mb-1.5 font-heading font-semibold text-[19px] sm:text-[21px] text-white">
-                      {garment.title}
-                    </h4>
-                    <p className="m-0 text-[15px] text-[#D2D9E6] leading-[1.45]">
-                      {garment.spec}
-                    </p>
-                  </div>
-                ))}
+                <div
+                  ref={(el) => {
+                    chapterBodyRefs.current[1] = el
+                  }}
+                  className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 will-change-[transform,opacity]"
+                >
+                  {copy.hero.garments.map((garment) => (
+                    <div
+                      key={garment.title}
+                      className="rounded-[4px] border border-white/12 bg-white/[0.04] p-5 sm:p-6"
+                    >
+                      <h4 className="m-0 mb-1.5 font-heading font-semibold text-[1.1875rem] sm:text-[1.25rem] text-[#FAF7F3]">
+                        {garment.title}
+                      </h4>
+                      <p className="m-0 text-[0.875rem] sm:text-[0.9375rem] text-[#D8D2C8] leading-[1.5]">
+                        {garment.spec}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
             {/* Chapter 3: Scale, Quality & Direct Action */}
-            <div className="rounded-3xl border border-white/15 bg-[#0A0E17]/82 backdrop-blur-md p-7 sm:p-11">
-              <p className="m-0 mb-3 text-[15px] sm:text-[17px] font-medium text-[#6B9BFF]">
-                {copy.hero.ch3Eyebrow}
-              </p>
-              <h3 className="m-0 mb-8 font-heading font-extrabold text-[clamp(28px,3.8vw,44px)] leading-[1.12] tracking-[-0.02em] text-white max-w-185">
-                {copy.hero.ch3Title}
-              </h3>
+            <div
+              ref={(el) => {
+                chapterSlideRefs.current[2] = el
+              }}
+              aria-hidden={activeChapter !== 2}
+              style={{ opacity: 0, visibility: 'hidden' }}
+              className="absolute inset-0 flex items-center will-change-[opacity,filter]"
+            >
+              <div className="w-full">
+                <div
+                  ref={(el) => {
+                    chapterHeadRefs.current[2] = el
+                  }}
+                  className="will-change-transform"
+                >
+                  <p className="eyebrow-label m-0 mb-4 text-[#E0986E]">
+                    {copy.hero.ch3Eyebrow}
+                  </p>
+                  <h3 className="m-0 mb-10 sm:mb-12 font-heading font-bold text-[clamp(1.85rem,1.2rem+2.4vw,3.15rem)] leading-[1.08] tracking-[-0.025em] text-[#FAF7F3] max-w-[740px]">
+                    {copy.hero.ch3Title}
+                  </h3>
+                </div>
 
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-8">
-                {copy.hero.metrics.map((metric) => (
-                  <div
-                    key={metric.label}
-                    className="rounded-2xl border border-white/12 bg-white/4 p-5"
-                  >
-                    <p className="m-0 font-heading font-extrabold text-[clamp(28px,3.4vw,42px)] text-white leading-[1.1]">
-                      {metric.value}
-                    </p>
-                    <p className="m-0 mt-2 text-[15px] text-[#D2D9E6] leading-[1.4]">
-                      {metric.label}
-                    </p>
+                <div
+                  ref={(el) => {
+                    chapterBodyRefs.current[2] = el
+                  }}
+                  className="will-change-[transform,opacity]"
+                >
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-10">
+                    {copy.hero.metrics.map((metric) => (
+                      <div
+                        key={metric.label}
+                        className="rounded-[4px] border border-white/12 bg-white/[0.04] p-5 sm:p-6"
+                      >
+                        <p className="m-0 font-heading font-bold text-[clamp(1.75rem,1.2rem+1.8vw,2.65rem)] text-[#FAF7F3] leading-[1.1] tabular-nums">
+                          {metric.value}
+                        </p>
+                        <p className="m-0 mt-2 text-[0.875rem] text-[#D8D2C8] leading-[1.45]">
+                          {metric.label}
+                        </p>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
 
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href="/request-quote"
-                  onClick={(e) => handleRouteClick(e, '/request-quote')}
-                  className="anim-btn tap-target bg-[#2F6BFF] hover:bg-[#1F4FD8] text-white font-medium text-[16px] px-7 py-4 rounded-xl"
-                >
-                  {copy.common.requestQuote}
-                </a>
-                <a
-                  href="/manufacturing"
-                  onClick={(e) => handleRouteClick(e, '/manufacturing')}
-                  className="anim-btn tap-target border border-white/25 text-white hover:border-[#6B9BFF] font-medium text-[16px] px-7 py-4 rounded-xl"
-                >
-                  {copy.hero.exploreManufacturing}
-                </a>
+                  <div className="flex flex-wrap items-center gap-6">
+                    <a
+                      href="/request-quote"
+                      onClick={(e) => handleRouteClick(e, '/request-quote')}
+                      className="anim-btn tap-target inline-flex items-center gap-2.5 rounded-[2px] bg-[#FAF7F3] hover:bg-[#E7E0D5] text-[#141413] font-medium text-[0.875rem] px-6 py-3.5"
+                    >
+                      <span>{copy.common.requestQuote}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                    <a
+                      href="/manufacturing"
+                      onClick={(e) => handleRouteClick(e, '/manufacturing')}
+                      className="editorial-link tap-target text-[#FAF7F3]"
+                    >
+                      <span>{copy.hero.exploreManufacturing}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Pinned Bottom Focus Progress Bar */}
+        {/* Pinned Bottom Chapter Navigation & Progress HUD */}
         <div
           ref={progressBarWrapRef}
           inert={!inFocus}
           style={{ opacity: 0 }}
           className="pointer-events-none absolute inset-x-0 bottom-5 sm:bottom-7 z-30 px-5 sm:px-10 lg:px-14"
         >
-          <div className="max-w-300 mx-auto flex items-center gap-3 text-[13px] text-[#D2D9E6] rounded-full border border-white/12 bg-[#0A0E17]/78 backdrop-blur-md px-5 py-2.5 w-fit">
-            <span>{copy.hero.focusView}</span>
-            <div className="h-0.5 w-35 sm:w-50 bg-white/20 overflow-hidden rounded-full">
-              <div
-                ref={progressFillRef}
-                style={{ transform: 'scaleX(0)' }}
-                className="h-full w-full origin-left bg-[#2F6BFF]"
-              />
+          <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-4">
+            <div className="pointer-events-auto flex items-center gap-4 text-[0.75rem] uppercase tracking-[0.1em] text-[#D8D2C8] rounded-[4px] border border-white/14 bg-[#0F0E0D]/80 backdrop-blur-md px-4 py-2">
+              <div className="flex items-center gap-2">
+                {[0, 1, 2].map((idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => jumpToChapter(idx)}
+                    aria-current={activeChapter === idx ? 'step' : undefined}
+                    className={`cursor-pointer border-0 bg-transparent px-1.5 py-0.5 font-heading font-semibold tabular-nums transition-colors ${
+                      activeChapter === idx
+                        ? 'text-[#E0986E]'
+                        : 'text-white/45 hover:text-white/80'
+                    }`}
+                  >
+                    {String(idx + 1).padStart(2, '0')}
+                  </button>
+                ))}
+              </div>
+              <div className="h-[1px] w-24 sm:w-40 bg-white/20 overflow-hidden">
+                <div
+                  ref={progressFillRef}
+                  style={{ transform: 'scaleX(0)' }}
+                  className="h-full w-full origin-left bg-[#E0986E]"
+                />
+              </div>
+              <span className="hidden sm:inline text-white/60">
+                {copy.hero.focusHint}
+              </span>
             </div>
-            <span className="hidden sm:inline">{copy.hero.focusHint}</span>
           </div>
         </div>
 
@@ -673,7 +740,7 @@ export function HeroFocusSection({
           <button
             type="button"
             onClick={handleExitFocus}
-            className="anim-btn tap-target absolute top-[96px] sm:top-[92px] right-4 sm:right-8 z-40 cursor-pointer rounded-xl border border-white/25 bg-[#0A0E17]/80 backdrop-blur-md px-5 py-2.5 text-[15px] font-medium text-white hover:border-[#2F6BFF]"
+            className="anim-btn tap-target absolute top-[84px] right-5 sm:right-10 z-40 cursor-pointer rounded-[4px] border border-white/22 bg-[#0F0E0D]/80 backdrop-blur-md px-4 py-2 text-[0.8125rem] font-medium text-[#FAF7F3] hover:border-[#E0986E]"
           >
             {copy.hero.exitFocus}
           </button>

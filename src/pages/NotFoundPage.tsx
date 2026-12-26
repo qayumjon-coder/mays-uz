@@ -36,49 +36,55 @@ export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
 
   return (
     <SparkleSection placement="top-left-filled">
-      <section className="max-w-[1200px] mx-auto box-border px-5 sm:px-8 py-16 sm:py-[88px] text-center">
+      <section className="max-w-[1360px] mx-auto box-border px-5 sm:px-10 py-20 sm:py-28 text-center">
         <p
           aria-hidden="true"
-          className="hero-enter m-0 font-heading font-extrabold text-[clamp(120px,22vw,280px)] leading-none tracking-[-0.05em] bg-gradient-to-br from-[#6B9BFF] to-[#2F6BFF] bg-clip-text text-transparent select-none"
+          className="hero-enter m-0 font-heading font-extrabold text-[clamp(6rem,4rem+14vw,14rem)] leading-none tracking-[-0.05em] text-[var(--text)] select-none"
         >
           404
         </p>
 
-        <h1 className="hero-enter hero-delay-1 mt-2 mb-4 font-heading font-extrabold text-[clamp(30px,4vw,48px)] leading-[1.1] tracking-[-0.02em]">
+        <h1 className="hero-enter hero-delay-1 mt-4 mb-4 font-heading font-bold text-[clamp(1.75rem,1.25rem+1.8vw,2.75rem)] leading-[1.1] tracking-[-0.02em]">
           {copy.notFoundPage.title}
         </h1>
 
-        <p className="hero-enter hero-delay-2 mx-auto mt-0 mb-8 text-[18px] text-[var(--text-muted)] max-w-[480px]">
+        <p className="hero-enter hero-delay-2 mx-auto mt-0 mb-10 text-[1.0625rem] text-[var(--text-muted)] max-w-[46ch]">
           {copy.notFoundPage.subtitle}
         </p>
 
-        <div className="hero-enter hero-delay-3 flex flex-wrap gap-3 justify-center mb-8">
+        <div className="hero-enter hero-delay-3 flex flex-wrap gap-4 justify-center items-center mb-10">
           <a
             href="/"
             onClick={(e) => handleRouteClick(e, '/')}
-            className="anim-btn tap-target bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium px-7 py-[14px] rounded-[12px] transition-colors"
+            className="anim-btn btn-primary tap-target uppercase tracking-[0.08em]"
           >
             {copy.notFoundPage.backHome}
           </a>
           <a
             href="/request-quote"
             onClick={(e) => handleRouteClick(e, '/request-quote')}
-            className="anim-btn tap-target border border-[var(--border-strong)] hover:border-[var(--accent)] text-[var(--text)] font-medium px-7 py-[14px] rounded-[12px] transition-colors"
+            className="anim-btn btn-outline tap-target uppercase tracking-[0.08em]"
           >
             {copy.common.requestQuote}
           </a>
         </div>
 
-        <div className="hero-enter hero-delay-3 flex flex-wrap gap-2 justify-center">
-          {QUICK_ROUTES.map((route) => (
-            <a
-              key={route}
-              href={route}
-              onClick={(e) => handleRouteClick(e, route)}
-              className="anim-btn tap-target border border-[var(--border-strong)] hover:border-[var(--accent)] rounded-[12px] px-4 py-[10px] text-[15px] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
-            >
-              {copy.nav[route]}
-            </a>
+        <div className="hero-enter hero-delay-3 flex flex-wrap gap-x-5 gap-y-2 justify-center items-center">
+          {QUICK_ROUTES.map((route, idx) => (
+            <span key={route} className="inline-flex items-center gap-5">
+              {idx > 0 && (
+                <span aria-hidden="true" className="text-[var(--border-strong)]">
+                  /
+                </span>
+              )}
+              <a
+                href={route}
+                onClick={(e) => handleRouteClick(e, route)}
+                className="tap-target text-[0.875rem] uppercase tracking-[0.1em] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+              >
+                {copy.nav[route]}
+              </a>
+            </span>
           ))}
         </div>
       </section>

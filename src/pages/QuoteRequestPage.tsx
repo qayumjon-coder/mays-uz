@@ -68,7 +68,7 @@ interface QuoteRequestPageProps {
 }
 
 const INPUT_CLASS =
-  'field-input w-full box-border bg-[var(--bg)] border border-[var(--border-strong)] rounded-[12px] px-[14px] py-3 text-[var(--text)] placeholder:text-[var(--text-muted)]/60 font-[inherit] text-[16px] transition-colors focus:border-[var(--accent)]'
+  'field-input w-full box-border bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--border-strong)] rounded-[6px] px-3.5 py-3 text-[var(--text)] placeholder:text-[var(--text-muted)]/60 font-[inherit] text-[1rem] transition-colors focus:border-[var(--warm)]'
 
 export function QuoteRequestPage({
   prefillProduct = null,
@@ -186,36 +186,36 @@ export function QuoteRequestPage({
   return (
     <>
       <SparkleSection placement="top-left-filled">
-        <section className="max-w-[1200px] mx-auto box-border px-5 sm:px-8 pt-14 sm:pt-16 pb-10 sm:pb-12">
-          <p className="hero-enter m-0 mb-4 text-[14px] text-[var(--accent-text)] font-medium">
+        <section className="max-w-[1360px] mx-auto box-border px-5 sm:px-10 pt-16 sm:pt-20 pb-10 sm:pb-12">
+          <p className="hero-enter eyebrow-label m-0 mb-4">
             {quoteCopy.eyebrow}
           </p>
-          <h1 className="hero-enter hero-delay-1 m-0 mb-5 font-heading font-extrabold text-[clamp(34px,4.5vw,56px)] leading-[1.1] tracking-[-0.02em] max-w-[820px]">
+          <h1 className="hero-enter hero-delay-1 m-0 mb-5 font-heading font-bold text-[clamp(2.25rem,1.5rem+3vw,4rem)] leading-[1.04] tracking-[-0.03em] max-w-[860px]">
             {quoteCopy.title}
           </h1>
-          <p className="hero-enter hero-delay-2 m-0 text-[18px] text-[var(--text-muted)] max-w-[640px]">
+          <p className="hero-enter hero-delay-2 m-0 text-[1.0625rem] sm:text-[1.125rem] text-[var(--text-muted)] max-w-[60ch]">
             {quoteCopy.subtitle}
           </p>
         </section>
       </SparkleSection>
 
       <SparkleSection placement="bottom-right-outline">
-        <section className="max-w-[1200px] mx-auto box-border px-5 sm:px-8 pb-[72px] flex flex-wrap gap-6 items-start">
+        <section className="max-w-[1360px] mx-auto box-border px-5 sm:px-10 pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <form
             onSubmit={handleSubmit}
             noValidate
             aria-label={quoteCopy.eyebrow}
-            className="hero-enter hero-delay-2 flex-[2_1_560px] min-w-0 w-full bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-6 sm:p-8 flex flex-col gap-5 box-border"
+            className="hero-enter hero-delay-2 lg:col-span-8 min-w-0 w-full bg-[var(--surface)] border border-[var(--border)] p-7 sm:p-10 flex flex-col gap-6 box-border"
           >
-            <h2 className="m-0 font-heading font-semibold text-[20px]">
-              {quoteCopy.aboutYouTitle}
+            <h2 className="m-0 font-heading font-semibold text-[1.25rem]">
+              01 / {quoteCopy.aboutYouTitle}
             </h2>
 
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label
                   htmlFor="qn"
-                  className="block m-0 mb-1.5 text-[14px] text-[var(--text-muted)]"
+                  className="block m-0 mb-2 text-[0.75rem] uppercase tracking-[0.1em] font-semibold text-[var(--text-muted)]"
                 >
                   {quoteCopy.nameLabel}{' '}
                   <span aria-hidden="true" className="text-[var(--accent-text)]">
@@ -243,7 +243,7 @@ export function QuoteRequestPage({
                 {errors.name && (
                   <p
                     id="qn-error"
-                    className="m-0 mt-1.5 text-[13px] text-[var(--danger)]"
+                    className="m-0 mt-1.5 text-[0.8125rem] text-[var(--danger)]"
                   >
                     {errors.name}
                   </p>
@@ -253,7 +253,7 @@ export function QuoteRequestPage({
               <div>
                 <label
                   htmlFor="qc"
-                  className="block m-0 mb-1.5 text-[14px] text-[var(--text-muted)]"
+                  className="block m-0 mb-2 text-[0.75rem] uppercase tracking-[0.1em] font-semibold text-[var(--text-muted)]"
                 >
                   {quoteCopy.companyLabel}
                 </label>
@@ -271,11 +271,11 @@ export function QuoteRequestPage({
               </div>
             </div>
 
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label
                   htmlFor="qe"
-                  className="block m-0 mb-1.5 text-[14px] text-[var(--text-muted)]"
+                  className="block m-0 mb-2 text-[0.75rem] uppercase tracking-[0.1em] font-semibold text-[var(--text-muted)]"
                 >
                   {quoteCopy.workEmailLabel}{' '}
                   <span aria-hidden="true" className="text-[var(--accent-text)]">
@@ -306,7 +306,7 @@ export function QuoteRequestPage({
                 {errors.email && (
                   <p
                     id="qe-error"
-                    className="m-0 mt-1.5 text-[13px] text-[var(--danger)]"
+                    className="m-0 mt-1.5 text-[0.8125rem] text-[var(--danger)]"
                   >
                     {errors.email}
                   </p>
@@ -316,7 +316,7 @@ export function QuoteRequestPage({
               <div>
                 <label
                   htmlFor="qp"
-                  className="block m-0 mb-1.5 text-[14px] text-[var(--text-muted)]"
+                  className="block m-0 mb-2 text-[0.75rem] uppercase tracking-[0.1em] font-semibold text-[var(--text-muted)]"
                 >
                   {quoteCopy.phoneLabel}
                 </label>
@@ -338,7 +338,7 @@ export function QuoteRequestPage({
             <div>
               <label
                 htmlFor="qk"
-                className="block m-0 mb-1.5 text-[14px] text-[var(--text-muted)]"
+                className="block m-0 mb-2 text-[0.75rem] uppercase tracking-[0.1em] font-semibold text-[var(--text-muted)]"
               >
                 {quoteCopy.countryLabel}
               </label>
@@ -355,17 +355,17 @@ export function QuoteRequestPage({
               />
             </div>
 
-            <div className="h-[1px] bg-[var(--border)]" />
+            <div className="h-[1px] bg-[var(--border)] my-1" />
 
-            <h2 className="m-0 font-heading font-semibold text-[20px]">
-              {quoteCopy.yourOrderTitle}
+            <h2 className="m-0 font-heading font-semibold text-[1.25rem]">
+              02 / {quoteCopy.yourOrderTitle}
             </h2>
 
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label
                   htmlFor="product"
-                  className="block m-0 mb-1.5 text-[14px] text-[var(--text-muted)]"
+                  className="block m-0 mb-2 text-[0.75rem] uppercase tracking-[0.1em] font-semibold text-[var(--text-muted)]"
                 >
                   {quoteCopy.productLabel}
                 </label>
@@ -383,7 +383,7 @@ export function QuoteRequestPage({
               <div>
                 <label
                   htmlFor="qq"
-                  className="block m-0 mb-1.5 text-[14px] text-[var(--text-muted)]"
+                  className="block m-0 mb-2 text-[0.75rem] uppercase tracking-[0.1em] font-semibold text-[var(--text-muted)]"
                 >
                   {quoteCopy.quantityLabel}
                 </label>
@@ -404,19 +404,19 @@ export function QuoteRequestPage({
             </div>
 
             <fieldset className="border-0 m-0 p-0">
-              <legend className="block m-0 mb-2 p-0 text-[14px] text-[var(--text-muted)]">
+              <legend className="block m-0 mb-2.5 p-0 text-[0.75rem] uppercase tracking-[0.1em] font-semibold text-[var(--text-muted)]">
                 {quoteCopy.serviceLabel}
               </legend>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2.5">
                 {quoteCopy.serviceOptions.map((option, idx) => {
                   const isSelected = values.serviceIndex === idx
                   return (
                     <label
                       key={option}
-                      className={`tap-target cursor-pointer flex items-center gap-2.5 border rounded-[12px] px-[14px] py-[10px] text-[15px] transition-colors ${
+                      className={`tap-target cursor-pointer flex items-center gap-2.5 border rounded-[6px] px-4 py-2.5 text-[0.9375rem] transition-colors ${
                         isSelected
-                          ? 'border-[var(--accent)] bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--text)] font-medium'
-                          : 'border-[var(--border-strong)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--text)]'
+                          ? 'border-[color-mix(in_oklab,var(--warm)_55%,var(--border))] bg-[color-mix(in_oklab,var(--warm)_7%,var(--bg))] text-[var(--text)] font-medium'
+                          : 'border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
                       }`}
                     >
                       <input
@@ -430,9 +430,9 @@ export function QuoteRequestPage({
                       />
                       <span
                         aria-hidden="true"
-                        className={`w-[18px] h-[18px] rounded-full border flex items-center justify-center flex-none transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[color-mix(in_srgb,var(--accent)_35%,transparent)] ${
+                        className={`w-[16px] h-[16px] rounded-full border flex items-center justify-center flex-none transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[color-mix(in_oklab,var(--warm)_35%,transparent)] ${
                           isSelected
-                            ? 'border-[var(--accent)] bg-[var(--accent)]'
+                            ? 'border-[var(--warm)] bg-[var(--warm)]'
                             : 'border-[var(--border-strong)] bg-[var(--bg)]'
                         }`}
                       >
@@ -449,11 +449,11 @@ export function QuoteRequestPage({
               </div>
             </fieldset>
 
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label
                   htmlFor="qf"
-                  className="block m-0 mb-1.5 text-[14px] text-[var(--text-muted)]"
+                  className="block m-0 mb-2 text-[0.75rem] uppercase tracking-[0.1em] font-semibold text-[var(--text-muted)]"
                 >
                   {quoteCopy.fabricLabel}
                 </label>
@@ -472,7 +472,7 @@ export function QuoteRequestPage({
               <div>
                 <label
                   htmlFor="qd"
-                  className="block m-0 mb-1.5 text-[14px] text-[var(--text-muted)]"
+                  className="block m-0 mb-2 text-[0.75rem] uppercase tracking-[0.1em] font-semibold text-[var(--text-muted)]"
                 >
                   {quoteCopy.deliveryDateLabel}
                 </label>
@@ -500,22 +500,21 @@ export function QuoteRequestPage({
                 }}
                 onDragLeave={() => setIsDraggingFile(false)}
                 onDrop={handleDropFile}
-                className={`cursor-pointer flex flex-col items-center gap-2 border border-dashed rounded-[20px] p-7 text-center text-[var(--text-muted)] text-[15px] transition-colors focus-within:border-[var(--accent)] focus-within:ring-3 focus-within:ring-[color-mix(in_srgb,var(--accent)_20%,transparent)] ${
+                className={`cursor-pointer flex flex-col items-center gap-2 border border-dashed rounded-[6px] p-8 text-center text-[var(--text-muted)] text-[0.9375rem] transition-colors focus-within:border-[var(--warm)] ${
                   isDraggingFile
-                    ? 'border-[var(--accent)] bg-[color-mix(in_srgb,var(--accent)_8%,transparent)]'
-                    : 'border-[var(--border-strong)] hover:border-[var(--accent)]'
+                    ? 'border-[var(--warm)] bg-[var(--bg-band)]'
+                    : 'border-[var(--border-strong)] bg-[var(--bg)]/55 hover:border-[var(--warm)]/60'
                 }`}
               >
-                <span className="w-10 h-10 rounded-full bg-[var(--bg-band)] border border-[var(--border)] flex items-center justify-center text-[var(--accent-text)]">
+                <span className="w-10 h-10 bg-[var(--bg-band)] border border-[var(--border)] flex items-center justify-center text-[var(--accent-text)]">
                   <svg
                     width="18"
                     height="18"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                    strokeWidth="1.75"
+                    strokeLinecap="square"
                     aria-hidden="true"
                   >
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -526,8 +525,8 @@ export function QuoteRequestPage({
                 <span className="text-[var(--text)] font-medium">
                   {quoteCopy.techPackTitle}
                 </span>
-                <span className="text-[14px]">{quoteCopy.techPackHint}</span>
-                <span className="mt-1 inline-flex items-center gap-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-2 text-[14px] font-medium text-[var(--text)]">
+                <span className="text-[0.875rem]">{quoteCopy.techPackHint}</span>
+                <span className="mt-1 inline-flex items-center gap-2 rounded-[6px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[0.8125rem] uppercase tracking-[0.08em] font-medium text-[var(--text)]">
                   {quoteCopy.techPackChooseFile}
                 </span>
                 <input
@@ -544,7 +543,7 @@ export function QuoteRequestPage({
               </label>
 
               {values.techPackName && (
-                <div className="flex items-center justify-between gap-3 rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-[14px]">
+                <div className="flex items-center justify-between gap-3 rounded-[6px] border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-[0.875rem]">
                   <span className="truncate text-[var(--accent-text)] font-medium">
                     {quoteCopy.techPackSelectedPrefix} {values.techPackName}
                   </span>
@@ -556,7 +555,7 @@ export function QuoteRequestPage({
                         fileInputRef.current.value = ''
                       }
                     }}
-                    className="cursor-pointer bg-transparent border-0 text-[13px] text-[var(--text-muted)] hover:text-[var(--text)] p-1 font-[inherit]"
+                    className="cursor-pointer bg-transparent border-0 text-[0.8125rem] text-[var(--text-muted)] hover:text-[var(--text)] p-1 font-[inherit]"
                   >
                     {quoteCopy.techPackClearFile}
                   </button>
@@ -567,7 +566,7 @@ export function QuoteRequestPage({
             <div>
               <label
                 htmlFor="quote-msg"
-                className="block m-0 mb-1.5 text-[14px] text-[var(--text-muted)]"
+                className="block m-0 mb-2 text-[0.75rem] uppercase tracking-[0.1em] font-semibold text-[var(--text-muted)]"
               >
                 {quoteCopy.notesLabel}
               </label>
@@ -585,7 +584,7 @@ export function QuoteRequestPage({
             </div>
 
             <div>
-              <label className="cursor-pointer inline-flex gap-3 items-start text-[14px] text-[var(--text-muted)]">
+              <label className="cursor-pointer inline-flex gap-3 items-start text-[0.875rem] text-[var(--text-muted)]">
                 <input
                   ref={consentRef}
                   type="checkbox"
@@ -604,9 +603,9 @@ export function QuoteRequestPage({
                 />
                 <span
                   aria-hidden="true"
-                  className={`mt-0.5 w-5 h-5 rounded-[6px] border flex items-center justify-center flex-none transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[color-mix(in_srgb,var(--accent)_35%,transparent)] ${
+                  className={`mt-0.5 w-5 h-5 rounded-[4px] border flex items-center justify-center flex-none transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[color-mix(in_oklab,var(--warm)_35%,transparent)] ${
                     values.consent
-                      ? 'bg-[var(--accent)] border-[var(--accent)] text-white'
+                      ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-fg)]'
                       : errors.consent
                         ? 'bg-[var(--bg)] border-[var(--danger)] text-transparent'
                         : 'bg-[var(--bg)] border-[var(--border-strong)] text-transparent'
@@ -618,9 +617,8 @@ export function QuoteRequestPage({
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                    strokeWidth="2.5"
+                    strokeLinecap="square"
                     aria-hidden="true"
                   >
                     <path d="M20 6L9 17l-5-5" />
@@ -631,21 +629,21 @@ export function QuoteRequestPage({
               {errors.consent && (
                 <p
                   id="consent-error"
-                  className="m-0 mt-1.5 text-[13px] text-[var(--danger)]"
+                  className="m-0 mt-1.5 text-[0.8125rem] text-[var(--danger)]"
                 >
                   {errors.consent}
                 </p>
               )}
             </div>
 
-            <div className="flex flex-wrap gap-4 items-center">
+            <div className="flex flex-wrap gap-5 items-center pt-2">
               <button
                 type="submit"
-                className="anim-btn tap-target bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white border-0 font-[inherit] font-medium px-7 py-[14px] rounded-[12px] cursor-pointer"
+                className="anim-btn btn-primary tap-target uppercase tracking-[0.08em]"
               >
                 {quoteCopy.submitLabel}
               </button>
-              <span className="text-[14px] text-[var(--text-muted)]">
+              <span className="text-[0.875rem] text-[var(--text-muted)]">
                 {quoteCopy.replyNote}
               </span>
             </div>
@@ -655,13 +653,13 @@ export function QuoteRequestPage({
               aria-live="polite"
               className={
                 submitted
-                  ? 'rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3 text-[14px] text-[var(--text)]'
+                  ? 'border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3 text-[0.875rem] text-[var(--text)]'
                   : 'visually-hidden'
               }
             >
               {submitted ? (
                 <>
-                  <p className="m-0 mb-1 font-heading font-semibold text-[15px]">
+                  <p className="m-0 mb-1 font-heading font-semibold text-[0.9375rem]">
                     {quoteCopy.sentTitle}
                   </p>
                   <p className="m-0 text-[var(--text-muted)]">
@@ -674,39 +672,41 @@ export function QuoteRequestPage({
             </div>
           </form>
 
-          <aside className="hero-enter hero-delay-3 flex-[1_1_300px] min-w-0 w-full flex flex-col gap-4 lg:sticky lg:top-[96px]">
-            <div className="anim-card bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-7 flex flex-col gap-5 box-border">
-              <h2 className="m-0 font-heading font-semibold text-[20px]">
+          <aside className="hero-enter hero-delay-3 lg:col-span-4 min-w-0 w-full flex flex-col gap-6 lg:sticky lg:top-[96px]">
+            <div className="bg-[var(--surface)] border border-[var(--border)] p-7 sm:p-8 flex flex-col gap-5 box-border">
+              <h2 className="m-0 font-heading font-semibold text-[1.25rem]">
                 {quoteCopy.nextStepsTitle}
               </h2>
-              {quoteCopy.nextSteps.map((step) => (
-                <div key={step.number} className="flex gap-4">
-                  <span className="font-heading font-semibold text-[var(--accent-text)] flex-none">
-                    {step.number}
-                  </span>
-                  <div>
-                    <p className="m-0 mb-[2px] font-heading font-semibold">
-                      {step.title}
-                    </p>
-                    <p className="m-0 text-[15px] text-[var(--text-muted)]">
-                      {step.description}
-                    </p>
+              <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
+                {quoteCopy.nextSteps.map((step) => (
+                  <div key={step.number} className="flex gap-4 py-4 last:pb-0">
+                    <span className="font-heading font-semibold text-[0.875rem] text-[var(--accent-text)] flex-none tabular-nums">
+                      {step.number}
+                    </span>
+                    <div>
+                      <p className="m-0 mb-1 font-heading font-semibold text-[0.9375rem]">
+                        {step.title}
+                      </p>
+                      <p className="m-0 text-[0.875rem] text-[var(--text-muted)] leading-[1.55]">
+                        {step.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
 
-            <div className="anim-card bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-7 box-border">
-              <h2 className="m-0 mb-3 font-heading font-semibold text-[20px]">
+            <div className="bg-[var(--surface)] border border-[var(--border)] p-7 sm:p-8 box-border">
+              <h2 className="m-0 mb-4 font-heading font-semibold text-[1.25rem]">
                 {quoteCopy.preferToTalkTitle}
               </h2>
-              <p className="m-0 mb-1.5 text-[var(--text-muted)]">
+              <p className="m-0 mb-2 text-[0.9375rem] text-[var(--text-muted)]">
                 {quoteCopy.telegramPrefix} [TELEGRAM]
               </p>
-              <p className="m-0 mb-1.5 text-[var(--text-muted)]">
+              <p className="m-0 mb-2 text-[0.9375rem] text-[var(--text-muted)]">
                 {quoteCopy.phonePrefix} {CONTACT_INFO.phone}
               </p>
-              <p className="m-0 text-[var(--text-muted)]">
+              <p className="m-0 text-[0.9375rem] text-[var(--text-muted)]">
                 {quoteCopy.emailPrefix} {CONTACT_INFO.email}
               </p>
             </div>

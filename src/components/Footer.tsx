@@ -35,71 +35,76 @@ export function Footer({ onNavigate }: FooterProps) {
 
   return (
     <footer className="mt-auto bg-[var(--bg-band)] border-t border-[var(--border)]">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-12 pb-7 box-border">
-        <div className="flex flex-wrap gap-10 pb-8 border-b border-[var(--border)]">
-          <div className="flex-[2_1_280px]">
-            <a
-              href="/"
-              onClick={(e) => handleLinkClick(e, '/')}
-              className="inline-block mb-3 text-[var(--text)] hover:text-[var(--text)] transition-opacity hover:opacity-90"
-            >
-              <MaysLogo
-                className="h-11 sm:h-12 w-auto block"
-                title="Mays Textile"
-              />
-            </a>
-            <p className="m-0 mb-5 text-[15px] text-[var(--text-muted)] max-w-[300px]">
-              {copy.common.footerTagline}
-            </p>
-            <a
-              href="/request-quote"
-              onClick={(e) => handleLinkClick(e, '/request-quote')}
-              className="anim-btn tap-target inline-block bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-[15px] px-5 py-3 rounded-[12px]"
-            >
-              {copy.common.requestQuote}
-            </a>
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-10 pt-14 sm:pt-18 pb-8 box-border">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[var(--border)]">
+          <div className="md:col-span-5 flex flex-col justify-between gap-6">
+            <div>
+              <a
+                href="/"
+                onClick={(e) => handleLinkClick(e, '/')}
+                className="inline-block mb-4 text-[var(--text)] hover:text-[var(--text)] transition-opacity hover:opacity-85"
+              >
+                <MaysLogo
+                  className="h-9 sm:h-10 w-auto block"
+                  title="Mays Textile"
+                />
+              </a>
+              <p className="m-0 text-[0.975rem] text-[var(--text-muted)] max-w-[320px] leading-[1.6]">
+                {copy.common.footerTagline}
+              </p>
+            </div>
+
+            <div>
+              <a
+                href="/request-quote"
+                onClick={(e) => handleLinkClick(e, '/request-quote')}
+                className="editorial-link tap-target text-[var(--text)]"
+              >
+                <span>{copy.common.requestQuote}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
 
-          <div className="flex-[1_1_160px]">
-            <p className="m-0 mb-[14px] font-heading font-semibold text-[14px] text-[var(--text)]">
+          <div className="md:col-span-3">
+            <p className="m-0 mb-4 text-[0.75rem] uppercase tracking-[0.12em] font-semibold text-[var(--text-muted)]">
               {copy.common.companyHeading}
             </p>
-            {NAV_PATHS.map((path) => (
-              <a
-                key={path}
-                href={path}
-                onClick={(e) => handleLinkClick(e, path)}
-                className="block mb-2 last:mb-0 text-[15px] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
-              >
-                {copy.nav[path]}
-              </a>
-            ))}
+            <ul className="list-none m-0 p-0 flex flex-col gap-2.5">
+              {NAV_PATHS.map((path) => (
+                <li key={path}>
+                  <a
+                    href={path}
+                    onClick={(e) => handleLinkClick(e, path)}
+                    className="inline-block text-[0.9375rem] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+                  >
+                    {copy.nav[path]}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="flex-[1_1_200px]">
-            <p className="m-0 mb-[14px] font-heading font-semibold text-[14px] text-[var(--text)]">
+          <div className="md:col-span-4">
+            <p className="m-0 mb-4 text-[0.75rem] uppercase tracking-[0.12em] font-semibold text-[var(--text-muted)]">
               {copy.common.contactHeading}
             </p>
-            <p className="m-0 mb-2 text-[15px] text-[var(--text-muted)]">
-              {CONTACT_INFO.address}
-            </p>
-            <p className="m-0 mb-2 text-[15px] text-[var(--text-muted)]">
-              {CONTACT_INFO.email}
-            </p>
-            <p className="m-0 text-[15px] text-[var(--text-muted)]">
-              {CONTACT_INFO.phone}
-            </p>
+            <div className="flex flex-col gap-2.5 text-[0.9375rem] text-[var(--text-muted)]">
+              <p className="m-0 text-[var(--text)]">{CONTACT_INFO.address}</p>
+              <p className="m-0">{CONTACT_INFO.email}</p>
+              <p className="m-0">{CONTACT_INFO.phone}</p>
+            </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-4 items-center justify-between pt-6 text-[14px] text-[var(--text-muted)]">
+        <div className="flex flex-wrap gap-4 items-center justify-between pt-6 text-[0.875rem] text-[var(--text-muted)]">
           <span>{copy.common.copyright}</span>
-          <span className="flex flex-wrap gap-2 items-center">
+          <span className="flex flex-wrap gap-5 items-center">
             {SOCIAL_LINKS.map((social) => (
               <a
                 key={social.label}
                 href={social.href}
-                className="anim-btn tap-target border border-[var(--border-strong)] hover:border-[var(--accent)] rounded-[12px] px-[14px] py-2 text-[14px] text-[var(--text-muted)] hover:text-[var(--text)]"
+                className="tap-target text-[0.8125rem] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
               >
                 {social.label}
               </a>

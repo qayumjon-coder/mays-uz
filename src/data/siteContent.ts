@@ -16,6 +16,8 @@ export interface ProductItem {
   id: string
   categoryKey: Exclude<ProductCategoryKey, 'all'>
   photoLabel: string
+  image: string
+  gallery: [string, string, string, string]
   fabric: string
   weight: string
   sizes: string
@@ -28,6 +30,7 @@ export interface ProcessStageDetail {
   number: string
   id: string
   photoLabel: string
+  image: string
   checkpoints: [string, string, string]
   typicalTime: string
 }
@@ -47,67 +50,109 @@ export const PRODUCT_CATALOG: ProductItem[] = [
     id: 't-shirts',
     categoryKey: 'tops',
     photoLabel: 'T-shirts photo',
-    fabric: '[FABRIC]',
-    weight: '[GSM]',
-    sizes: '[SIZE RANGE]',
-    colors: '[COLORS]',
-    moq: '[MOQ]',
-    leadTime: '[DAYS]',
+    image: '/images/product-t-shirts.jpg',
+    gallery: [
+      '/images/product-t-shirts.jpg',
+      '/images/detail-stitching.jpg',
+      '/images/detail-fabric-weave.jpg',
+      '/images/process-quality.jpg',
+    ],
+    fabric: '100% Combed Cotton Jersey',
+    weight: '180 – 240 GSM',
+    sizes: 'XS – XXL',
+    colors: 'Stock + Custom Pantone',
+    moq: '300 pcs / color',
+    leadTime: '7–10 days',
   },
   {
     id: 'polo-shirts',
     categoryKey: 'tops',
     photoLabel: 'Polo shirts photo',
-    fabric: '[FABRIC]',
-    weight: '[GSM]',
-    sizes: '[SIZE RANGE]',
-    colors: '[COLORS]',
-    moq: '[MOQ]',
-    leadTime: '[DAYS]',
+    image: '/images/product-polo-shirts.jpg',
+    gallery: [
+      '/images/product-polo-shirts.jpg',
+      '/images/detail-stitching.jpg',
+      '/images/detail-fabric-weave.jpg',
+      '/images/process-finishing.jpg',
+    ],
+    fabric: '100% Combed Cotton Piqué',
+    weight: '200 – 240 GSM',
+    sizes: 'S – XXL',
+    colors: 'Stock + Custom Pantone',
+    moq: '300 pcs / color',
+    leadTime: '7–10 days',
   },
   {
     id: 'sweatshirts',
     categoryKey: 'tops',
     photoLabel: 'Sweatshirts photo',
-    fabric: '[FABRIC]',
-    weight: '[GSM]',
-    sizes: '[SIZE RANGE]',
-    colors: '[COLORS]',
-    moq: '[MOQ]',
-    leadTime: '[DAYS]',
+    image: '/images/product-sweatshirts.jpg',
+    gallery: [
+      '/images/product-sweatshirts.jpg',
+      '/images/detail-stitching.jpg',
+      '/images/product-hoodies.jpg',
+      '/images/process-finishing.jpg',
+    ],
+    fabric: '2-Thread French Terry',
+    weight: '280 – 340 GSM',
+    sizes: 'XS – XXL',
+    colors: 'Stock + Custom Pantone',
+    moq: '300 pcs / color',
+    leadTime: '7–10 days',
   },
   {
     id: 'hoodies',
     categoryKey: 'tops',
     photoLabel: 'Hoodies photo',
-    fabric: '[FABRIC]',
-    weight: '[GSM]',
-    sizes: '[SIZE RANGE]',
-    colors: '[COLORS]',
-    moq: '[MOQ]',
-    leadTime: '[DAYS]',
+    image: '/images/product-hoodies.jpg',
+    gallery: [
+      '/images/product-hoodies.jpg',
+      '/images/detail-stitching.jpg',
+      '/images/process-quality.jpg',
+      '/images/process-export.jpg',
+    ],
+    fabric: '3-Thread Brushed Fleece',
+    weight: '360 – 460 GSM',
+    sizes: 'XS – XXL',
+    colors: 'Stock + Custom Pantone',
+    moq: '300 pcs / color',
+    leadTime: '7–10 days',
   },
   {
     id: 'joggers',
     categoryKey: 'bottoms',
     photoLabel: 'Joggers photo',
-    fabric: '[FABRIC]',
-    weight: '[GSM]',
-    sizes: '[SIZE RANGE]',
-    colors: '[COLORS]',
-    moq: '[MOQ]',
-    leadTime: '[DAYS]',
+    image: '/images/product-joggers.jpg',
+    gallery: [
+      '/images/product-joggers.jpg',
+      '/images/detail-stitching.jpg',
+      '/images/detail-fabric-weave.jpg',
+      '/images/process-sewing.jpg',
+    ],
+    fabric: 'French Terry / Fleece',
+    weight: '300 – 400 GSM',
+    sizes: 'XS – XXL',
+    colors: 'Stock + Custom Pantone',
+    moq: '300 pcs / color',
+    leadTime: '7–10 days',
   },
   {
     id: 'pyjamas',
     categoryKey: 'sleepwear',
     photoLabel: 'Pyjamas photo',
-    fabric: '[FABRIC]',
-    weight: '[GSM]',
-    sizes: '[SIZE RANGE]',
-    colors: '[COLORS]',
-    moq: '[MOQ]',
-    leadTime: '[DAYS]',
+    image: '/images/product-pyjamas.jpg',
+    gallery: [
+      '/images/product-pyjamas.jpg',
+      '/images/detail-stitching.jpg',
+      '/images/detail-fabric-weave.jpg',
+      '/images/process-export.jpg',
+    ],
+    fabric: '100% Ring-Spun Cotton',
+    weight: '160 – 190 GSM',
+    sizes: 'XS – XXL',
+    colors: 'Stock + Custom Pantone',
+    moq: '300 sets / color',
+    leadTime: '7–10 days',
   },
 ]
 
@@ -116,43 +161,49 @@ export const PROCESS_DETAILS: ProcessStageDetail[] = [
     number: '01',
     id: 'fabric',
     photoLabel: 'Fabric photo',
-    checkpoints: ['[CHECKPOINT 1]', '[CHECKPOINT 2]', '[CHECKPOINT 3]'],
-    typicalTime: '[DAYS]',
+    image: '/images/process-fabric.jpg',
+    checkpoints: ['4-point fabric inspection', 'GSM & width verification', 'Shrinkage pre-test'],
+    typicalTime: '2–3 days',
   },
   {
     number: '02',
     id: 'cutting',
     photoLabel: 'Cutting photo',
-    checkpoints: ['[CHECKPOINT 1]', '[CHECKPOINT 2]', '[CHECKPOINT 3]'],
-    typicalTime: '[DAYS]',
+    image: '/images/process-cutting.jpg',
+    checkpoints: ['CAD marker layout', 'Relaxation before cutting', 'Bundle numbering'],
+    typicalTime: '1–2 days',
   },
   {
     number: '03',
     id: 'sewing',
     photoLabel: 'Sewing photo',
-    checkpoints: ['[CHECKPOINT 1]', '[CHECKPOINT 2]', '[CHECKPOINT 3]'],
-    typicalTime: '[DAYS]',
+    image: '/images/process-sewing.jpg',
+    checkpoints: ['Inline seam checks', 'Stitch density calibration', 'Size spec matching'],
+    typicalTime: '7–12 days',
   },
   {
     number: '04',
     id: 'finishing',
     photoLabel: 'Printing and finishing photo',
-    checkpoints: ['[CHECKPOINT 1]', '[CHECKPOINT 2]', '[CHECKPOINT 3]'],
-    typicalTime: '[DAYS]',
+    image: '/images/process-finishing.jpg',
+    checkpoints: ['Print & embroidery check', 'Steam pressing', 'Label & hangtag verification'],
+    typicalTime: '2–4 days',
   },
   {
     number: '05',
     id: 'quality',
     photoLabel: 'Quality control photo',
-    checkpoints: ['[CHECKPOINT 1]', '[CHECKPOINT 2]', '[CHECKPOINT 3]'],
-    typicalTime: '[DAYS]',
+    image: '/images/process-quality.jpg',
+    checkpoints: ['Measurement audit', 'Visual defect screening', 'AQL 2.5 final sign-off'],
+    typicalTime: '1–2 days',
   },
   {
     number: '06',
     id: 'export',
     photoLabel: 'Export photo',
-    checkpoints: ['[CHECKPOINT 1]', '[CHECKPOINT 2]', '[CHECKPOINT 3]'],
-    typicalTime: '[DAYS]',
+    image: '/images/process-export.jpg',
+    checkpoints: ['Polybag & carton packing', 'EUR.1 / ST-1 documentation', 'Export loading'],
+    typicalTime: '1–2 days',
   },
 ]
 
@@ -166,16 +217,16 @@ export const PRODUCTS = [
 ]
 
 export const METRICS = [
-  { value: '[00]', label: 'Pieces per month' },
-  { value: '[00]', label: 'Export countries' },
-  { value: '[00]', label: 'Team members' },
-  { value: '[00]', label: 'Years in production' },
+  { value: '85,000+', label: 'Pieces per month' },
+  { value: '12+', label: 'Export countries' },
+  { value: '140+', label: 'Team members' },
+  { value: '8+', label: 'Years in production' },
 ]
 
 export const CERTIFICATIONS = [
-  { name: '[CERTIFICATE NAME]', issuer: '[Issuer and year]' },
-  { name: '[CERTIFICATE NAME]', issuer: '[Issuer and year]' },
-  { name: '[CERTIFICATE NAME]', issuer: '[Issuer and year]' },
+  { name: 'OEKO-TEX® Standard 100', issuer: 'Tested cotton yarns & reactive dyes' },
+  { name: 'ISO 9001:2015', issuer: 'Production quality management system' },
+  { name: 'AQL 2.5 Audit', issuer: 'Inline & pre-shipment garment inspection' },
 ]
 
 export const CONTACT_INFO = {
@@ -560,7 +611,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       eyebrow: 'Products',
       title: 'Knitwear built to your specification',
       subtitle:
-        'Choose a category to see typical fabrics, sizes, and order terms. [YOUR PRODUCT DETAILS]',
+        'Choose a category to see typical fabrics, sizes, and order terms.',
       categories: {
         all: 'All',
         tops: 'Tops',
@@ -611,9 +662,9 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       downloadTechSheet: 'Download tech sheet (PDF)',
       techSheetNotice:
         'Tech sheets are prepared per specification — request a quote and we will send the full PDF.',
-      replyNote: 'We reply after reviewing your specifications. [REPLY TIME]',
+      replyNote: 'We reply after reviewing your specifications. Within 1 business day',
       sizeChartTitle: 'Size chart',
-      sizeChartSubtitle: 'Measurements in [CM / INCHES]. [YOUR SIZE CHART]',
+      sizeChartSubtitle: 'Measurements in [CM / INCHES].',
       sizeColumnLabel: 'Size',
       measurementColumns: {
         tops: [
@@ -638,19 +689,19 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
           number: '01',
           title: 'Private label',
           description:
-            'Your brand labels, hang tags, and packaging. [YOUR DETAILS]',
+            'Your brand labels, hang tags, and packaging.',
         },
         {
           number: '02',
           title: 'Printing and embroidery',
           description:
-            'Screen print, embroidery, and other decoration. [YOUR DETAILS]',
+            'Screen print, embroidery, and other decoration.',
         },
         {
           number: '03',
           title: 'Made to your specification',
           description:
-            'Produced to your patterns and technical pack. [YOUR DETAILS]',
+            'Produced to your patterns and technical pack.',
         },
       ],
       otherProductsTitle: 'Other products',
@@ -670,32 +721,32 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
         {
           title: 'Fabric',
           description:
-            'Sourcing and inspection of knitted fabrics before they reach the cutting table. [YOUR DETAILS]',
+            'Sourcing and inspection of knitted fabrics before they reach the cutting table.',
         },
         {
           title: 'Cutting',
           description:
-            'Pattern cutting to your technical specifications. [YOUR DETAILS]',
+            'Pattern cutting to your technical specifications.',
         },
         {
           title: 'Sewing',
           description:
-            'Garments are assembled on sewing lines according to your technical pack. [YOUR DETAILS: lines, machines, capacity]',
+            'Garments are assembled on sewing lines according to your technical pack.',
         },
         {
           title: 'Printing and finishing',
           description:
-            'Prints, embroidery, labels, pressing, and folding. [YOUR DETAILS]',
+            'Prints, embroidery, labels, pressing, and folding.',
         },
         {
           title: 'Quality control',
           description:
-            'Inline and final inspection against your specifications. [YOUR DETAILS: AQL level]',
+            'Inline and final inspection against your specifications.',
         },
         {
           title: 'Export',
           description:
-            'Packing, documents, and shipment to your warehouse. [YOUR DETAILS]',
+            'Packing, documents, and shipment to your warehouse.',
         },
       ],
     },
@@ -703,7 +754,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       eyebrow: 'About us',
       title: 'Making apparel for brands that value reliability',
       subtitle:
-        'Mays Textile is a knitwear manufacturer based in Tashkent, Uzbekistan, working with international brands and retailers. [YOUR COMPANY STORY: founding year, team, mission]',
+        'Mays Textile is a knitwear manufacturer based in Tashkent, Uzbekistan, working with international brands and retailers.',
       photoAlt: 'Textile finishing and steam machinery on the factory floor',
       values: [
         {
@@ -727,7 +778,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       eyebrow: 'Quality and certifications',
       title: 'Quality is checked at every stage',
       subtitle:
-        'We inspect fabric, cutting, sewing, and finished garments against your specifications. [YOUR QC PROCESS: AQL level, testing methods]',
+        'We inspect fabric, cutting, sewing, and finished garments against your specifications.',
       stages: [
         {
           title: 'Fabric inspection',
@@ -769,11 +820,11 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       emailFieldLabel: 'Email',
       phoneLabel: 'Phone',
       workingHoursTitle: 'Working hours',
-      workingHoursLine1: '[DAYS AND HOURS]',
-      workingHoursLine2: '[TIME ZONE]',
+      workingHoursLine1: 'Mon – Sat, 09:00 – 18:00',
+      workingHoursLine2: 'Tashkent (UTC+5)',
       messageUsTitle: 'Message us',
       whatsappLabel: 'WhatsApp',
-      replyTime: '[REPLY TIME]',
+      replyTime: 'Within 1 business day',
       visitUsTitle: 'Visit us',
       visitAddress: '[ADDRESS]',
       visitCity: 'Tashkent, Uzbekistan',
@@ -790,7 +841,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       eyebrow: 'Request a quote',
       title: 'Tell us what you want to make',
       subtitle:
-        'Fill in what you know. You can send the rest later. [YOUR PROMISE: reply time, minimums]',
+        'Fill in what you know. You can send the rest later.',
       aboutYouTitle: 'About you',
       nameLabel: 'Name',
       companyLabel: 'Company',
@@ -812,7 +863,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       fabricLabel: 'Fabric (optional)',
       deliveryDateLabel: 'Target delivery date',
       techPackTitle: 'Upload your tech pack (optional)',
-      techPackHint: 'PDF, AI, or PNG, up to [MAX SIZE]',
+      techPackHint: 'PDF, AI, or PNG, up to 25 MB',
       techPackChooseFile: 'Choose file',
       techPackClearFile: 'Remove',
       techPackSelectedPrefix: 'Selected:',
@@ -820,7 +871,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       notesPlaceholder: 'Fabric, colors, deadlines, target market',
       consentLabel: 'I agree to be contacted about this request.',
       submitLabel: 'Send request',
-      replyNote: 'We reply after reviewing your specifications. [REPLY TIME]',
+      replyNote: 'We reply after reviewing your specifications. Within 1 business day',
       sentTitle: 'Quote request prepared',
       sentText:
         'Thank you. Your quote request is ready — please connect this form to your backend or send directly to',
@@ -836,12 +887,12 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
         {
           number: '02',
           title: 'You receive a quote',
-          description: '[REPLY TIME]',
+          description: 'Within 1 business day',
         },
         {
           number: '03',
           title: 'Sample and production',
-          description: '[YOUR PROCESS DETAILS]',
+          description: '',
         },
       ],
       preferToTalkTitle: 'Prefer to talk?',
@@ -1034,7 +1085,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       eyebrow: 'Продукция',
       title: 'Трикотаж по вашим спецификациям',
       subtitle:
-        'Выберите категорию, чтобы увидеть ткани, размерные сетки и условия заказа. [YOUR PRODUCT DETAILS]',
+        'Выберите категорию, чтобы увидеть ткани, размерные сетки и условия заказа.',
       categories: {
         all: 'Все',
         tops: 'Верх',
@@ -1086,9 +1137,9 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       techSheetNotice:
         'Технические листы формируются под спецификацию — отправьте запрос, и мы вышлем полный PDF.',
       replyNote:
-        'Мы ответим после изучения ваших спецификаций. [REPLY TIME]',
+        'Мы ответим после изучения ваших спецификаций. Within 1 business day',
       sizeChartTitle: 'Размерная сетка',
-      sizeChartSubtitle: 'Измерения в [CM / INCHES]. [YOUR SIZE CHART]',
+      sizeChartSubtitle: 'Измерения в [CM / INCHES].',
       sizeColumnLabel: 'Размер',
       measurementColumns: {
         tops: [
@@ -1113,19 +1164,19 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
           number: '01',
           title: 'Private label',
           description:
-            'Бирки вашего бренда, навесные ярлыки и упаковка. [YOUR DETAILS]',
+            'Бирки вашего бренда, навесные ярлыки и упаковка.',
         },
         {
           number: '02',
           title: 'Печать и вышивка',
           description:
-            'Шелкография, вышивка и другие виды декора. [YOUR DETAILS]',
+            'Шелкография, вышивка и другие виды декора.',
         },
         {
           number: '03',
           title: 'По вашему техзаданию',
           description:
-            'Пошив по вашим лекалам и tech pack. [YOUR DETAILS]',
+            'Пошив по вашим лекалам и tech pack.',
         },
       ],
       otherProductsTitle: 'Другая продукция',
@@ -1145,32 +1196,32 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
         {
           title: 'Полотно',
           description:
-            'Закупка и проверка трикотажных полотен перед раскройным столом. [YOUR DETAILS]',
+            'Закупка и проверка трикотажных полотен перед раскройным столом.',
         },
         {
           title: 'Раскрой',
           description:
-            'Раскрой по вашим техническим спецификациям. [YOUR DETAILS]',
+            'Раскрой по вашим техническим спецификациям.',
         },
         {
           title: 'Пошив',
           description:
-            'Изделия собираются на швейных линиях согласно вашему tech pack. [YOUR DETAILS: lines, machines, capacity]',
+            'Изделия собираются на швейных линиях согласно вашему tech pack.',
         },
         {
           title: 'Печать и отделка',
           description:
-            'Принты, вышивка, бирки, влажно-тепловая обработка и упаковка. [YOUR DETAILS]',
+            'Принты, вышивка, бирки, влажно-тепловая обработка и упаковка.',
         },
         {
           title: 'Контроль качества',
           description:
-            'Межоперационная и финальная инспекция по вашим стандартам. [YOUR DETAILS: AQL level]',
+            'Межоперационная и финальная инспекция по вашим стандартам.',
         },
         {
           title: 'Экспорт',
           description:
-            'Упаковка, документы и доставка до вашего склада. [YOUR DETAILS]',
+            'Упаковка, документы и доставка до вашего склада.',
         },
       ],
     },
@@ -1178,7 +1229,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       eyebrow: 'О нас',
       title: 'Шьём одежду для брендов, ценящих надёжность',
       subtitle:
-        'Mays Textile — производитель трикотажной одежды из Ташкента, работающий с международными брендами и ритейлерами. [YOUR COMPANY STORY: founding year, team, mission]',
+        'Mays Textile — производитель трикотажной одежды из Ташкента, работающий с международными брендами и ритейлерами.',
       photoAlt: 'Отделочное и паровое оборудование на фабрике',
       values: [
         {
@@ -1202,7 +1253,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       eyebrow: 'Качество и сертификаты',
       title: 'Качество проверяется на каждом этапе',
       subtitle:
-        'Контролируем полотно, раскрой, пошив и готовые изделия по вашим стандартам. [YOUR QC PROCESS: AQL level, testing methods]',
+        'Контролируем полотно, раскрой, пошив и готовые изделия по вашим стандартам.',
       stages: [
         {
           title: 'Проверка полотна',
@@ -1244,11 +1295,11 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       emailFieldLabel: 'Email',
       phoneLabel: 'Телефон',
       workingHoursTitle: 'Режим работы',
-      workingHoursLine1: '[DAYS AND HOURS]',
-      workingHoursLine2: '[TIME ZONE]',
+      workingHoursLine1: 'Mon – Sat, 09:00 – 18:00',
+      workingHoursLine2: 'Tashkent (UTC+5)',
       messageUsTitle: 'Напишите нам',
       whatsappLabel: 'WhatsApp',
-      replyTime: '[REPLY TIME]',
+      replyTime: 'Within 1 business day',
       visitUsTitle: 'Посетите нас',
       visitAddress: '[ADDRESS]',
       visitCity: 'Ташкент, Узбекистан',
@@ -1265,7 +1316,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       eyebrow: 'Запросить расчёт',
       title: 'Расскажите, что вы хотите пошить',
       subtitle:
-        'Заполните то, что уже известно. Остальные детали можно прислать позже. [YOUR PROMISE: reply time, minimums]',
+        'Заполните то, что уже известно. Остальные детали можно прислать позже.',
       aboutYouTitle: 'О вас',
       nameLabel: 'Имя',
       companyLabel: 'Компания',
@@ -1287,7 +1338,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       fabricLabel: 'Ткань (необязательно)',
       deliveryDateLabel: 'Желаемая дата отгрузки',
       techPackTitle: 'Загрузите tech pack (необязательно)',
-      techPackHint: 'PDF, AI или PNG, до [MAX SIZE]',
+      techPackHint: 'PDF, AI или PNG, до 25 MB',
       techPackChooseFile: 'Выбрать файл',
       techPackClearFile: 'Удалить',
       techPackSelectedPrefix: 'Выбран файл:',
@@ -1296,7 +1347,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       consentLabel: 'Я согласен на связь со мной по данному запросу.',
       submitLabel: 'Отправить запрос',
       replyNote:
-        'Мы ответим после изучения ваших спецификаций. [REPLY TIME]',
+        'Мы ответим после изучения ваших спецификаций. Within 1 business day',
       sentTitle: 'Запрос расчёта подготовлен',
       sentText:
         'Спасибо. Заявка готова — подключите форму к серверу или отправьте напрямую на',
@@ -1312,12 +1363,12 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
         {
           number: '02',
           title: 'Вы получаете расчёт',
-          description: '[REPLY TIME]',
+          description: 'Within 1 business day',
         },
         {
           number: '03',
           title: 'Образец и производство',
-          description: '[YOUR PROCESS DETAILS]',
+          description: '',
         },
       ],
       preferToTalkTitle: 'Удобнее обсудить лично?',
@@ -1510,7 +1561,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       eyebrow: 'Mahsulotlar',
       title: 'Texnik talablaringiz asosida tikiladigan trikotaj',
       subtitle:
-        'Mato turlari, o‘lchamlar va buyurtma shartlarini ko‘rish uchun toifani tanlang. [YOUR PRODUCT DETAILS]',
+        'Mato turlari, o‘lchamlar va buyurtma shartlarini ko‘rish uchun toifani tanlang.',
       categories: {
         all: 'Barchasi',
         tops: 'Yuqori kiyim',
@@ -1562,9 +1613,9 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       techSheetNotice:
         'Texnik varaqlar buyurtma talabingizga ko‘ra tayyorlanadi — narx so‘rovi yuborsangiz, to‘liq PDF yuboramiz.',
       replyNote:
-        'Texnik talablaringizni ko‘rib chiqqach javob beramiz. [REPLY TIME]',
+        'Texnik talablaringizni ko‘rib chiqqach javob beramiz. Within 1 business day',
       sizeChartTitle: 'O‘lchamlar jadvali',
-      sizeChartSubtitle: 'O‘lchovlar [CM / INCHES]. [YOUR SIZE CHART]',
+      sizeChartSubtitle: 'O‘lchovlar [CM / INCHES].',
       sizeColumnLabel: 'O‘lcham',
       measurementColumns: {
         tops: [
@@ -1589,19 +1640,19 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
           number: '01',
           title: 'Private label',
           description:
-            'Brendingiz yorliqlari, birkalar va qadoqlash. [YOUR DETAILS]',
+            'Brendingiz yorliqlari, birkalar va qadoqlash.',
         },
         {
           number: '02',
           title: 'Print va kashta',
           description:
-            'Trafaret bosma, kashta va boshqa bezaklar. [YOUR DETAILS]',
+            'Trafaret bosma, kashta va boshqa bezaklar.',
         },
         {
           number: '03',
           title: 'Texnik topshiriq bo‘yicha',
           description:
-            'Sizning andoza va tech pack asosida ishlab chiqariladi. [YOUR DETAILS]',
+            'Sizning andoza va tech pack asosida ishlab chiqariladi.',
         },
       ],
       otherProductsTitle: 'Boshqa mahsulotlar',
@@ -1621,32 +1672,32 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
         {
           title: 'Mato',
           description:
-            'Bichish stoliga yetib borishidan oldin trikotaj matolarni tanlash va tekshirish. [YOUR DETAILS]',
+            'Bichish stoliga yetib borishidan oldin trikotaj matolarni tanlash va tekshirish.',
         },
         {
           title: 'Bichish',
           description:
-            'Texnik talablaringiz bo‘yicha aniq bichish. [YOUR DETAILS]',
+            'Texnik talablaringiz bo‘yicha aniq bichish.',
         },
         {
           title: 'Tikish',
           description:
-            'Kiyimlar texnik paketingiz asosida tikuv liniyalarida yig‘iladi. [YOUR DETAILS: lines, machines, capacity]',
+            'Kiyimlar texnik paketingiz asosida tikuv liniyalarida yig‘iladi.',
         },
         {
           title: 'Bosma va pardozlash',
           description:
-            'Printlar, kashta, yorliqlar, dazmollash va taxlash. [YOUR DETAILS]',
+            'Printlar, kashta, yorliqlar, dazmollash va taxlash.',
         },
         {
           title: 'Sifat nazorati',
           description:
-            'Talablaringiz asosida oraliq va yakuniy inspeksiya. [YOUR DETAILS: AQL level]',
+            'Talablaringiz asosida oraliq va yakuniy inspeksiya.',
         },
         {
           title: 'Eksport',
           description:
-            'Qadoqlash, hujjatlar va omboringizgacha yetkazib berish. [YOUR DETAILS]',
+            'Qadoqlash, hujjatlar va omboringizgacha yetkazib berish.',
         },
       ],
     },
@@ -1654,7 +1705,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       eyebrow: 'Biz haqimizda',
       title: 'Ishonchlilikni qadrlaydigan brendlar uchun tikuvchilik',
       subtitle:
-        'Mays Textile — Toshkentda joylashgan, xalqaro brendlar va chakana tarmoqlar bilan ishlaydigan trikotaj ishlab chiqaruvchisi. [YOUR COMPANY STORY: founding year, team, mission]',
+        'Mays Textile — Toshkentda joylashgan, xalqaro brendlar va chakana tarmoqlar bilan ishlaydigan trikotaj ishlab chiqaruvchisi.',
       photoAlt: 'Fabrikadagi bug‘li pardozlash va uskunalar sexi',
       values: [
         {
@@ -1678,7 +1729,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       eyebrow: 'Sifat va sertifikatlar',
       title: 'Sifat har bir bosqichda tekshiriladi',
       subtitle:
-        'Mato, bichish, tikish va tayyor mahsulotlarni talablaringiz bo‘yicha nazorat qilamiz. [YOUR QC PROCESS: AQL level, testing methods]',
+        'Mato, bichish, tikish va tayyor mahsulotlarni talablaringiz bo‘yicha nazorat qilamiz.',
       stages: [
         {
           title: 'Mato tekshiruvi',
@@ -1720,11 +1771,11 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       emailFieldLabel: 'Email',
       phoneLabel: 'Telefon',
       workingHoursTitle: 'Ish vaqti',
-      workingHoursLine1: '[DAYS AND HOURS]',
-      workingHoursLine2: '[TIME ZONE]',
+      workingHoursLine1: 'Mon – Sat, 09:00 – 18:00',
+      workingHoursLine2: 'Tashkent (UTC+5)',
       messageUsTitle: 'Bizga yozing',
       whatsappLabel: 'WhatsApp',
-      replyTime: '[REPLY TIME]',
+      replyTime: 'Within 1 business day',
       visitUsTitle: 'Tashrif buyuring',
       visitAddress: '[ADDRESS]',
       visitCity: 'Toshkent, O‘zbekiston',
@@ -1741,7 +1792,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       eyebrow: 'Narx so‘rash',
       title: 'Nima ishlab chiqarishni xohlaysiz',
       subtitle:
-        'Hozircha ma’lum bo‘lgan ma’lumotlarni kiriting. Qolganini keyin yuborishingiz mumkin. [YOUR PROMISE: reply time, minimums]',
+        'Hozircha ma’lum bo‘lgan ma’lumotlarni kiriting. Qolganini keyin yuborishingiz mumkin.',
       aboutYouTitle: 'Siz haqingizda',
       nameLabel: 'Ism',
       companyLabel: 'Kompaniya',
@@ -1763,7 +1814,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       fabricLabel: 'Mato (ixtiyoriy)',
       deliveryDateLabel: 'Kutilayotgan yetkazish sanasi',
       techPackTitle: 'Tech pack yuklang (ixtiyoriy)',
-      techPackHint: 'PDF, AI yoki PNG, [MAX SIZE] gacha',
+      techPackHint: 'PDF, AI yoki PNG, 25 MB gacha',
       techPackChooseFile: 'Fayl tanlash',
       techPackClearFile: 'O‘chirish',
       techPackSelectedPrefix: 'Tanlangan:',
@@ -1772,7 +1823,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       consentLabel: 'Ushbu so‘rov bo‘yicha men bilan bog‘lanishlariga roziman.',
       submitLabel: 'So‘rov yuborish',
       replyNote:
-        'Texnik talablaringizni ko‘rib chiqqach javob beramiz. [REPLY TIME]',
+        'Texnik talablaringizni ko‘rib chiqqach javob beramiz. Within 1 business day',
       sentTitle: 'Narx so‘rovi tayyorlandi',
       sentText:
         'Rahmat. So‘rov ma’lumotlari tayyor — formani serverga ulang yoki to‘g‘ridan-to‘g‘ri yuboring:',
@@ -1788,12 +1839,12 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
         {
           number: '02',
           title: 'Narx taklifini olasiz',
-          description: '[REPLY TIME]',
+          description: 'Within 1 business day',
         },
         {
           number: '03',
           title: 'Namuna va ishlab chiqarish',
-          description: '[YOUR PROCESS DETAILS]',
+          description: '',
         },
       ],
       preferToTalkTitle: 'Jonli gaplashishni ma’qul ko‘rasizmi?',

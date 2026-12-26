@@ -9,13 +9,14 @@ interface HomeProductsShowcaseProps {
   onOpenProduct?: (productId: string) => void
 }
 
-const STAR_PATH =
-  'M12 0C12.6 7 17 11.4 24 12C17 12.6 12.6 17 12 24C11.4 17 7 12.6 0 12C7 11.4 11.4 7 12 0Z'
-
-const COLUMN_PARALLAX = [
-  { from: 26, to: -18 },
-  { from: 56, to: -34 },
-  { from: 16, to: -10 },
+/* Manteco clean editorial rhythm: 2-col -> panoramic -> asymmetric 7/5 -> panoramic */
+const MANTECO_PLATES = [
+  { span: 'lg:col-span-6', aspect: 'aspect-[4/3] lg:aspect-[5/4]', panoramic: false, from: 18, to: -12 },
+  { span: 'lg:col-span-6', aspect: 'aspect-[4/3] lg:aspect-[5/4]', panoramic: false, from: 36, to: -20 },
+  { span: 'lg:col-span-12', aspect: 'aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]', panoramic: true, from: 16, to: -12 },
+  { span: 'lg:col-span-7', aspect: 'aspect-[4/3] lg:aspect-[16/11]', panoramic: false, from: 26, to: -16 },
+  { span: 'lg:col-span-5', aspect: 'aspect-[4/3] lg:aspect-[4/4]', panoramic: false, from: 40, to: -22 },
+  { span: 'lg:col-span-12', aspect: 'aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]', panoramic: true, from: 18, to: -14 },
 ] as const
 
 export function HomeProductsShowcase({
@@ -65,16 +66,16 @@ export function HomeProductsShowcase({
     <section
       ref={sectionRef}
       aria-label={copy.productsPage.eyebrow}
-      className="border-y border-[var(--border)] bg-[var(--bg-band)] py-24 sm:py-28 overflow-x-clip"
+      className="bg-[var(--bg)] py-24 sm:py-32 overflow-x-clip"
     >
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 box-border">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-10 box-border">
         <Reveal>
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-12 sm:mb-14">
+          <div className="flex flex-wrap items-end justify-between gap-6 mb-14">
             <div>
-              <p className="m-0 mb-3 text-[14px] text-[var(--accent-text)] font-medium">
+              <p className="eyebrow-label m-0 mb-4">
                 {copy.productsPage.eyebrow}
               </p>
-              <h2 className="m-0 font-heading font-extrabold text-[32px] sm:text-[40px] leading-[1.12] tracking-[-0.02em] max-w-[600px]">
+              <h2 className="m-0 font-heading font-bold text-[clamp(2rem,1.4rem+2.2vw,3.15rem)] leading-[1.08] tracking-[-0.025em] max-w-[620px]">
                 {copy.productsPage.title}
               </h2>
             </div>
@@ -82,7 +83,7 @@ export function HomeProductsShowcase({
             <a
               href="/products"
               onClick={handleAllProductsClick}
-              className="anim-btn tap-target inline-flex items-center gap-2 border border-[var(--border-strong)] hover:border-[var(--accent)] bg-[var(--surface)] rounded-[12px] px-4 py-2.5 text-[15px] font-medium text-[var(--text)]"
+              className="editorial-link tap-target text-[var(--text)]"
             >
               <span>{copy.home.viewAllProducts}</span>
               <span aria-hidden="true">→</span>
@@ -90,78 +91,67 @@ export function HomeProductsShowcase({
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+        {/* Pure Manteco Full-Bleed Plates: Title + 1 Line + Link only */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
           {PRODUCT_CATALOG.map((product, idx) => {
             const name = copy.productsPage.productNames[product.id]
-            const categoryLabel =
-              copy.productsPage.categories[product.categoryKey]
             const spec = copy.hero.garments[idx]?.spec ?? ''
-            const num = String(idx + 1).padStart(2, '0')
-            const colParallax = COLUMN_PARALLAX[idx % COLUMN_PARALLAX.length]
+            const plate = MANTECO_PLATES[idx % MANTECO_PLATES.length]
 
             return (
               <div
                 key={product.id}
-                data-parallax-from={colParallax.from}
-                data-parallax-to={colParallax.to}
+                data-parallax-from={plate.from}
+                data-parallax-to={plate.to}
                 style={
                   {
-                    '--parallax-from': `${colParallax.from}px`,
-                    '--parallax-to': `${colParallax.to}px`,
+                    '--parallax-from': `${plate.from}px`,
+                    '--parallax-to': `${plate.to}px`,
                   } as CSSProperties
                 }
-                className="parallax-layer h-full"
+                className={`parallax-layer h-full ${plate.span}`}
               >
                 <a
                   href={`/products/${product.id}`}
                   onClick={(e) => handleProductClick(e, product.id)}
-                  className="group anim-card h-full bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] rounded-[24px] p-5 flex flex-col justify-between box-border transition-colors"
+                  className={`group relative isolate block w-full h-full ${plate.aspect} overflow-hidden bg-[#141413] text-[#FAF7F3] after:pointer-events-none after:content-[''] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[var(--bg)] after:z-20`}
                 >
-                  <div>
-                    <div className="aspect-[4/3] w-full rounded-[16px] bg-[var(--bg)] border border-[var(--border)] mb-5 p-4 relative overflow-hidden flex flex-col justify-between box-border">
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        className="parallax-sparkle pointer-events-none absolute -right-5 -bottom-5 w-24 h-24 rotate-[14deg]"
-                      >
-                        <path
-                          fill="#2F6BFF"
-                          style={{ fillOpacity: 'var(--star-fill-opacity)' }}
-                          d={STAR_PATH}
-                        />
-                      </svg>
-
-                      <div className="flex items-center justify-between gap-2 relative z-10">
-                        <span className="inline-block rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1 text-[12px] font-medium text-[var(--text-muted)]">
-                          {categoryLabel}
-                        </span>
-                        <span className="font-heading font-semibold text-[13px] text-[var(--accent-text)]">
-                          {num}
-                        </span>
-                      </div>
-
-                      <span className="relative z-10 text-[13px] text-[var(--text-muted)]">
-                        {product.photoLabel}
-                      </span>
-                    </div>
-
-                    <h3 className="m-0 mb-1.5 font-heading font-semibold text-[22px] text-[var(--text)] group-hover:text-[var(--accent-text)] transition-colors">
-                      {name}
-                    </h3>
-                    <p className="m-0 mb-5 text-[15px] text-[var(--text-muted)]">
-                      {spec}
-                    </p>
+                  <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+                    <img
+                      src={product.image}
+                      alt={name}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-center block"
+                    />
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        background:
+                          'linear-gradient(to top, rgba(15, 14, 13, 0.88) 0%, rgba(15, 14, 13, 0.28) 45%, rgba(15, 14, 13, 0.04) 100%)',
+                      }}
+                      className="pointer-events-none absolute inset-0"
+                    />
                   </div>
 
-                  <span className="inline-flex items-center gap-2 text-[14px] font-medium text-[var(--accent-text)]">
-                    <span>{copy.home.productCardCta}</span>
-                    <span
-                      aria-hidden="true"
-                      className="transition-transform duration-200 group-hover:translate-x-1"
+                  <div className="absolute inset-x-0 bottom-0 z-10 p-6 sm:p-9 max-w-[540px]">
+                    <h3
+                      className={`m-0 mb-1.5 font-heading font-bold leading-[1.08] tracking-[-0.02em] text-[#FAF7F3] ${
+                        plate.panoramic
+                          ? 'text-[clamp(1.75rem,1.25rem+1.8vw,2.65rem)]'
+                          : 'text-[clamp(1.5rem,1.15rem+1.2vw,2.1rem)]'
+                      }`}
                     >
-                      →
+                      {name}
+                    </h3>
+                    <p className="m-0 mb-5 text-[0.9375rem] text-[#DDD7CD] leading-[1.5]">
+                      {spec}
+                    </p>
+                    <span className="inline-flex items-center gap-2 pb-1 border-b border-[#FAF7F3]/70 text-[0.8125rem] uppercase tracking-[0.1em] font-medium text-[#FAF7F3] transition-all duration-200 group-hover:border-[#E0986E] group-hover:gap-3">
+                      <span>{copy.home.productCardCta}</span>
+                      <span aria-hidden="true">→</span>
                     </span>
-                  </span>
+                  </div>
                 </a>
               </div>
             )

@@ -103,13 +103,13 @@ export function ThemeToggle({ compact = false }: ThemeToggleProps) {
         aria-pressed={override !== null}
         aria-label={label}
         title={label}
-        className="anim-btn tap-target inline-flex items-center justify-center w-[42px] h-[42px] sm:w-[46px] sm:h-[46px] cursor-pointer rounded-[12px] border border-[var(--border-strong)] bg-transparent text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--accent)]"
+        className="anim-btn tap-target inline-flex items-center justify-center min-w-[40px] min-h-[40px] cursor-pointer rounded-[2px] border border-[var(--border-strong)] bg-transparent text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--text)]"
       >
         {targetScheme === 'light' ? (
           <svg
             aria-hidden="true"
-            width="18"
-            height="18"
+            width="16"
+            height="16"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -123,8 +123,8 @@ export function ThemeToggle({ compact = false }: ThemeToggleProps) {
         ) : (
           <svg
             aria-hidden="true"
-            width="18"
-            height="18"
+            width="16"
+            height="16"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -144,7 +144,7 @@ export function ThemeToggle({ compact = false }: ThemeToggleProps) {
       type="button"
       onClick={handleToggle}
       aria-pressed={override !== null}
-      className="anim-btn tap-target cursor-pointer rounded-[12px] border border-[var(--border-strong)] bg-transparent px-[14px] py-2 text-[14px] leading-[1.6] text-[var(--text-muted)] hover:text-[var(--text)]"
+      className="anim-btn tap-target cursor-pointer rounded-[2px] border border-[var(--border-strong)] hover:border-[var(--text)] bg-transparent px-3.5 py-2 text-[0.8125rem] uppercase tracking-[0.06em] leading-[1.4] text-[var(--text-muted)] hover:text-[var(--text)]"
     >
       {themeName}
     </button>

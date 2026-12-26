@@ -1,10 +1,10 @@
 /* Ranglar loyihangizdagi CSS o'zgaruvchilardan olinadi (qora va light tema avtomatik moslashadi).
    O'zgaruvchi bo'lmasa, qora temaning qiymatlari ishlatiladi. */
 .mays-loader {
-  --_bg: var(--bg, #0a0e17);
-  --_ink: var(--text, #f5f7fa);
-  --_accent: var(--accent, #2f6bff);
-  --_accent-soft: var(--accent-text, #6b9bff);
+  --_bg: var(--bg, #0F0E0D);
+  --_ink: var(--text, #F4F0E8);
+  --_accent: var(--warm, #E0986E);
+  --_accent-soft: var(--accent-text, #E0986E);
   position: fixed;
   inset: 0;
   z-index: 9999;
@@ -60,39 +60,6 @@ html.mays-loader-lock {
   clip-path: inset(70% 0 0 0);
 }
 
-.mays-loader__star {
-  position: absolute;
-  width: clamp(140px, 18vw, 240px);
-  height: auto;
-  aspect-ratio: 1;
-  pointer-events: none;
-  opacity: 1;
-}
-
-.mays-loader__star.is-solid {
-  left: 0;
-  top: 0;
-  transform: translate(-50%, -15%) rotate(-18deg);
-}
-
-.mays-loader__star.is-solid path {
-  fill: var(--_accent);
-  fill-opacity: 0.22;
-}
-
-.mays-loader__star.is-outline {
-  right: 0;
-  bottom: 0;
-  transform: translate(50%, 15%) rotate(14deg);
-}
-
-.mays-loader__star.is-outline path {
-  fill: none;
-  stroke: var(--_accent-soft);
-  stroke-opacity: 0.55;
-  stroke-width: 0.5;
-}
-
 @keyframes mays-reveal-top {
   to {
     clip-path: inset(0 0 30% 0);
@@ -102,12 +69,6 @@ html.mays-loader-lock {
 @keyframes mays-reveal-bot {
   to {
     clip-path: inset(70% 0 0 0);
-  }
-}
-
-@keyframes mays-star-in {
-  to {
-    opacity: 1;
   }
 }
 
@@ -134,10 +95,5 @@ html.mays-loader-lock {
     clip-path: inset(70% 100% 0 0);
     animation: mays-reveal-bot var(--_logo-bot-dur, 700ms)
       cubic-bezier(0.65, 0, 0.35, 1) var(--_logo-bot-delay, 550ms) forwards;
-  }
-
-  .mays-loader__star {
-    opacity: 0;
-    animation: mays-star-in 1000ms ease 100ms forwards;
   }
 }

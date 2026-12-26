@@ -40,6 +40,9 @@ interface ContactPageProps {
   prefillProduct?: string | null
 }
 
+const INPUT_CLASS =
+  'field-input w-full box-border bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--border-strong)] rounded-[6px] px-3.5 py-3 text-[var(--text)] placeholder:text-[var(--text-muted)]/60 font-[inherit] transition-colors focus:border-[var(--warm)]'
+
 export function ContactPage({ prefillProduct = null }: ContactPageProps) {
   const { copy } = useLocale()
   const [values, setValues] = useState<FormValues>(() => ({
@@ -117,31 +120,31 @@ export function ContactPage({ prefillProduct = null }: ContactPageProps) {
   return (
     <>
       <SparkleSection placement="top-left-filled">
-        <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-14 sm:pt-16 pb-12 sm:pb-14 box-border">
-          <p className="hero-enter m-0 mb-4 text-[14px] text-[var(--accent-text)] font-medium">
+        <section className="max-w-[1360px] mx-auto px-5 sm:px-10 pt-16 sm:pt-20 pb-12 sm:pb-14 box-border">
+          <p className="hero-enter eyebrow-label m-0 mb-4">
             {copy.contactPage.eyebrow}
           </p>
-          <h1 className="hero-enter hero-delay-1 m-0 mb-5 font-heading font-extrabold text-[clamp(34px,4.5vw,56px)] leading-[1.1] tracking-[-0.02em]">
+          <h1 className="hero-enter hero-delay-1 m-0 mb-5 font-heading font-bold text-[clamp(2.25rem,1.5rem+3vw,4rem)] leading-[1.04] tracking-[-0.03em]">
             {copy.contactPage.title}
           </h1>
-          <p className="hero-enter hero-delay-2 m-0 text-[18px] text-[var(--text-muted)] max-w-[640px]">
+          <p className="hero-enter hero-delay-2 m-0 text-[1.0625rem] sm:text-[1.125rem] text-[var(--text-muted)] max-w-[60ch]">
             {copy.contactPage.subtitle}
           </p>
         </section>
       </SparkleSection>
 
       <SparkleSection placement="bottom-right-outline">
-        <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pb-16 sm:pb-[88px] grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6 box-border">
+        <section className="max-w-[1360px] mx-auto px-5 sm:px-10 pb-16 sm:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 box-border">
           <form
             onSubmit={handleSubmit}
             noValidate
             aria-label={copy.contactPage.formHeading}
-            className="hero-enter hero-delay-2 anim-card bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-6 sm:p-8"
+            className="hero-enter hero-delay-2 lg:col-span-7 bg-[var(--surface)] border border-[var(--border)] p-7 sm:p-10"
           >
-            <div className="mb-4">
+            <div className="mb-5">
               <label
                 htmlFor="name"
-                className="block m-0 mb-1.5 text-[14px] text-[var(--text-muted)]"
+                className="block m-0 mb-2 text-[0.75rem] uppercase tracking-[0.1em] font-semibold text-[var(--text-muted)]"
               >
                 {copy.contactPage.nameLabel}
               </label>
@@ -158,22 +161,22 @@ export function ContactPage({ prefillProduct = null }: ContactPageProps) {
                 aria-invalid={errors.name ? 'true' : 'false'}
                 aria-describedby={errors.name ? 'name-error' : undefined}
                 placeholder={copy.contactPage.namePlaceholder}
-                className="field-input w-full box-border bg-[var(--bg)] border border-[var(--border-strong)] rounded-[12px] px-[14px] py-3 text-[var(--text)] placeholder:text-[var(--text-muted)]/60 font-[inherit] transition-colors focus:border-[var(--accent)]"
+                className={INPUT_CLASS}
               />
               {errors.name && (
                 <p
                   id="name-error"
-                  className="m-0 mt-1.5 text-[13px] text-[var(--danger)]"
+                  className="m-0 mt-1.5 text-[0.8125rem] text-[var(--danger)]"
                 >
                   {errors.name}
                 </p>
               )}
             </div>
 
-            <div className="mb-4">
+            <div className="mb-5">
               <label
                 htmlFor="email"
-                className="block m-0 mb-1.5 text-[14px] text-[var(--text-muted)]"
+                className="block m-0 mb-2 text-[0.75rem] uppercase tracking-[0.1em] font-semibold text-[var(--text-muted)]"
               >
                 {copy.contactPage.emailLabel}
               </label>
@@ -192,22 +195,22 @@ export function ContactPage({ prefillProduct = null }: ContactPageProps) {
                 aria-invalid={errors.email ? 'true' : 'false'}
                 aria-describedby={errors.email ? 'email-error' : undefined}
                 placeholder={copy.contactPage.emailPlaceholder}
-                className="field-input w-full box-border bg-[var(--bg)] border border-[var(--border-strong)] rounded-[12px] px-[14px] py-3 text-[var(--text)] placeholder:text-[var(--text-muted)]/60 font-[inherit] transition-colors focus:border-[var(--accent)]"
+                className={INPUT_CLASS}
               />
               {errors.email && (
                 <p
                   id="email-error"
-                  className="m-0 mt-1.5 text-[13px] text-[var(--danger)]"
+                  className="m-0 mt-1.5 text-[0.8125rem] text-[var(--danger)]"
                 >
                   {errors.email}
                 </p>
               )}
             </div>
 
-            <div className="mb-6">
+            <div className="mb-7">
               <label
                 htmlFor="msg"
-                className="block m-0 mb-1.5 text-[14px] text-[var(--text-muted)]"
+                className="block m-0 mb-2 text-[0.75rem] uppercase tracking-[0.1em] font-semibold text-[var(--text-muted)]"
               >
                 {copy.contactPage.messageLabel}
               </label>
@@ -223,12 +226,12 @@ export function ContactPage({ prefillProduct = null }: ContactPageProps) {
                 aria-invalid={errors.message ? 'true' : 'false'}
                 aria-describedby={errors.message ? 'msg-error' : undefined}
                 placeholder={copy.contactPage.messagePlaceholder}
-                className="field-input w-full box-border bg-[var(--bg)] border border-[var(--border-strong)] rounded-[12px] px-[14px] py-3 text-[var(--text)] placeholder:text-[var(--text-muted)]/60 font-[inherit] resize-y transition-colors focus:border-[var(--accent)]"
+                className={`${INPUT_CLASS} resize-y`}
               />
               {errors.message && (
                 <p
                   id="msg-error"
-                  className="m-0 mt-1.5 text-[13px] text-[var(--danger)]"
+                  className="m-0 mt-1.5 text-[0.8125rem] text-[var(--danger)]"
                 >
                   {errors.message}
                 </p>
@@ -237,7 +240,7 @@ export function ContactPage({ prefillProduct = null }: ContactPageProps) {
 
             <button
               type="submit"
-              className="anim-btn tap-target bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white border-0 font-[inherit] font-medium px-6 py-[14px] rounded-[12px] cursor-pointer"
+              className="anim-btn btn-primary tap-target uppercase tracking-[0.08em]"
             >
               {copy.contactPage.submit}
             </button>
@@ -247,13 +250,13 @@ export function ContactPage({ prefillProduct = null }: ContactPageProps) {
               aria-live="polite"
               className={
                 submitted
-                  ? 'mt-4 rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3 text-[14px] text-[var(--text)]'
+                  ? 'mt-5 border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3 text-[0.875rem] text-[var(--text)]'
                   : 'visually-hidden'
               }
             >
               {submitted ? (
                 <>
-                  <p className="m-0 mb-1 font-heading font-semibold text-[15px]">
+                  <p className="m-0 mb-1 font-heading font-semibold text-[0.9375rem]">
                     {copy.contactPage.sentTitle}
                   </p>
                   <p className="m-0 text-[var(--text-muted)]">
@@ -266,90 +269,99 @@ export function ContactPage({ prefillProduct = null }: ContactPageProps) {
             </div>
           </form>
 
-          <div className="hero-enter hero-delay-3 anim-card bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-6 sm:p-8">
-            <h2 className="m-0 mb-5 text-[var(--text)]">
-              <MaysLogo className="h-10 w-auto block" title="Mays Textile" />
-            </h2>
-            <p className="m-0 mb-4 text-[var(--text-muted)]">
-              {copy.contactPage.addressLabel}
-              <br />
-              <span className="text-[var(--text)]">{CONTACT_INFO.address}</span>
-            </p>
-            <p className="m-0 mb-4 text-[var(--text-muted)]">
-              {copy.contactPage.emailFieldLabel}
-              <br />
-              <span className="text-[var(--text)]">{CONTACT_INFO.email}</span>
-            </p>
-            <p className="m-0 text-[var(--text-muted)]">
-              {copy.contactPage.phoneLabel}
-              <br />
-              <span className="text-[var(--text)]">{CONTACT_INFO.phone}</span>
-            </p>
+          <div className="hero-enter hero-delay-3 lg:col-span-5 bg-[var(--surface)] border border-[var(--border)] p-7 sm:p-10 flex flex-col justify-between gap-8">
+            <div>
+              <h2 className="m-0 mb-8 text-[var(--text)]">
+                <MaysLogo className="h-9 w-auto block" title="Mays Textile" />
+              </h2>
+              <div className="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+                <div className="py-4">
+                  <p className="m-0 mb-1 text-[0.75rem] uppercase tracking-[0.12em] font-semibold text-[var(--accent-text)]">
+                    {copy.contactPage.addressLabel}
+                  </p>
+                  <p className="m-0 text-[var(--text)]">{CONTACT_INFO.address}</p>
+                </div>
+                <div className="py-4">
+                  <p className="m-0 mb-1 text-[0.75rem] uppercase tracking-[0.12em] font-semibold text-[var(--accent-text)]">
+                    {copy.contactPage.emailFieldLabel}
+                  </p>
+                  <p className="m-0 text-[var(--text)]">{CONTACT_INFO.email}</p>
+                </div>
+                <div className="py-4">
+                  <p className="m-0 mb-1 text-[0.75rem] uppercase tracking-[0.12em] font-semibold text-[var(--accent-text)]">
+                    {copy.contactPage.phoneLabel}
+                  </p>
+                  <p className="m-0 text-[var(--text)]">{CONTACT_INFO.phone}</p>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       </SparkleSection>
 
       <SparkleSection placement="top-right-filled">
-        <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pb-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-4 box-border">
-          <Reveal>
-            <div className="anim-card h-full bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-7">
-              <h2 className="m-0 mb-3 font-heading font-semibold text-[20px]">
-                {copy.contactPage.workingHoursTitle}
-              </h2>
-              <p className="m-0 text-[var(--text-muted)]">
-                {copy.contactPage.workingHoursLine1}
-                <br />
-                {copy.contactPage.workingHoursLine2}
-              </p>
-            </div>
-          </Reveal>
-
-          <Reveal delayMs={65}>
-            <div className="anim-card h-full bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-7">
-              <h2 className="m-0 mb-3 font-heading font-semibold text-[20px]">
-                {copy.contactPage.messageUsTitle}
-              </h2>
-              <div className="flex flex-wrap gap-2">
-                <a
-                  href="#telegram"
-                  className="anim-btn tap-target inline-block border border-[var(--border-strong)] hover:border-[var(--accent)] text-[var(--text)] font-medium px-4 py-2.5 rounded-[12px] transition-colors"
-                >
-                  Telegram
-                </a>
-                <a
-                  href="#whatsapp"
-                  className="anim-btn tap-target inline-block border border-[var(--border-strong)] hover:border-[var(--accent)] text-[var(--text)] font-medium px-4 py-2.5 rounded-[12px] transition-colors"
-                >
-                  {copy.contactPage.whatsappLabel}
-                </a>
+        <section className="max-w-[1360px] mx-auto px-5 sm:px-10 pb-8 box-border">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[var(--border)] border border-[var(--border)]">
+            <Reveal>
+              <div className="h-full bg-[var(--surface)] p-8">
+                <h2 className="m-0 mb-3 font-heading font-semibold text-[1.25rem]">
+                  {copy.contactPage.workingHoursTitle}
+                </h2>
+                <p className="m-0 text-[var(--text-muted)]">
+                  {copy.contactPage.workingHoursLine1}
+                  <br />
+                  {copy.contactPage.workingHoursLine2}
+                </p>
               </div>
-              <p className="m-0 mt-3 text-[14px] text-[var(--text-muted)]">
-                {copy.contactPage.replyTime}
-              </p>
-            </div>
-          </Reveal>
+            </Reveal>
 
-          <Reveal delayMs={130}>
-            <div className="anim-card h-full bg-[var(--surface)] border border-[var(--border)] rounded-[20px] p-7">
-              <h2 className="m-0 mb-3 font-heading font-semibold text-[20px]">
-                {copy.contactPage.visitUsTitle}
-              </h2>
-              <p className="m-0 text-[var(--text-muted)]">
-                {copy.contactPage.visitAddress}
-                <br />
-                {copy.contactPage.visitCity}
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delayMs={65}>
+              <div className="h-full bg-[var(--surface)] p-8">
+                <h2 className="m-0 mb-3 font-heading font-semibold text-[1.25rem]">
+                  {copy.contactPage.messageUsTitle}
+                </h2>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href="#telegram"
+                    className="anim-btn btn-outline tap-target !min-h-[40px] !py-2 !px-4"
+                  >
+                    Telegram
+                  </a>
+                  <a
+                    href="#whatsapp"
+                    className="anim-btn btn-outline tap-target !min-h-[40px] !py-2 !px-4"
+                  >
+                    {copy.contactPage.whatsappLabel}
+                  </a>
+                </div>
+                <p className="m-0 mt-3 text-[0.875rem] text-[var(--text-muted)]">
+                  {copy.contactPage.replyTime}
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal delayMs={130}>
+              <div className="h-full bg-[var(--surface)] p-8">
+                <h2 className="m-0 mb-3 font-heading font-semibold text-[1.25rem]">
+                  {copy.contactPage.visitUsTitle}
+                </h2>
+                <p className="m-0 text-[var(--text-muted)]">
+                  {copy.contactPage.visitAddress}
+                  <br />
+                  {copy.contactPage.visitCity}
+                </p>
+              </div>
+            </Reveal>
+          </div>
         </section>
       </SparkleSection>
 
       <SparkleSection placement="bottom-left-outline">
-        <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pb-[72px] box-border">
+        <section className="max-w-[1360px] mx-auto px-5 sm:px-10 pb-24 box-border">
           <Reveal>
             <div
               data-picture-slot=""
-              className="w-full aspect-[16/8] sm:aspect-[16/6] bg-[var(--bg-band)] border border-[var(--border)] rounded-[24px] sm:rounded-[28px] flex items-center justify-center text-[var(--text-muted)] text-[14px]"
+              className="w-full aspect-[16/8] sm:aspect-[21/7] bg-[var(--bg-band)] border border-[var(--border)] flex items-center justify-center text-[var(--text-muted)] text-[0.875rem] uppercase tracking-[0.1em]"
             >
               {copy.contactPage.mapLabel}
             </div>

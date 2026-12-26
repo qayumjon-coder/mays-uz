@@ -190,6 +190,7 @@ function AppShell() {
 
   return (
     <div className="flex flex-col min-h-full relative isolate overflow-x-clip bg-[var(--bg)] text-[var(--text)] font-sans text-[16px] leading-[1.6]">
+      <div aria-hidden="true" className="cotton-grain" />
       <MaysLoader />
       <a href="#main-content" className="skip-link visually-hidden">
         {copy.common.skipToContent}
@@ -211,7 +212,7 @@ function AppShell() {
             onSelectProcessStep={handleOpenProcessStep}
           />
         )}
-        {route === '/about' && <AboutPage />}
+        {route === '/about' && <AboutPage onNavigate={handleNavigate} />}
         {route === '/products' &&
           (activeProductId ? (
             <ProductDetailPage

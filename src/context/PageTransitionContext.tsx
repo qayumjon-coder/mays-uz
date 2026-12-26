@@ -22,7 +22,7 @@ const WIND_DURATION_MS = 680
 const EXPAND_DURATION_MS = 760
 const LOADER_DURATION_MS = 1350
 const FADE_DURATION_MS = 380
-const CORNER_RADIUS = 28
+const CORNER_RADIUS = 2
 
 function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t
@@ -314,8 +314,12 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
               portal.phase === 'fading' ? 'cta-flood-fadeout' : ''
             }`}
           >
+            <span
+              aria-hidden="true"
+              className="cta-weave-overlay pointer-events-none absolute inset-0"
+            />
             {(portal.phase === 'loading' || portal.phase === 'fading') && (
-              <MaysLogo animated className="mays-loader__logo" />
+              <MaysLogo animated className="mays-loader__logo relative z-10" />
             )}
           </div>
         </>

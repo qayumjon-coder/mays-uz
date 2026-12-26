@@ -50,59 +50,56 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
     }
   }, [])
 
-  const measureLayout = useCallback(
-    (force = false) => {
-      const headerEl = headerRef.current
-      const innerEl = innerRef.current
-      const menuEl = menuRef.current
-      if (!headerEl || !innerEl || !menuEl) return
+  const measureLayout = useCallback((force = false) => {
+    const headerEl = headerRef.current
+    const innerEl = innerRef.current
+    const menuEl = menuRef.current
+    if (!headerEl || !innerEl || !menuEl) return
 
-      const currentWidth = headerEl.clientWidth
-      if (!force && !isWideRef.current && currentWidth <= collapsedWidthRef.current) {
-        return
-      }
+    const currentWidth = headerEl.clientWidth
+    if (!force && !isWideRef.current && currentWidth <= collapsedWidthRef.current) {
+      return
+    }
 
-      const nativePopover = hasNativePopover()
-      const wasOpen =
-        nativePopover && !isWideRef.current && menuEl.matches(':popover-open')
+    const nativePopover = hasNativePopover()
+    const wasOpen =
+      nativePopover && !isWideRef.current && menuEl.matches(':popover-open')
 
-      headerEl.classList.add('is-measuring', 'is-wide')
-      menuEl.removeAttribute('popover')
-      menuEl.removeAttribute('data-fallback')
-      menuEl.removeAttribute('data-open')
+    headerEl.classList.add('is-measuring', 'is-wide')
+    menuEl.removeAttribute('popover')
+    menuEl.removeAttribute('data-fallback')
+    menuEl.removeAttribute('data-open')
 
-      const fits = innerEl.scrollWidth <= innerEl.clientWidth + 1
+    const fits = innerEl.scrollWidth <= innerEl.clientWidth + 1
 
-      if (fits) {
-        isWideRef.current = true
-        collapsedWidthRef.current = 0
-        setIsWide(true)
-        setMenuOpen(false)
-      } else {
-        isWideRef.current = false
-        collapsedWidthRef.current = currentWidth
-        headerEl.classList.remove('is-wide')
-        if (nativePopover) {
-          menuEl.setAttribute('popover', 'auto')
-          if (wasOpen) {
-            menuEl.showPopover()
-          }
-        } else {
-          menuEl.setAttribute('data-fallback', 'true')
+    if (fits) {
+      isWideRef.current = true
+      collapsedWidthRef.current = 0
+      setIsWide(true)
+      setMenuOpen(false)
+    } else {
+      isWideRef.current = false
+      collapsedWidthRef.current = currentWidth
+      headerEl.classList.remove('is-wide')
+      if (nativePopover) {
+        menuEl.setAttribute('popover', 'auto')
+        if (wasOpen) {
+          menuEl.showPopover()
         }
-        setIsWide(false)
+      } else {
+        menuEl.setAttribute('data-fallback', 'true')
       }
+      setIsWide(false)
+    }
 
-      if (rafMeasureRef.current !== null) {
-        cancelAnimationFrame(rafMeasureRef.current)
-      }
-      rafMeasureRef.current = requestAnimationFrame(() => {
-        rafMeasureRef.current = null
-        headerEl.classList.remove('is-measuring')
-      })
-    },
-    []
-  )
+    if (rafMeasureRef.current !== null) {
+      cancelAnimationFrame(rafMeasureRef.current)
+    }
+    rafMeasureRef.current = requestAnimationFrame(() => {
+      rafMeasureRef.current = null
+      headerEl.classList.remove('is-measuring')
+    })
+  }, [])
 
   useLayoutEffect(() => {
     const localeChanged = prevLocaleRef.current !== locale
@@ -183,25 +180,27 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
   return (
     <div
       style={{
-        backgroundColor: 'color-mix(in srgb, var(--bg) 72%, transparent)',
+        background: 'var(--header-bg)',
+        borderColor: 'var(--header-border)',
+        boxShadow: 'var(--header-shadow)',
       }}
-      className="sticky top-0 z-50 backdrop-blur-[14px] border-b border-[var(--border)]"
+      className="sticky top-0 z-50 backdrop-blur-[16px] border-b"
     >
       <header
         ref={headerRef}
-        className={`site-header${isWide ? ' is-wide' : ''} w-full max-w-[1200px] mx-auto px-4 sm:px-8 py-3 sm:py-4 box-border`}
+        className={`site-header${isWide ? ' is-wide' : ''} w-full max-w-[1320px] mx-auto px-5 sm:px-10 py-3.5 box-border`}
       >
         <div
           ref={innerRef}
-          className="header-inner flex items-center justify-between gap-2 sm:gap-3 lg:gap-6"
+          className="header-inner flex items-center justify-between gap-4 lg:gap-8"
         >
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="tap-target inline-flex items-center text-[var(--text)] hover:text-[var(--text)] transition-opacity hover:opacity-90 shrink-0"
+            className="tap-target inline-flex items-center text-[var(--text)] hover:text-[var(--text)] transition-opacity hover:opacity-80 shrink-0"
           >
             <MaysLogo
-              className="h-8 sm:h-10 w-auto block"
+              className="h-7 sm:h-8 w-auto block"
               title="Mays Textile"
             />
           </a>
@@ -215,17 +214,17 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               aria-expanded={menuOpen}
               aria-label={menuOpen ? copy.common.closeMenu : copy.common.menu}
               onClick={handleFallbackToggle}
-              className="menu-button anim-btn tap-target inline-flex items-center justify-center gap-2 cursor-pointer rounded-[12px] border border-[var(--border-strong)] hover:border-[var(--accent)] bg-transparent px-3.5 h-[42px] sm:h-[46px] text-[14px] font-medium text-[var(--text)]"
+              className="menu-button anim-btn tap-target inline-flex items-center justify-center gap-2 cursor-pointer rounded-[2px] border border-[var(--border-strong)] hover:border-[var(--text)] bg-transparent px-3.5 min-h-[40px] text-[0.8125rem] font-medium text-[var(--text)]"
             >
               <svg
                 aria-hidden="true"
-                width="18"
-                height="18"
+                width="16"
+                height="16"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
+                strokeWidth="1.75"
+                strokeLinecap="square"
               >
                 {menuOpen ? (
                   <>
@@ -260,25 +259,19 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                         onClick={(e) => handleLinkClick(e, path)}
                         className={`tap-target transition-colors ${
                           isWide
-                            ? `inline-flex items-center py-1 text-[15px] border-b-2 ${
+                            ? `inline-flex items-center py-1 px-2 text-[0.875rem] border-b ${
                                 isActive
-                                  ? 'border-[var(--accent)] text-[var(--text)] font-medium'
+                                  ? 'border-[var(--text)] text-[var(--text)] font-medium'
                                   : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text)]'
                               }`
-                            : `flex items-center justify-between rounded-[12px] px-3.5 py-2.5 text-[15px] border ${
+                            : `flex items-center justify-between px-3 py-2.5 text-[0.9375rem] ${
                                 isActive
-                                  ? 'bg-[var(--bg-band)] border-[var(--accent)] text-[var(--text)] font-medium'
-                                  : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-band)]'
+                                  ? 'text-[var(--text)] font-medium bg-[var(--bg-band)]'
+                                  : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                               }`
                         }`}
                       >
                         <span>{copy.nav[path]}</span>
-                        {!isWide && isActive && (
-                          <span
-                            aria-hidden="true"
-                            className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"
-                          />
-                        )}
                       </a>
                     </li>
                   )
@@ -289,9 +282,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                 <div
                   role="group"
                   aria-label="Language"
-                  className={`flex gap-[2px] border border-[var(--border-strong)] rounded-[12px] p-[3px] ${
-                    !isWide ? 'w-full' : ''
-                  }`}
+                  className={`flex items-center gap-1 ${!isWide ? 'w-full' : ''}`}
                 >
                   {LOCALES.map((code) => {
                     const isCurrent = locale === code
@@ -301,15 +292,15 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                         type="button"
                         onClick={() => handleLocaleSelect(code)}
                         aria-current={isCurrent ? 'true' : undefined}
-                        className={`cursor-pointer px-2.5 sm:px-[14px] py-[7px] sm:py-[8px] rounded-[9px] text-[13px] sm:text-[14px] leading-[1.4] transition-colors ${
+                        className={`cursor-pointer border-0 bg-transparent px-2 py-1.5 text-[0.75rem] uppercase tracking-[0.08em] transition-colors ${
                           !isWide ? 'flex-1' : ''
                         } ${
                           isCurrent
-                            ? 'bg-[var(--accent)] text-white font-medium'
-                            : 'text-[var(--text-muted)] hover:text-[var(--text)] bg-transparent'
+                            ? 'text-[var(--text)] font-semibold underline underline-offset-4 decoration-[var(--warm)]'
+                            : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                         }`}
                       >
-                        {code.toUpperCase()}
+                        {code}
                       </button>
                     )
                   })}
@@ -322,11 +313,11 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                 <a
                   href="/request-quote"
                   onClick={(e) => handleLinkClick(e, '/request-quote')}
-                  className={`anim-btn tap-target bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-[14px] sm:text-[15px] px-4 sm:px-5 py-2.5 sm:py-3 rounded-[12px] text-center ${
+                  className={`anim-btn btn-primary tap-target !min-h-[40px] !py-2 !px-4 !text-[0.8125rem] text-center ${
                     !isWide ? 'w-full justify-center' : ''
                   }`}
                 >
-                  {copy.common.requestQuote}
+                  <span>{copy.common.requestQuote}</span>
                 </a>
               </div>
             </div>
